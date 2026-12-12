@@ -239,6 +239,7 @@ flowchart LR
 - 某个数据来源第一次读取就失败（比如显卡读数），这次运行里不会再试，要重开辉叶。水冷屏的数据例外，会一直重试。
 - 副屏只在装过 TURZX 的电脑上试过。没装过 TURZX 的电脑能不能直接连上，还没验证。
 - 副屏没有温度保护。
+- 电脑上开着 Unity 编辑器时，水冷屏可能会掉线：Unity 设置里的“Kill external ADB instances”和“Kill ADB server on exit”会把 KANALI 的 adb 关掉。从源码编译前，先在 Unity 的 Preferences > External Tools 里把这两项关掉。已经掉线、一直连不上时，重插水冷屏的 USB 或者重启电脑。
 - 还没有“游戏帧数”“天气”“音量”这几项数据。
 - 关闭按钮只是最小化到任务栏，没有托盘图标。
 - 场景包和 Unity 6000.7 绑在一起。以后换 Unity 大版本，旧场景包可能要用原来的文件夹重新打一次。
