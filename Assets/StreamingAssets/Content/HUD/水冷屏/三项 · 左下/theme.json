@@ -1,0 +1,149 @@
+{
+ "name": "三项 · 左下",
+ "width": 2240,
+ "height": 1080,
+ "glow": 0.6,
+ "items": [
+  {
+   "type": "GraphItem",
+   "DisplayName": "名称",
+   "posX": 110,
+   "posY": 400,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "CPU 温度",
+    "Value": "CPU 温度"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 40.5,
+    "color": "theme:0.85",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "CPU 温度"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 105.5,
+   "posY": 529.0,
+   "m_data": {
+    "DataName": "CPUTEMP",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 150,
+    "color": "theme",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "CPU 温度",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "名称",
+   "posX": 110,
+   "posY": 622,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "CPU 占用",
+    "Value": "CPU 占用"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 40.5,
+    "color": "theme:0.85",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "CPU 占用"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 105.5,
+   "posY": 751.0,
+   "m_data": {
+    "DataName": "CPULOAD",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 150,
+    "color": "theme",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "CPU 占用",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "名称",
+   "posX": 110,
+   "posY": 844,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "GPU 温度",
+    "Value": "GPU 温度"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 40.5,
+    "color": "theme:0.85",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "GPU 温度"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 105.5,
+   "posY": 973.0,
+   "m_data": {
+    "DataName": "GPUTEMP",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 150,
+    "color": "theme",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "GPU 温度",
+   "role": "value"
+  }
+ ]
+}

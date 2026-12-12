@@ -1,0 +1,99 @@
+{
+    "format": 1,
+    "name": "雨林图书馆",
+    "author": "",
+    "looks": [
+        {
+            "name": "写实",
+            "coolerCell": 1,
+            "sideCell": 1,
+            "palette": 0.0,
+            "font": "Dosis Light",
+            "colour": "#ffb45a",
+            "glow": 1.0,
+            "shade": 0.5
+        },
+        {
+            "name": "像素",
+            "coolerCell": 4,
+            "sideCell": 2,
+            "palette": 1.0,
+            "font": "Dosis Light",
+            "colour": "#ffb45a",
+            "glow": 1.0,
+            "shade": 0.5
+        }
+    ],
+    "parts": [
+        "cooler",
+        "side",
+        "sideWide"
+    ],
+    "cooler": {
+        "pass": 0,
+        "exposure": 0.550000011920929,
+        "top": [
+            8.0,
+            4.0,
+            8.0,
+            4.0,
+            4.0
+        ],
+        "glass": 0.0,
+        "wallLamp": true,
+        "digits": [
+            932.0,
+            506.0,
+            172.0,
+            120.0
+        ],
+        "tubes": [
+            63.5,
+            88.5,
+            112.5
+        ],
+        "values": [
+            {
+                "name": "_WallFall",
+                "value": 1.5,
+                "vector": []
+            }
+        ]
+    },
+    "side": {
+        "pass": 1,
+        "exposure": 0.550000011920929,
+        "top": [
+            2.0
+        ],
+        "glass": 0.1599999964237213,
+        "wallLamp": true,
+        "digits": [],
+        "tubes": [],
+        "values": [
+            {
+                "name": "_WallFall",
+                "value": 1.2999999523162842,
+                "vector": []
+            }
+        ]
+    },
+    "sideWide": {
+        "pass": 1,
+        "exposure": 0.550000011920929,
+        "top": [
+            2.0
+        ],
+        "glass": 0.09600000083446503,
+        "wallLamp": true,
+        "digits": [],
+        "tubes": [],
+        "values": [
+            {
+                "name": "_WallFall",
+                "value": 1.2999999523162842,
+                "vector": []
+            }
+        ]
+    }
+}

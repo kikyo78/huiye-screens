@@ -1,0 +1,53 @@
+# Unity
+/Library/
+/Temp/
+/Logs/
+/UserSettings/
+/obj/
+/Build/
+*.csproj
+*.sln
+*.slnx
+
+# Media of other programs (KANALI, TURZX): not ours, only for use on this computer. Tools~/import_media.py fetches them from the programs you have installed.
+/Assets/StreamingAssets/Content/水冷屏/
+/Assets/StreamingAssets/Content/侧屏/
+/Assets/StreamingAssets/Content/图标/KANALI/
+/Assets/StreamingAssets/Content/字体/导入/
+/Assets/StreamingAssets/Content/缩略图/
+# own templates may contain pictures of a TURZX theme
+/Assets/StreamingAssets/Content/HUD/*/我的模板*/
+/Assets/StreamingAssets/Content/**/*.meta
+
+# Results of Blender renders that can be made again
+/Blender~/**/tmp/
+/Scenes~/**/tmp/
+/Blender~/out/
+/Blender~/out_full/
+
+# Old real-time 3D version of the library (replaced by the layered pictures in Scenes~; its meshes are far over GitHub's size limit)
+/Assets/Library3D/
+/Assets/Library3D.meta
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Leftovers that nothing uses any more (kept on this PC, not published)
+/Assets/TutorialInfo/
+/Assets/TutorialInfo.meta
+/Assets/Readme.asset
+/Assets/Readme.asset.meta
+/Assets/Scenes/
+/Assets/Scenes.meta
+/Blender~/codex/
+/Blender~/side/
+/Blender~/side_wall.py
+/Blender~/side_things.py
+/Blender~/logo/logo_a.png
+/Blender~/logo/logo_c.png
+/Blender~/logo/logo_d.png
+# build.sh output; the program uses the copy in Assets/StreamingAssets/接收端
+/Receiver~/stream.jar
+# Apache-licensed and unused (Noto Sans SC covers the same characters)
+/Assets/StreamingAssets/Content/字体/开源/NotoSansCJK-Regular-1.otf

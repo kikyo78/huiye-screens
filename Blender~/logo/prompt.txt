@@ -1,0 +1,15 @@
+Use the imagegen skill (built-in image_gen tool). Make 4 separate images, each one logo mark, and copy each finished PNG into the current folder under the given name. Do not write code to draw them, do not make contact sheets, do not touch anything outside this folder.
+
+What the mark stands for: a small Windows program that puts living rainforest scenes and glowing readouts on the two little screens inside a PC. The idea to keep: a nixie tube (an old glowing number tube) whose glowing filament is a leaf.
+
+Style for all four: modern flat vector app logo, as a senior brand designer would draw it. One single solid shape language, at most two colours, even line weight, confident curves, optical balance, works at 24 pixels, generous empty space. Absolutely flat: no gradients, no shadows, no 3D, no texture, no outline around the canvas, no mock-up, no text or letters. Square image, mark centred and filling about 70 percent. Solid warm orange #F29A3C on a plain, perfectly even near-black #141814 background.
+
+Four clearly different directions:
+1. logo_a.png: pure negative space. One solid rounded capsule (the tube) in orange, with a single elegant leaf cut out of it in the background colour; the stem of the leaf runs down and out through the flat bottom of the capsule. Nothing else.
+2. logo_b.png: one continuous line of constant thickness with round ends that draws the dome of the tube and, without lifting, curls inside into a leaf shape.
+3. logo_c.png: two overlapping leaves or halves that together make the silhouette of the tube's dome, split by one clean vertical gap that reads as both midrib and filament; a short flat bar below as the base.
+4. logo_d.png: very geometric: built only from quarter circles and a square on a grid, Swiss poster style; a tall shape with a round top, inside it one leaf made of two quarter circles.
+
+Avoid: pins and legs under the tube, small veins, thin details, anything that looks like a birdcage, a lantern, a bell jar with feet, a padlock or a light bulb icon.
+
+Afterwards list the four files with their pixel sizes.

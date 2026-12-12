@@ -1,0 +1,63 @@
+{
+ "name": "雨林图书馆",
+ "author": "",
+ "looks": [
+  {
+   "name": "写实",
+   "coolerCell": 1,
+   "sideCell": 1,
+   "palette": 0,
+   "font": "Dosis Light",
+   "colour": "#ffb45a",
+   "glow": 1,
+   "shade": 0.5
+  },
+  {
+   "name": "像素",
+   "coolerCell": 4,
+   "sideCell": 2,
+   "palette": 1,
+   "font": "Dosis Light",
+   "colour": "#ffb45a",
+   "glow": 1,
+   "shade": 0.5
+  }
+ ],
+ "cooler": {
+  "wallLamp": true,
+  "values": [
+   {
+    "name": "_WallFall",
+    "value": 1.5
+   }
+  ]
+ },
+ "side": {
+  "pass": 1,
+  "top": [
+   2
+  ],
+  "wallLamp": true,
+  "values": [
+   {
+    "name": "_WallFall",
+    "value": 1.3
+   }
+  ],
+  "glass": 0.16
+ },
+ "sideWide": {
+  "pass": 1,
+  "top": [
+   2
+  ],
+  "wallLamp": true,
+  "values": [
+   {
+    "name": "_WallFall",
+    "value": 1.3
+   }
+  ],
+  "glass": 0.096
+ }
+}

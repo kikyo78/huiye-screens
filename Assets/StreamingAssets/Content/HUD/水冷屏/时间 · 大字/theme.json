@@ -1,0 +1,77 @@
+{
+ "name": "时间 · 大字",
+ "width": 2240,
+ "height": 1080,
+ "glow": 0.6,
+ "items": [
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据_h:m",
+   "posX": 110,
+   "posY": 900,
+   "m_data": {
+    "DataName": "TIME",
+    "ShowUnit": false,
+    "Long": false
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 330,
+    "color": "theme",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "时间",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 116,
+   "posY": 985,
+   "m_data": {
+    "DataName": "DATE",
+    "ShowUnit": false,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 58,
+    "color": "theme:0.85",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "日期",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 440,
+   "posY": 985,
+   "m_data": {
+    "DataName": "DAY",
+    "ShowUnit": false,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 58,
+    "color": "theme:0.85",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "日期",
+   "role": "value"
+  }
+ ]
+}

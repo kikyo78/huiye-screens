@@ -1,0 +1,109 @@
+{
+ "styles": [
+  {
+   "page": "Catch Me If You Can",
+   "font": "Rajdhani Medium",
+   "colour": "#8df2e2",
+   "glow": 0.3,
+   "shade": 0.5
+  },
+  {
+   "page": "Cooling delivery",
+   "font": "Saira Condensed Light",
+   "colour": "#eef8ff",
+   "glow": 0,
+   "shade": 0.5
+  },
+  {
+   "page": "Cyber Bunker",
+   "font": "Chakra Petch SemiBold",
+   "colour": "#ffb52e",
+   "glow": 0.35,
+   "shade": 0.5
+  },
+  {
+   "page": "Edge Of Dream",
+   "font": "Saira Condensed Light",
+   "colour": "#dfe9ee",
+   "glow": 0,
+   "shade": 0.5
+  },
+  {
+   "page": "Exo-Ecologies",
+   "font": "Fredoka",
+   "colour": "#fff1e2",
+   "glow": 0,
+   "shade": 0.5
+  },
+  {
+   "page": "Gift of TRYX",
+   "font": "Montserrat SemiBold",
+   "colour": "#ffffff",
+   "glow": 0,
+   "shade": 0.5
+  },
+  {
+   "page": "Go Duck",
+   "font": "Baloo 2",
+   "colour": "#ffd83a",
+   "glow": 0,
+   "shade": 0.5
+  },
+  {
+   "page": "Migration",
+   "font": "Michroma",
+   "colour": "#d3edff",
+   "glow": 0.3,
+   "shade": 0.5
+  },
+  {
+   "page": "Oasis",
+   "font": "Dosis Medium",
+   "colour": "#dbe98f",
+   "glow": 0.2,
+   "shade": 0.5
+  },
+  {
+   "page": "Quantum Time Capsule",
+   "font": "HarmonyOS Sans Thin",
+   "colour": "#ffffff",
+   "glow": 0,
+   "shade": 0.5
+  },
+  {
+   "page": "Racing",
+   "font": "Russo One",
+   "colour": "#def750",
+   "glow": 0,
+   "shade": 0.5
+  },
+  {
+   "page": "Shuttle",
+   "font": "Quantico",
+   "colour": "#ffdcb4",
+   "glow": 0.3,
+   "shade": 0.5
+  },
+  {
+   "page": "Sweet Cool Acrylic",
+   "font": "Jersey 10",
+   "colour": "#f3ffc4",
+   "glow": 0,
+   "shade": 0.5
+  },
+  {
+   "page": "The Battle of Ice and Fire",
+   "font": "Audiowide",
+   "colour": "#ffffff",
+   "glow": 0.4,
+   "shade": 0.5
+  },
+  {
+   "page": "Thermal Energy · Prohibited",
+   "font": "Tektur",
+   "colour": "#ffb04a",
+   "glow": 0.4,
+   "shade": 0.5
+  }
+ ]
+}

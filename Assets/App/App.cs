@@ -1,0 +1,107 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
+using UnityEngine;
+
+/// <summary>Two screens. Each shows a background (scene, film or picture) and a HUD over it. Looks for new pages and layouts whenever the window comes to the front.</summary>
+public class App : MonoBehaviour
+{
+    public class Output
+    {
+        public Panel panel; public RenderTexture picture; public Page page, right; public Hud hud; public Settings.ScreenSet set; public double since; public bool asleep;
+        public RenderTexture work, half0, half1;   // only there while they are needed
+        public const string OwnGround = "HUD 自带背景";
+    }
+    public static App I { get; private set; }
+    public readonly Output[] outputs = { new Output { panel = Panel.Cooler }, new Output { panel = Panel.Side } };
+    public List<Page> Pages { get; private set; } = new(); public List<Hud> Huds { get; private set; } = new(); public Settings S { get; private set; }
+    [StructLayout(LayoutKind.Sequential)] struct Last { public uint size, time; } [DllImport("user32")] static extern bool GetLastInputInfo(ref Last l);
+    float saveAt = -1, hudAt = -1; double checkAt; public Sender ToCooler { get; private set; } public Sender ToSide { get; private set; }
+
+    void Awake()
+    {
+        I = this; Application.runInBackground = true; Application.targetFrameRate = 30; QualitySettings.vSyncCount = 0; S = Settings.Load(); outputs[0].set = S.cooler; outputs[1].set = S.side;
+        outputs[0].picture = new RenderTexture(2240, 1080, 0) { name = "水冷屏" }; outputs[0].picture.Create(); MakeSide(); Pages = PageList.Find(); Huds = Hud.Find(); foreach (var o in outputs) { o.hud = FirstHud(o); o.hud?.Open(o.set.page == Output.OwnGround); Show(o, o.set.page); if (o.set.split) ShowRight(o, o.set.right); }
+        Encoder.Choose(); var log = System.IO.Path.Combine(Application.persistentDataPath, "推送记录.txt"); ToCooler = new CoolerSender(System.IO.Path.Combine(Application.streamingAssetsPath, "接收端/stream.jar"), log); var clear = new Texture2D(480, 1920, TextureFormat.RGBA32, false); clear.SetPixels32(new Color32[480 * 1920]); ToSide = new SideSender(clear.EncodeToPNG(), log); Destroy(clear);
+        var a = Environment.GetCommandLineArgs(); double Arg(string n) { int i = Array.IndexOf(a, n); return i > 0 && i + 1 < a.Length && double.TryParse(a[i + 1], out var v) ? v : 0; } double c = Arg("-send"), d = Arg("-sendside"); if (c > 0 || S.send) ToCooler.Set(true, c); if (d > 0 || S.sendSide) ToSide.Set(true, d);   // -send 600: for ten minutes, for tests
+    }
+    void MakeSide() { PageList.SideWide = S.side.wide; var o = outputs[1]; if (o.picture) o.picture.Release(); if (o.work) { o.work.Release(); Destroy(o.work); o.work = null; } o.picture = S.side.wide ? new RenderTexture(1920, 480, 0) { name = "副屏" } : new RenderTexture(480, 1920, 0) { name = "副屏" }; o.picture.Create(); }
+    /// <summary>The side screen stands or lies: scene, HUD and lists change with it.</summary>
+    public void Turn(bool wide)
+    {
+        var o = outputs[1]; if (wide == S.side.wide) return; SaveHuds(); var n = o.set.pageOther; o.set.pageOther = o.set.page; if (n == "") n = o.set.page == Output.OwnGround ? "" : o.set.page; o.page?.Close(); o.page = null; o.hud?.Close(); S.side.wide = wide; MakeSide(); (o.set.hud, o.set.hudOther) = (o.set.hudOther, o.set.hud); (o.set.edited, o.set.editedOther) = (o.set.editedOther, o.set.edited); o.set.hudX = o.set.hudY = 0; o.set.hudZoom = 1;
+        o.hud = FirstHud(o); o.set.hud = o.hud?.name ?? "-"; o.hud?.Open(false); Show(o, n);
+    }
+    public IEnumerable<Page> For(Panel p) => Pages.Where(x => x.Fits(p));
+    /// <summary>Layouts that fit the way the screen stands.</summary>
+    public IEnumerable<Hud> HudsFor(Panel p) => Huds.Where(h => h.panel == p && !h.Turned);
+    /// <summary>Settings are written a moment after the last change, not for every step of a slider.</summary>
+    public void Changed() => saveAt = Time.unscaledTime + 1;
+    /// <summary>A page that cannot be opened stays black and says why; it must not take the rest of the program away.</summary>
+    static void Open(Output o, Page p) { if (p == null || o.asleep) return; try { p.Open(o.panel); } catch (Exception e) { Debug.LogError(e.Message); Window.Tell(e.Message); } }
+    public void Show(Output o, string name)
+    {
+        bool own = name == Output.OwnGround; var next = own ? null : For(o.panel).FirstOrDefault(x => x.Name == name) ?? For(o.panel).FirstOrDefault(); if (!own && next == o.page && next != null) return;
+        if (next != null && next == o.right) { if (o.page is FilePage) { (o.page, o.right) = (o.right, o.page); o.set.before = o.right.Name; o.set.page = o.page.Name; o.set.right = o.right.Name; o.since = Time.unscaledTimeAsDouble; Changed(); return; } o.right.Close(); o.right = null; }   // it is already open on the right face: they change places
+        if (o.page != null && next != null) o.set.before = o.page.Name; o.page?.Close(); o.page = next; o.since = Time.unscaledTimeAsDouble; o.set.page = own ? name : next?.Name ?? ""; Open(o, next); if (o.hud != null) { o.hud.Close(); o.hud.Open(next == null && !o.asleep); } Changed();
+    }
+    /// <summary>Shows a template. Changes the user makes go into a working copy (see Edited).</summary>
+    public void ShowHud(Output o, string name)
+    {
+        var next = HudsFor(o.panel).FirstOrDefault(x => x.name == name); o.hud?.Close(); o.hud = next; o.set.hud = next?.name ?? "-";   // "-": no text, chosen by the user
+        o.set.edited = false; next?.Open(o.page == null && o.set.page == Output.OwnGround); Changed();
+    }
+    /// <summary>The layout was changed: from now on the working copy counts; it is saved a moment later.</summary>
+    public void Edited(Output o) { if (o.hud == null) return; if (!o.set.edited || o.hud.dir != Hud.WorkDir(o.panel)) { var w = o.hud.WorkCopy(); if (w != o.hud) { w.Open(o.page == null); o.hud = w; } o.set.edited = true; } hudAt = Time.unscaledTime + 1; Changed(); }
+    Hud FirstHud(Output o) { var d = Hud.WorkDir(o.panel); if (o.set.edited && System.IO.File.Exists(System.IO.Path.Combine(d, "theme.json"))) try { var t = JsonUtility.FromJson<Hud.Theme>(System.IO.File.ReadAllText(System.IO.Path.Combine(d, "theme.json"))); return new Hud(o.panel, d, o.set.hud, !t.foreign, t.films); } catch (Exception e) { Debug.LogException(e); } o.set.edited = false; if (o.set.hud == "-") return null; return HudsFor(o.panel).FirstOrDefault(x => x.name == o.set.hud) ?? HudsFor(o.panel).FirstOrDefault(x => x.own); }
+    void SaveHuds() { hudAt = -1; foreach (var o in outputs) if (o.set.edited && o.hud != null && o.hud.dir == Hud.WorkDir(o.panel)) o.hud.Save(o.hud.dir); }
+    /// <summary>name "": the right face shows the same as the left again.</summary>
+    public void ShowRight(Output o, string name) { var next = For(o.panel).FirstOrDefault(x => x is FilePage && x.Name == name); if (next == o.right || next == o.page) return; o.right?.Close(); o.right = next; o.set.right = next?.Name ?? ""; Open(o, next); Changed(); }
+    public Hud.Look LookFor(Output o)
+    {
+        var s = PageStyle.For(o.page?.Name); ColorUtility.TryParseHtmlString(string.IsNullOrEmpty(o.set.colour) ? s.colour : o.set.colour, out var c); bool dark = o.page?.Bright ?? false; Color ink = new(.09f, .08f, .06f), light = new(.96f, .90f, .80f);
+        return new Hud.Look { ink = dark ? ink : light, paper = dark ? light : ink, accent = new Color(1, .64f, .30f), theme = c, font = string.IsNullOrEmpty(o.set.font) ? s.font : o.set.font, glow = s.glow * o.set.glow, shade = s.shade, cell = o.panel == Panel.Cooler ? o.page?.Cell ?? 1 : 1 };
+    }
+    void LateUpdate()
+    {
+        Readings.Fahrenheit = S.fahrenheit; WindowsReadings.Network = S.network; Readings.Tick(); ScenePage.Hour = S.hour; ScenePage.Wind = S.wind; Wall.Colour = S.wallColour; Wall.Bright = S.wallBright; Wall.AllDay = S.wallAllDay;
+        if (saveAt > 0 && Time.unscaledTime > saveAt) { saveAt = -1; S.Save(); } if (hudAt > 0 && Time.unscaledTime > hudAt) SaveHuds(); if (Time.unscaledTimeAsDouble > checkAt) { checkAt = Time.unscaledTimeAsDouble + 1; Safe(EverySecond); } foreach (var o in outputs) if (!o.asleep) Safe(() => Draw(o)); ToCooler.Frame(outputs[0].picture); ToSide.Frame(outputs[1].picture, S.side.wide);
+    }
+    string failed = ""; void Safe(Action a) { try { a(); } catch (Exception e) { if (e.Message != failed) Debug.LogException(e); failed = e.Message; } }   // one broken page must not take the other screen away; told once
+    void EverySecond()
+    {
+        var l = new Last { size = 8 }; bool idle = S.sleepMinutes > 0 && GetLastInputInfo(ref l) && unchecked((uint)Environment.TickCount - l.time) > S.sleepMinutes * 60000u;
+        foreach (var o in outputs)
+        {
+            if (idle != o.asleep) { o.asleep = idle; bool own = o.page == null && o.set.page == Output.OwnGround; if (idle) { o.page?.Close(); o.right?.Close(); o.hud?.Close(); Black(o.picture); } else { Open(o, o.page); if (o.set.split) Open(o, o.right); if (o.hud != null) { o.hud.Close(); o.hud.Open(own); } } }   // asleep: black, nothing is drawn
+            if (!o.set.split && o.right != null) { o.right.Close(); o.right = null; } if (idle) continue; double on = Time.unscaledTimeAsDouble - o.since;
+            if (o.set.play > 0 && o.page != null && on > o.set.minutes * 60) { var l2 = For(o.panel).Where(p => p != o.right && (o.set.list.Count > 0 ? o.set.list.Contains(p.Name) : p.Group == o.page.Group)).ToList(); if (l2.Count > 1) { int i = l2.IndexOf(o.page); Show(o, l2[o.set.play == 1 ? (i + 1) % l2.Count : (i + UnityEngine.Random.Range(1, l2.Count)) % l2.Count].Name); } o.since = Time.unscaledTimeAsDouble; }
+            else if (S.burnIn && o.set.play == 0 && o.page != null && on > 3600) { var b = o.set.before != "" && o.set.before != o.page.Name && For(o.panel).Any(p => p.Name == o.set.before && p != o.right) ? o.set.before : For(o.panel).FirstOrDefault(p => p != o.page && p != o.right && p.Group == o.page.Group)?.Name; if (b != null) Show(o, b); }   // against burnt-in pictures: every hour the two pages used last change places
+        }
+        Application.targetFrameRate = idle ? 4 : 30;
+    }
+    static RenderTexture Need(ref RenderTexture t, bool need, int w, int h) { if (need && !t) { t = new RenderTexture(w, h, 0); t.Create(); } if (!need && t) { t.Release(); Destroy(t); t = null; } return t; }
+    static void Black(RenderTexture t) { var a = RenderTexture.active; RenderTexture.active = t; GL.Clear(false, true, Color.black); RenderTexture.active = a; }
+    /// <summary>Background, its mirror or filter, the writing over it (never mirrored), brightness, and turned as the screen is mounted.</summary>
+    void Draw(Output o)
+    {
+        var s = o.set; int w = o.picture.width, h = o.picture.height; bool split = s.split && o.right != null && o.page is FilePage, change = s.mirror || s.filter > 0; Need(ref o.work, change || s.turn, w, h); Need(ref o.half0, split, w / 2, h); Need(ref o.half1, split, w / 2, h); var m = Pen.Mat; var ground = change ? o.work : o.picture;
+        Black(ground); if (split) { Black(o.half0); Black(o.half1); o.page.Draw(o.half0); o.right.Draw(o.half1); Graphics.CopyTexture(o.half0, 0, 0, 0, 0, w / 2, h, ground, 0, 0, 0, 0); Graphics.CopyTexture(o.half1, 0, 0, 0, 0, w / 2, h, ground, 0, 0, w / 2, 0); } else o.page?.Draw(ground);
+        if (change) { m.SetVector("_End", new Vector4(0, s.mirror ? 1 : 0, 0, s.filter)); m.SetVector("_Rain", new Vector4(s.filterStrength, (float)(Time.timeAsDouble % (1000 * Math.PI)), w, h)); Graphics.Blit(o.work, o.picture, m, 5); }
+        // the cooler has an AMOLED panel: the text wanders by a few pixels, so slowly that nobody sees it, and does not burn in at one place
+        var look = LookFor(o); double min = o.panel == Panel.Cooler ? Time.timeAsDouble / 60 : 0; float step = Mathf.Max(1, look.cell); float Wander(double speed) => Mathf.Round(12 * (float)Math.Sin(min * speed) / step) * step;
+        o.hud?.Draw(o.picture, look, s.hudX * w + Wander(.21), s.hudY * h + Wander(.13), s.hudZoom); if (s.bright < 1) { Pen.Begin(o.picture, w, h); Pen.Box(0, 0, w, h, new Color(0, 0, 0, 1 - s.bright)); Pen.End(); }
+        if (s.turn) { Graphics.CopyTexture(o.picture, o.work); m.SetVector("_End", new Vector4(0, 0, 1, 0)); Graphics.Blit(o.work, o.picture, m, 5); }
+    }
+    void OnApplicationFocus(bool front) { if (front && Pages.Count > 0) Refresh(); }
+    /// <summary>Looks for new files.</summary>
+    public void Refresh()
+    {
+        Fonts.Refresh(); PageStyle.Refresh();
+        Pages = PageList.Find().Select(n => Pages.FirstOrDefault(p => p.Name == n.Name && p.GetType() == n.GetType() && p.Fits(Panel.Cooler) == n.Fits(Panel.Cooler) && p.Made == n.Made) ?? n).ToList(); Huds = Hud.Find().Select(n => Huds.FirstOrDefault(p => p.dir == n.dir && (!p.own || outputs.Any(o => o.hud == p))) ?? n).ToList();   // what is open stays as it is
+        // a newer version of a scene that is shown: close it on both screens first, only then is the old one out of memory
+        var old = outputs.Where(o => o.page is ScenePage && !Pages.Contains(o.page) && Pages.Any(p => p.Name == o.page.Name)).ToList(); foreach (var o in old) { o.page.Close(); o.page = null; } foreach (var o in old) Show(o, o.set.page);
+    }
+    void OnDestroy() { ToCooler?.Close(); ToSide?.Close(); if (saveAt > 0) S.Save(); if (hudAt > 0) SaveHuds(); foreach (var o in outputs) { o.page?.Close(); o.right?.Close(); o.hud?.Close(); if (o.picture) o.picture.Release(); } Readings.Close(); }
+}

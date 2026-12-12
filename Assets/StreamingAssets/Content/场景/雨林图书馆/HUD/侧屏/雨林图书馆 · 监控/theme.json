@@ -1,0 +1,1336 @@
+{
+ "name": "雨林图书馆 · 监控",
+ "width": 480,
+ "height": 1920,
+ "glow": 0.5,
+ "items": [
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 150,
+   "width": 400,
+   "height": 5,
+   "FrontColor": "theme",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "分隔线",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据_h:m",
+   "posX": 34,
+   "posY": 308,
+   "m_data": {
+    "DataName": "TIME",
+    "ShowUnit": false,
+    "Long": false
+   },
+   "fontConfig": {
+    "name": "Dosis Light",
+    "size": 178,
+    "color": "theme",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "时间",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 40,
+   "posY": 348,
+   "m_data": {
+    "DataName": "DATE",
+    "ShowUnit": false,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 27,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "日期",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 248,
+   "posY": 348,
+   "m_data": {
+    "DataName": "DAY",
+    "ShowUnit": false,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 27,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "日期",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 376,
+   "width": 400,
+   "height": 5,
+   "FrontColor": "theme",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "CPU 分隔线",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 40,
+   "posY": 428,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "CPU",
+    "Value": "CPU"
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 44,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "CPU 标题",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 130,
+   "posY": 426,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "状态",
+    "Value": "状态"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 27,
+    "color": "#f3e6cc",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "CPU 标题"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 440,
+   "posY": 424,
+   "m_data": {
+    "DataName": "CPUMODEL",
+    "ShowUnit": true,
+    "Long": false
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 2
+    }
+   },
+   "group": "CPU 标题",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 446,
+   "width": 400,
+   "height": 1.5,
+   "FrontColor": "#f3e6cc:0.55",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "CPU 标题",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 34,
+   "posY": 588,
+   "m_data": {
+    "DataName": "CPUTEMP",
+    "ShowUnit": false,
+    "Long": false
+   },
+   "fontConfig": {
+    "name": "Dosis Light",
+    "size": 176,
+    "color": "theme",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "CPU 温度",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 228,
+   "posY": 498,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "°C",
+    "Value": "°C"
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 30,
+    "color": "#f3e6cc:0.75",
+    "isBold": false,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "unit",
+   "group": "CPU 温度"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 40,
+   "posY": 628,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "CPU 温度",
+    "Value": "CPU 温度"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 23,
+    "color": "#f3e6cc",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "CPU 温度"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 288,
+   "posY": 480,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "占用",
+    "Value": "占用"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "CPU 占用"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 288,
+   "posY": 522,
+   "m_data": {
+    "DataName": "CPULOAD",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 36,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "CPU 占用",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 288,
+   "posY": 544,
+   "width": 152,
+   "height": 1.5,
+   "FrontColor": "#f3e6cc:0.55",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "CPU 频率",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 288,
+   "posY": 574,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "频率",
+    "Value": "频率"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "CPU 频率"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 288,
+   "posY": 616,
+   "m_data": {
+    "DataName": "CPUCLOCK",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 36,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "CPU 频率",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 646,
+   "width": 400,
+   "height": 1.5,
+   "FrontColor": "#f3e6cc:0.55",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "CPU 功耗",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 40,
+   "posY": 678,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "功耗",
+    "Value": "功耗"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "CPU 功耗"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 40,
+   "posY": 720,
+   "m_data": {
+    "DataName": "CPUPWR",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 36,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "CPU 功耗",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 288,
+   "posY": 678,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "电压",
+    "Value": "电压"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "CPU 电压"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 288,
+   "posY": 720,
+   "m_data": {
+    "DataName": "CPUVOLTAGE",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 36,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "CPU 电压",
+   "role": "value"
+  },
+  {
+   "type": "GraphLine",
+   "DisplayName": "曲线",
+   "posX": 40,
+   "posY": 738,
+   "width": 400,
+   "height": 52,
+   "lineWidth": 2,
+   "LineColor": "theme",
+   "FillColor": "theme:0.18",
+   "maxValue": 100,
+   "m_data": {
+    "DataName": "CPULOAD",
+    "queueLen": 60
+   },
+   "group": "CPU 占用曲线",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 790,
+   "width": 400,
+   "height": 1.5,
+   "FrontColor": "#f3e6cc:0.55",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "CPU 占用曲线",
+   "role": ""
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 810,
+   "width": 400,
+   "height": 5,
+   "FrontColor": "theme",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "GPU 分隔线",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 40,
+   "posY": 862,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "GPU",
+    "Value": "GPU"
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 44,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "GPU 标题",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 130,
+   "posY": 860,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "状态",
+    "Value": "状态"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 27,
+    "color": "#f3e6cc",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "GPU 标题"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 440,
+   "posY": 858,
+   "m_data": {
+    "DataName": "GPUMODEL",
+    "ShowUnit": true,
+    "Long": false
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 2
+    }
+   },
+   "group": "GPU 标题",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 880,
+   "width": 400,
+   "height": 1.5,
+   "FrontColor": "#f3e6cc:0.55",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "GPU 标题",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 34,
+   "posY": 1022,
+   "m_data": {
+    "DataName": "GPUTEMP",
+    "ShowUnit": false,
+    "Long": false
+   },
+   "fontConfig": {
+    "name": "Dosis Light",
+    "size": 176,
+    "color": "theme",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "GPU 温度",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 228,
+   "posY": 932,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "°C",
+    "Value": "°C"
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 30,
+    "color": "#f3e6cc:0.75",
+    "isBold": false,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "unit",
+   "group": "GPU 温度"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 40,
+   "posY": 1062,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "GPU 温度",
+    "Value": "GPU 温度"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 23,
+    "color": "#f3e6cc",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "GPU 温度"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 288,
+   "posY": 914,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "占用",
+    "Value": "占用"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "GPU 占用"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 288,
+   "posY": 956,
+   "m_data": {
+    "DataName": "GPULOAD",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 36,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "GPU 占用",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 288,
+   "posY": 978,
+   "width": 152,
+   "height": 1.5,
+   "FrontColor": "#f3e6cc:0.55",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "GPU 频率",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 288,
+   "posY": 1008,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "频率",
+    "Value": "频率"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "GPU 频率"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 288,
+   "posY": 1050,
+   "m_data": {
+    "DataName": "GPUCLOCK",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 36,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "GPU 频率",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 1080,
+   "width": 400,
+   "height": 1.5,
+   "FrontColor": "#f3e6cc:0.55",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "GPU 功耗",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 40,
+   "posY": 1112,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "功耗",
+    "Value": "功耗"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "GPU 功耗"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 40,
+   "posY": 1154,
+   "m_data": {
+    "DataName": "GPUPWR",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 36,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "GPU 功耗",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 288,
+   "posY": 1112,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "电压",
+    "Value": "电压"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "GPU 电压"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 288,
+   "posY": 1154,
+   "m_data": {
+    "DataName": "GPUVOLTAGE",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 36,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "GPU 电压",
+   "role": "value"
+  },
+  {
+   "type": "GraphLine",
+   "DisplayName": "曲线",
+   "posX": 40,
+   "posY": 1172,
+   "width": 400,
+   "height": 52,
+   "lineWidth": 2,
+   "LineColor": "theme",
+   "FillColor": "theme:0.18",
+   "maxValue": 100,
+   "m_data": {
+    "DataName": "GPULOAD",
+    "queueLen": 60
+   },
+   "group": "GPU 占用曲线",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 1224,
+   "width": 400,
+   "height": 1.5,
+   "FrontColor": "#f3e6cc:0.55",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "GPU 占用曲线",
+   "role": ""
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 1244,
+   "width": 400,
+   "height": 5,
+   "FrontColor": "theme",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "表格分隔线",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 40,
+   "posY": 1285.96,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "内存",
+    "Value": "内存"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "内存"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 248,
+   "posY": 1287.08,
+   "m_data": {
+    "DataName": "RAMLOAD",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 33,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "内存",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 1305,
+   "width": 400,
+   "height": 1.5,
+   "FrontColor": "#f3e6cc:0.55",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "显存",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 40,
+   "posY": 1341.96,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "显存",
+    "Value": "显存"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "显存"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 248,
+   "posY": 1343.08,
+   "m_data": {
+    "DataName": "GPURAMLOAD",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 33,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "显存",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 1361,
+   "width": 400,
+   "height": 1.5,
+   "FrontColor": "#f3e6cc:0.55",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "主板",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 40,
+   "posY": 1397.96,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "主板",
+    "Value": "主板"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "主板"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 248,
+   "posY": 1399.08,
+   "m_data": {
+    "DataName": "MBTEMP",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 33,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "主板",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 1417,
+   "width": 400,
+   "height": 1.5,
+   "FrontColor": "#f3e6cc:0.55",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "水泵",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 40,
+   "posY": 1453.96,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "水泵",
+    "Value": "水泵"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "水泵"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 248,
+   "posY": 1455.08,
+   "m_data": {
+    "DataName": "WATERPUMP",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 33,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "水泵",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 1473,
+   "width": 400,
+   "height": 1.5,
+   "FrontColor": "#f3e6cc:0.55",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "屏幕小风扇",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 40,
+   "posY": 1509.96,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "屏幕小风扇",
+    "Value": "屏幕小风扇"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "屏幕小风扇"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 248,
+   "posY": 1511.08,
+   "m_data": {
+    "DataName": "COOLERFAN",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 33,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "屏幕小风扇",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 1529,
+   "width": 400,
+   "height": 1.5,
+   "FrontColor": "#f3e6cc:0.55",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "下载",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 40,
+   "posY": 1565.96,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "下载",
+    "Value": "下载"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "下载"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 248,
+   "posY": 1567.08,
+   "m_data": {
+    "DataName": "DOWNDSPEED",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 33,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "下载",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 1585,
+   "width": 400,
+   "height": 1.5,
+   "FrontColor": "#f3e6cc:0.55",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "上传",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 40,
+   "posY": 1621.96,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "上传",
+    "Value": "上传"
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "size": 22,
+    "color": "#f3e6cc:0.75",
+    "isBold": true,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "role": "name",
+   "group": "上传"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 248,
+   "posY": 1623.08,
+   "m_data": {
+    "DataName": "UPSPEED",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "Dosis Medium",
+    "size": 33,
+    "color": "#f3e6cc",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "上传",
+   "role": "value"
+  }
+ ]
+}
