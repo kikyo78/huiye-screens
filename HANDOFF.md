@@ -46,9 +46,10 @@
 
 **现状**
 
-- 0.1 内测版，只有 Windows 64 位。两块屏都在作者的真机上跑通了。
+- 0.1.1 内测版，只有 Windows 64 位。两块屏都在作者的真机上跑通了。
+- 更新记录：0.1（2026-12-12）第一次公开；0.1.1（2026-12-12）KANALI 装在哪个文件夹都能找到，先开辉叶、后开 KANALI 时温度会自己接上，不用重开。
 - 公开仓库：https://github.com/kikyo78/huiye-screens
-- 发布页：https://github.com/kikyo78/huiye-screens/releases/latest （tag `v0.1.0`，附件 `huiye-0.1-windows-x64.zip`，约 81 MB）
+- 发布页：https://github.com/kikyo78/huiye-screens/releases/latest （最新 tag `v0.1.1`，附件 `huiye-0.1.1-windows-x64.zip`，约 82 MB）
 - 【作者实测，2026-12-12，作者的电脑：Windows 11 Pro、RTX 5070 Ti】
   - 水冷屏约 30 帧，延迟约 0.2 秒；副屏约 30 帧，延迟约 0.1 秒
   - 辉叶约占 0.5% CPU，ffmpeg 约 0.3%；GPU 3D 约 1.6–2%，NVENC 约 5–7%；内存约 480–590 MB
@@ -76,7 +77,7 @@
 
 辉叶还用着 KANALI 的两样东西：
 
-- adb：`C:\Program Files\KANALI\bin\adb.exe`，路径写死在 `Cooler.cs:10`。
+- adb：KANALI 文件夹里的 `bin\adb.exe`。KANALI 文件夹按这个顺序找（`Cooler.Kanali`，`Cooler.cs`）：settings.json 里的 `adb`（填 KANALI 的文件夹、`KANALI.exe` 或 `adb.exe` 都行）→ 正在运行的 `KANALI.exe` 所在的文件夹（用 `QueryFullProcessImageNameW` 读，KANALI 以管理员身份运行也读得到）→ 默认的 `C:\Program Files\KANALI`。找不到时每 10 秒重找一次；找到的位置会写进 `Player.log`（`KANALI: …`）。
 - CPU 温度：唯一来源是 KANALI 发给水冷屏的数据，辉叶从水冷屏的日志里读（`CoolerReadings.cs:8`）。没有水冷屏或者没开 KANALI，就没有 CPU 温度。
 
 所以：
@@ -90,7 +91,7 @@
 
 | 条件 | 程序做什么 | 窗口里显示 | 代码 |
 |---|---|---|---|
-| 找不到 KANALI 的 adb.exe | 不连接 | 没有找到 KANALI，水冷屏要靠它连接 | `CoolerSender.cs:17` |
+| 找不到 KANALI 的 adb.exe | 不连接 | 没有找到 KANALI：请先打开它，水冷屏要靠它连接 | `CoolerSender.cs:17` |
 | 超过 15 秒没收到风扇数据，或者从没收到过（年龄记为 999） | 不连接 | 没有收到水冷屏的数据：请打开 KANALI，并检查连接 | `CoolerSender.cs:17`，`CoolerReadings.cs:12-14` |
 | 从没收到过风扇数据（`Danger` 里的后备检查） | 不开始。`Missing` 先查，999 > 15 已经被上一行拦下，所以这行文字实际看不到【推论】 | 正在等水冷屏的风扇数据 | `CoolerSender.cs:20`，`Sender.cs:38` |
 | 小风扇设定超过 6 秒没更新 | 马上停 | 小风扇没有在更新，已停止推送 | `CoolerSender.cs:15`（`Silent = 6`），`:20` |
@@ -125,17 +126,17 @@
 - 改了 `Assets/App/Send/` 里任何文件、`Receiver~/Stream.java`、`Assets/App/Readings/CoolerReadings.cs`
 - 每次发版之前
 
-需要：Python 3.8 或更新（脚本用了 `:=`），只用标准库；KANALI 在默认目录；`-keep` 模式还要 PowerShell。先关掉已经开着的辉叶，打包设置了单实例（`Build.cs:14`）。
+需要：Python 3.8 或更新（脚本用了 `:=`），只用标准库；KANALI 不在默认目录时，先把环境变量 `KANALI` 设成它的文件夹；`-keep` 模式还要 PowerShell。先关掉已经开着的辉叶，打包设置了单实例（`Build.cs:14`）。
 
 ```powershell
 # 在仓库根目录运行。推水冷屏 600 秒，图片存到 Build/watch（Build/ 已被 .gitignore 排除）
-python -X utf8 Tools~/cooler_watch.py "Build/辉叶 0.1/辉叶.exe" 600 Build/watch
+python -X utf8 Tools~/cooler_watch.py "Build/辉叶 0.1.1/辉叶.exe" 600 Build/watch
 
 # 同时推副屏：多出来的参数原样交给辉叶（加 -keep 时不传）
-python -X utf8 Tools~/cooler_watch.py "Build/辉叶 0.1/辉叶.exe" 600 Build/watch -sendside 600
+python -X utf8 Tools~/cooler_watch.py "Build/辉叶 0.1.1/辉叶.exe" 600 Build/watch -sendside 600
 
 # 像用户那样启动（推不推由窗口里的开关决定），跑完一切正常就让辉叶继续开着
-python -X utf8 Tools~/cooler_watch.py "Build/辉叶 0.1/辉叶.exe" 3600 Build/watch -keep
+python -X utf8 Tools~/cooler_watch.py "Build/辉叶 0.1.1/辉叶.exe" 3600 Build/watch -keep
 ```
 
 它做的事（`cooler_watch.py:1-52`）：
@@ -179,7 +180,7 @@ python -X utf8 Tools~/cooler_watch.py "Build/辉叶 0.1/辉叶.exe" 3600 Build/w
 - 想手动清掉水冷屏上的接收端（只插着水冷屏这一台 adb 设备时），在 PowerShell 里执行和程序一样的清理命令：
 
 ```powershell
-Set-Location "C:\Program Files\KANALI"   # adb 需要的文件在 KANALI 的主文件夹里（Cooler.cs:12）
+Set-Location "C:\Program Files\KANALI"   # 装在别处就换成那个文件夹。 adb 需要的文件在 KANALI 的主文件夹里（Cooler.cs:12）
 .\bin\adb.exe shell "pkill -f rainforest_strea[m]; rm -rf /data/local/tmp/rainforest"
 ```
 
@@ -189,9 +190,9 @@ Set-Location "C:\Program Files\KANALI"   # adb 需要的文件在 KANALI 的主�
 
 ### 2.1 用发布包
 
-1. 从发布页下载 `huiye-0.1-windows-x64.zip`，解压到一个普通文件夹，比如 `D:\辉叶 0.1`。程序会往自己的 `辉叶_Data/StreamingAssets/Content` 里写东西（添加的视频图片、“我的模板”、解包的场景包），所以文件夹要可写。放进 `C:\Program Files` 可能写不进去【推论，没测过】。
+1. 从发布页下载 `huiye-0.1.1-windows-x64.zip`，解压到一个普通文件夹，比如 `D:\辉叶 0.1.1`。程序会往自己的 `辉叶_Data/StreamingAssets/Content` 里写东西（添加的视频图片、“我的模板”、解包的场景包），所以文件夹要可写。放进 `C:\Program Files` 可能写不进去【推论，没测过】。
 2. 装 ffmpeg：`winget install Gyan.FFmpeg`，或者把 `ffmpeg.exe` 放到 `辉叶.exe` 旁边。装完重开辉叶。
-3. 水冷屏：KANALI 装在默认目录 `C:\Program Files\KANALI`，并且开着。
+3. 水冷屏：KANALI 开着（装在哪个文件夹都行，找法见 1.1 的“adb”一条）。
 4. 副屏：先退出 TURZX，两个程序不能同时用这块屏。退出 TURZX 后副屏不亮，就重新插一下它的 USB。
 5. 运行 `辉叶.exe`，在“屏幕”页上方选“水冷屏”或“副屏”，按右上角的“应用到水冷屏 / 应用到副屏”。出现绿点和“正在水冷屏上显示”就是在显示了。按“停止”，水冷屏回到原来的画面。
 
@@ -226,7 +227,7 @@ Unity 菜单都在“雨林图书馆”下：
 | 菜单 | 做什么 | 代码 |
 |---|---|---|
 | 做启动场景 | 新建 `Assets/App/Main.unity`（一个物体“程序”，挂 `App` 和 `Window`），设为唯一的打包场景 | `Build.cs:11` |
-| 打包程序 | 打包到 `Build/辉叶 0.1/辉叶.exe`，见 11.2 | `Build.cs:12-18` |
+| 打包程序 | 打包到 `Build/辉叶 <版本>/辉叶.exe`（版本号是 `Window.Version`），见 11.2 | `Build.cs:12-18` |
 | 做场景包… | 见第 9 节和 `做场景包.md` | `MakeScenePack.cs:13` |
 | 导入调色表（所有场景共用） | 需要没公开的 `Blender~/out/`，新克隆的仓库里用不了，也用不着 | `MakeScenePack.cs:57` |
 
@@ -243,7 +244,7 @@ Unity 菜单都在“雨林图书馆”下：
   - 副屏：背景“雨林图书馆 · 像素”，HUD“雨林图书馆 · 大字”
 - 不按“应用到…”就什么都不发，`send`、`sendSide` 默认是 false（`Settings.cs:20`）。中间只是预览，预览上方一行写着当前状态（`WindowDesk.cs:36`），比如：
   - 这里是预览。点右上角“应用到水冷屏”，真的屏幕才会显示
-  - 没有找到 KANALI，水冷屏要靠它连接。可以先在这里布置，接上以后再应用
+  - 没有找到 KANALI：请先打开它，水冷屏要靠它连接。可以先在这里布置，接上以后再应用
 - 按下“应用到…”以后：显示“正在连接水冷屏”，连上后出现绿点和“正在水冷屏上显示”，预览上方显示“每秒 N 帧，延迟 X 秒”（`WindowDesk.cs:28-36`）。开关会保存，下次启动自动继续（`App.cs:27`）。
 - “状态”页显示各项读数。底部一行说明水冷屏数据有没有到（`WindowOptions.cs:116-118`）。
 - 第一次运行会在 `%USERPROFILE%\AppData\LocalLow\Huiye\辉叶\` 下生成 `settings.json` 等文件，见 4.7。
@@ -305,7 +306,7 @@ Unity 菜单都在“雨林图书馆”下：
 | `Receiver~/stream.jar` | `build.sh` 的输出，程序用的是 `Assets/StreamingAssets/接收端/stream.jar` | `:50-51` |
 | `Content/字体/开源/NotoSansCJK-Regular-1.otf` | 没用到，Apache 许可，Noto Sans SC 已经覆盖了同样的字 | `:52-53` |
 
-作者本机的 `Content` 里有上面这些厂商素材，所以本机打包出来的 `Build/辉叶 0.1/` 里也有。不要直接分享 `Build/` 里的文件夹，发布一律用 `Tools~/make_release.py` 打出来的 zip。
+作者本机的 `Content` 里有上面这些厂商素材，所以本机打包出来的 `Build/辉叶 <版本>/` 里也有。不要直接分享 `Build/` 里的文件夹，发布一律用 `Tools~/make_release.py` 打出来的 zip。
 
 ---
 
@@ -443,7 +444,7 @@ flowchart LR
 
 “应用到水冷屏”随时可以按，但 `CoolerSender.Missing` 不返回空就不会去连，状态行显示原因（`CoolerSender.cs:17`，`Sender.cs:38`）：
 
-1. `C:\Program Files\KANALI\bin\adb.exe` 存在（`Cooler.cs:10`）。
+1. 找得到 KANALI 的 `bin\adb.exe`（`Cooler.Installed`；找法见 1.1 的“adb”一条）。
 2. 15 秒内收到过风扇数据，说明 KANALI 在跑、水冷屏连着。
 
 连接时（`CoolerSender.cs:30-31`，`Cooler.cs:21-27`）：
@@ -535,7 +536,7 @@ flowchart LR
 
 | 文字 | 原因 | 怎么办 |
 |---|---|---|
-| 没有找到 KANALI，水冷屏要靠它连接 | `C:\Program Files\KANALI\bin\adb.exe` 不存在 | 装 KANALI 到默认目录 |
+| 没有找到 KANALI：请先打开它，水冷屏要靠它连接 | 设置里没填、KANALI 没在运行、默认目录里也没有 `adb.exe` | 打开 KANALI；还不行就在 settings.json 的 `adb` 里填 KANALI 的文件夹 |
 | 没有收到水冷屏的数据：请打开 KANALI，并检查连接 | 15 秒没有风扇数据，或者从没收到过 | 打开 KANALI，检查水冷屏的 USB |
 | 正在等水冷屏的风扇数据 | `Danger` 里的后备文字。从没收到过风扇数据时上一行先出现，所以实际看不到【推论】 | — |
 | 小风扇没有在更新，已停止推送 | 风扇设定超过 6 秒没更新 | 看 KANALI 是不是卡了或关了 |
@@ -860,9 +861,9 @@ item 的其他字段：
 
 ### 11.2 打包程序
 
-1. 关掉所有在运行的辉叶，特别是 `Build/辉叶 0.1/辉叶.exe`。它开着时打包会失败。
-2. 打包会覆盖 `Build/辉叶 0.1/辉叶_Data/StreamingAssets/Content`。在那个成品文件夹里加过的东西会丢，先拷出来。
-3. Unity 菜单 `雨林图书馆/打包程序`（`Build.cs:12-18`）。它会设置：公司 Huiye，产品名 辉叶，版本 0.1，窗口模式 1440×900 可调大小，后台运行，没有启动画面，单实例，图标 `Assets/App/Window/icon.png`；把 `Library3D/Flat` 和 `Library3D/Layers` 两个 shader 加进 Always Included Shaders；打包 StandaloneWindows64 到 `Build/辉叶 0.1/辉叶.exe`。
+1. 关掉所有在运行的辉叶，特别是 `Build/辉叶 <版本>/辉叶.exe`。它开着时打包会失败。
+2. 打包会覆盖 `Build/辉叶 <版本>/辉叶_Data/StreamingAssets/Content`。在那个成品文件夹里加过的东西会丢，先拷出来。
+3. Unity 菜单 `雨林图书馆/打包程序`（`Build.cs:12-18`）。它会设置：公司 Huiye，产品名 辉叶，版本取 `Window.Version`（现在是 0.1.1），窗口模式 1440×900 可调大小，后台运行，没有启动画面，单实例，图标 `Assets/App/Window/icon.png`；把 `Library3D/Flat` 和 `Library3D/Layers` 两个 shader 加进 Always Included Shaders；打包 StandaloneWindows64 到 `Build/辉叶 <版本>/辉叶.exe`。
 4. Console 里看 `BUILD Succeeded <n> MB 0 errors`。
 
 ### 11.3 接收端（只在改了 Stream.java 时）
@@ -884,10 +885,10 @@ ANDROID_TOOLS=D:/android-tools bash build.sh   # 换成你自己的文件夹
 ### 11.4 打发布用的 zip
 
 ```powershell
-python -X utf8 Tools~/make_release.py 0.1
+python -X utf8 Tools~/make_release.py 0.1.1   # 换成 Window.Version 里的版本号
 ```
 
-- 读 `Build/辉叶 0.1/`，写 `Build/huiye-0.1-windows-x64.zip`，zip 里的根文件夹是 `辉叶 0.1/`。
+- 读 `Build/辉叶 <版本>/`，写 `Build/huiye-<版本>-windows-x64.zip`，zip 里的根文件夹是 `辉叶 <版本>/`。
 - 加进 `LICENSE` 和 `许可.md`。
 - 跳过（`make_release.py:9-10`）：`辉叶_BackUpThisFolder_ButDontShipItWithYourGame/`（Unity 的调试文件）、`Content/水冷屏/`、`Content/侧屏/`、`Content/图标/KANALI/`、`Content/字体/导入/`、`Content/缩略图/`、`Content/HUD/*/我的模板*/`、`字体/开源/NotoSansCJK*`。
 - ffmpeg 不放进发布包，由用户自己装。
@@ -898,7 +899,7 @@ python -X utf8 Tools~/make_release.py 0.1
 python -X utf8 -c "import zipfile,sys; n=zipfile.ZipFile(sys.argv[1]).namelist(); bad=[x for x in n if any(k in x for k in ('/Content/水冷屏/','/Content/侧屏/','/图标/KANALI/','/字体/导入/','/缩略图/','/我的模板','NotoSansCJK','DontShipItWithYourGame'))]; print(len(n),'files'); print('\n'.join(bad) or 'no vendor files'); print([x for x in n if x.endswith(('LICENSE','许可.md'))])" Build/huiye-0.1-windows-x64.zip
 ```
 
-0.1 的 zip 跑出来是 `261 files`、`no vendor files`、`['辉叶 0.1/LICENSE', '辉叶 0.1/许可.md']`。
+0.1.1 的 zip 跑出来是 `261 files`、`no vendor files`、`['辉叶 0.1.1/LICENSE', '辉叶 0.1.1/许可.md']`。
 
 ### 11.5 发到 GitHub
 
@@ -986,7 +987,7 @@ gh release upload v0.2.0 "Build/huiye-0.2-windows-x64.zip" --clobber --repo kiky
 - **副屏没回应时先查自己的代码**，不要先怀疑线。
 - **TURZX 退出时可能把副屏关掉**：屏还能报名字，但不接受命令，要重插 USB。
 - **16 位 PNG**：Unity 自己的导入器会把 16 位截成 8 位，暗部出色带。`MakeScenePack` 自己读 PNG（`MakeScenePack.cs:75-78`）。
-- **重新打包会覆盖成品的 Content**：在 `Build/辉叶 0.1/` 里加的东西会丢；那个 `辉叶.exe` 开着时打包会失败。
+- **重新打包会覆盖成品的 Content**：在 `Build/辉叶 <版本>/` 里加的东西会丢；那个 `辉叶.exe` 开着时打包会失败。
 - **第一次打开工程**：先打开 `Assets/App/Main.unity` 再按 Play。
 - **实时 3D 放不进仓库**：最早的图书馆是实时 3D，网格远超 GitHub 的大小限制。现在的场景都是 Blender 渲染的分层图片，每帧一次全屏绘制，不放模型和灯光（`Layers.shader:1`，`.gitignore:28`），显卡占用见第 0 节的实测。
 
@@ -998,13 +999,12 @@ P1 = 先做，P2 = 应该做，P3 = 以后再说。
 
 | 优先级 | 问题 | 在哪 | 打算 |
 |---|---|---|---|
-| P1 | KANALI 只能装在默认目录 `C:\Program Files\KANALI`，别的位置找不到 | `Cooler.cs:10`、`cooler_watch.py:5`；`Settings.adb` 有字段但没用（`Settings.cs:20`） | 设置里加 KANALI 路径，`Cooler` 改成读设置；`cooler_watch.py` 加同样的参数 |
 | P1 | 公开仓库少了 `Assets/Library3D/` 等被排除的文件夹，还没在一份干净的克隆上完整打开、编译、打包过（只用 grep 查过没有依赖；两个 shader 名还带 `Library3D/` 前缀，`Flat.shader:2`、`Layers.shader:2`） | 整个工程 | 接手后第一件事：干净克隆 → 打开 → Play → 打包 |
 | P1 | 副屏在没装过 TURZX 的电脑上能不能用（Windows 会不会自动绑定 WinUSB）没验证 | `SidePanel.cs` | 找一台干净的电脑试，结果写进 README 和本文件 |
 | P2 | 雨林图书馆水冷屏图层的 Blender 源文件没公开（`library.blend`，以及它旁边的 `eye.json`、`setup.json`、`room.json`、`room.bin`），水冷屏图层没法从仓库重新渲染。副屏的 `glass_leaves.py` 可以 | `Blender~/room_layers.py` | 公开这些文件 |
 | P2 | `cooler_watch.py` 给设备时间和日志时间都拼上 `2026-`。【推论】跨年那几分钟里，12 月的日志会被算成比 1 月的“现在”还晚，年龄变成负数，过期的数据查不出来；闰年的 2 月 29 日拼成 `2026-02-29` 会解析失败，连续三次就中断测试 | `cooler_watch.py:17-18` | 年份从设备的 `date` 取，日志月份比当前月份大时减一年 |
 | P2 | 只有 NVENC 在真机上验证过；AMD、Intel、libx264 没试 | `Encoder.cs:52-55` | 有机器时测 |
-| P2 | 数据来源第一次读取失败后，这次运行就一直停用（比如启动后才装好 KANALI），要重启 | `Readings.cs:52`、`CoolerReadings.cs:20` | 失败后隔一段时间重试 |
+| P2 | 数据来源第一次读取失败后，这次运行就一直停用（比如不是 NVIDIA 显卡时的显卡读数）；水冷屏的读数从 0.1.1 起会一直重试 | `Readings.cs:52` | 失败后隔一段时间重试 |
 | P2 | `Readings.cs:13` 的注释说登记到 `Known` 就能在窗口里选，实际要加到 `Choice` | `Readings.cs:13, 28` | 改注释，或者让 Choice 自动包含 Known |
 | P2 | 程序目录必须可写；装进 Program Files 可能写不进去（没测过） | `Page.cs:34`、`WindowLibrary.cs:91, 103` | 用户内容考虑挪到 LocalLow |
 | P2 | `Content/主题风格.json` 里有 15 个 KANALI 视频的标题（没有视频本身），还引用了没随程序带的字体 "HarmonyOS Sans Thin"（找不到时会换别的字体） | `Assets/StreamingAssets/Content/主题风格.json` | 清理成只有自己的背景 |

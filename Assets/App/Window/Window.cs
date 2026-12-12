@@ -8,7 +8,7 @@ using UnityEngine;
 /// <summary>The window of the program, drawn with Pen: a coloured bar at the left, dark field at the right, name left and control right. The letters keep their size; a larger window gives more room to the picture and the lists. It is only drawn again when something happens.</summary>
 public partial class Window : MonoBehaviour
 {
-    public const string Title = "辉叶", Sub = "双屏控制", Version = "0.1";   // name of the program: change it here
+    public const string Title = "辉叶", Sub = "双屏控制", Version = "0.1.1";   // name of the program: change it here
     static readonly Color Bar = H("#F29A3C"), Ink = H("#141814"), Ground = H("#1B201C"), Field = H("#262C27"), Line = H("#343B35"), White = H("#EEF0EA"), Grey = H("#98A198");
     static Color H(string s) { ColorUtility.TryParseHtmlString(s, out var c); return c; } const float SideBar = 88, L = 112; float W = 1440, HH = 900; float R => W - 24;   // size of the window in units of the layout
    

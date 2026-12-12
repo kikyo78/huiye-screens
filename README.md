@@ -12,7 +12,7 @@
   <sub>手机拍的真机。冷头屏幕里是雨林图书馆，左边是 CPU 和显卡的读数。</sub>
 </p>
 
-<p align="center"><b>内测版 0.1</b> · 只有 Windows 版（10/11，64 位） · <a href="https://github.com/kikyo78/huiye-screens/releases/latest">下载</a> · 联系方式在最下面</p>
+<p align="center"><b>内测版 0.1.1</b> · 只有 Windows 版（10/11，64 位） · <a href="https://github.com/kikyo78/huiye-screens/releases/latest">下载</a> · 联系方式在最下面</p>
 
 ## 能做什么
 
@@ -98,7 +98,7 @@
 
 需要 Windows 10/11 64 位，和上面任意一块屏。
 
-1. 到 [Releases](https://github.com/kikyo78/huiye-screens/releases/latest) 下载 `huiye-0.1-windows-x64.zip`，解压，里面是 `辉叶 0.1` 文件夹。放在能写入的地方，比如 `D:\辉叶`：你添加的视频、存的模板、装的场景包都会存进这个文件夹。
+1. 到 [Releases](https://github.com/kikyo78/huiye-screens/releases/latest) 下载最新的 `huiye-版本号-windows-x64.zip`（现在是 0.1.1），解压，里面是 `辉叶 版本号` 文件夹。放在能写入的地方，比如 `D:\辉叶`：你添加的视频、存的模板、装的场景包都会存进这个文件夹。
 2. 装 ffmpeg（辉叶不带它）。打开 PowerShell 运行：
 
    ```
@@ -106,7 +106,7 @@
    ```
 
    也可以把 `ffmpeg.exe` 放到 `辉叶.exe` 旁边。先装好 ffmpeg，再打开辉叶。
-3. 用水冷屏：KANALI 装在默认位置 `C:\Program Files\KANALI`，并且开着。
+3. 用水冷屏：打开 KANALI，让它一直开着。辉叶会自己找到它，装在哪个文件夹都行。
 4. 用副屏：先退出 TURZX，两个程序不能同时用这块屏。退出后副屏不亮，就把它的 USB 线重新插一下。
 5. 打开 `辉叶.exe`，在“屏幕”页上方选“水冷屏”或“副屏”。第一次打开时，两块屏的背景都是“雨林图书馆 · 像素”，左边“背景”里可以换。
 6. 点右上角的大按钮“应用到水冷屏”（或“应用到副屏”）。出现绿点和“正在水冷屏上显示”，屏幕上就是辉叶的画面了。预览上方会写着“每秒 30 帧，延迟 0.2 秒”这样的数。
@@ -118,7 +118,7 @@
 | 提示 | 怎么办 |
 |---|---|
 | 没有找到 ffmpeg.exe | 装 ffmpeg（第 2 步），或者把 `ffmpeg.exe` 放到 `辉叶.exe` 旁边 |
-| 没有找到 KANALI，水冷屏要靠它连接 | 把 KANALI 装在默认位置 `C:\Program Files\KANALI` |
+| 没有找到 KANALI：请先打开它，水冷屏要靠它连接 | 打开 KANALI，十几秒内会自己连上。还不行，看下面常见问题里的“KANALI 装在别的文件夹” |
 | 没有收到水冷屏的数据：请打开 KANALI，并检查连接 | 打开 KANALI，检查水冷屏的线 |
 | 副屏正被 TURZX 占用，请先退出 TURZX | 退出 TURZX |
 | 副屏不接受指令：请先退出 TURZX，还不行就把副屏的 USB 线重新插一下 | 照着做：退出 TURZX，再把副屏的 USB 线拔下来重插 |
@@ -157,6 +157,9 @@
 **用了辉叶，KANALI 还要开着吗？**
 要。用水冷屏时 KANALI 要一直开着：小风扇按它发来的 CPU 温度转，辉叶连水冷屏用的也是 KANALI 自带的 adb。辉叶只在原来的画面上面叠一层自己的画面。
 
+**KANALI 装在别的文件夹？**
+没关系。辉叶会看正在运行的 KANALI 在哪个文件夹，用那里的 adb。万一还是提示找不到：先在“设置”里点“退出程序”，打开 `%USERPROFILE%\AppData\LocalLow\Huiye\辉叶\settings.json`，把 `"adb": ""` 改成 KANALI 的文件夹，比如 `"adb": "D:/Apps/KANALI"`（用 `/`，或者把 `\` 写成 `\\`），保存后再打开辉叶。
+
 **只有副屏，没有这款水冷屏，能用吗？**
 能。CPU 温度只能从 KANALI 发给水冷屏的数据里来，所以这时 CPU 温度显示 `--`。CPU 占用、内存、网速来自 Windows，照常显示。
 
@@ -164,7 +167,7 @@
 编码器按显卡自动选：NVIDIA 用 NVENC，AMD 用 AMF，Intel 用 QSV，其他用 CPU 编码（libx264），ffmpeg 里要有对应的编码器。作者只在 NVIDIA 上真机试过。显卡的温度、占用、功耗、频率、显存目前只从 NVIDIA 驱动读，别的显卡这几项显示 `--`。
 
 **为什么有的数显示 `--`？**
-超过 15 秒没有新数据就显示 `--`，代码注释写的理由是：旧数比没有数更糟。CPU 温度是 `--` 时，看看水冷屏插好没有、KANALI 开着没有，“状态”页底部也有提示。如果是先开了辉叶、后装的 KANALI，重开一次辉叶。
+超过 15 秒没有新数据就显示 `--`，代码注释写的理由是：旧数比没有数更糟。CPU 温度是 `--` 时，看看水冷屏插好没有、KANALI 开着没有，“状态”页底部也有提示。先开辉叶、后开 KANALI 也没关系，十几秒内会自己接上。
 
 **出问题了，记录在哪？**
 `%USERPROFILE%\AppData\LocalLow\Huiye\辉叶\` 里有 `settings.json`、`推送记录.txt` 和 `Player.log`。反馈问题时带上 `推送记录.txt` 最好。
@@ -231,10 +234,9 @@ flowchart LR
 ## 已知限制
 
 - 内测版，只有 Windows 版，界面只有中文，只支持上面两款屏。
-- KANALI 必须装在默认文件夹 `C:\Program Files\KANALI`，装在别处暂时找不到。settings.json 里预留了 `adb` 一项，还没用上，计划修。
 - CPU 温度只能从 KANALI 经水冷屏读到；显卡读数只支持 NVIDIA。
 - 只有 NVENC 在真机上试过，AMD、Intel 和 CPU 编码还没试。太旧的 ffmpeg 用不了，程序用到了新版才有的参数。
-- 某个数据来源第一次读取就失败（比如启动时还没装 KANALI），这次运行里不会再试，要重开辉叶。
+- 某个数据来源第一次读取就失败（比如显卡读数），这次运行里不会再试，要重开辉叶。水冷屏的数据例外，会一直重试。
 - 副屏只在装过 TURZX 的电脑上试过。没装过 TURZX 的电脑能不能直接连上，还没验证。
 - 副屏没有温度保护。
 - 还没有“游戏帧数”“天气”“音量”这几项数据。
@@ -256,14 +258,14 @@ TRYX、创氪星系、KANALI、TURZX 是各自所有者的商标。辉叶是个�
 
 ## English
 
-**Huiye (辉叶) 0.1** is an early test version of a Windows program (Windows 10/11, 64-bit) for two PC screens:
+**Huiye (辉叶) 0.1.1** is an early test version of a Windows program (Windows 10/11, 64-bit) for two PC screens:
 
 - the 90° bent AMOLED screen (2240×1080) on the 创氪星系 TRYX 展域 Panorama SE 360 AIO cooler
 - the TURZX 8.8" USB side screen (1CBE:0088, 480×1920, standing or lying)
 
 Its main feature is real-time rendered scenes. The bundled "Rainforest Library" is made of pre-rendered light layers that one full-screen shader relights for the real time of day: leaves sway, the nixie clock on the table shows the real time, and two tiny monitors in the room draw your CPU and GPU load. You can also use your own videos and pictures, and lay out your own HUD (temperatures, load, clock and more). On the author's PC it uses about 1.6–2 % GPU 3D and 0.5 % CPU.
 
-Quick start: download `huiye-0.1-windows-x64.zip` from [Releases](https://github.com/kikyo78/huiye-screens/releases/latest), install ffmpeg (`winget install Gyan.FFmpeg`), keep KANALI running from `C:\Program Files\KANALI` for the cooler, quit TURZX for the side screen, start `辉叶.exe`, pick 水冷屏 (cooler) or 副屏 (side screen) at the top and press 应用到水冷屏 / 应用到副屏. 停止 (stop) gives the cooler its original picture back.
+Quick start: download the latest `huiye-<version>-windows-x64.zip` from [Releases](https://github.com/kikyo78/huiye-screens/releases/latest), install ffmpeg (`winget install Gyan.FFmpeg`), keep KANALI running for the cooler (any install folder works), quit TURZX for the side screen, start `辉叶.exe`, pick 水冷屏 (cooler) or 副屏 (side screen) at the top and press 应用到水冷屏 / 应用到副屏. 停止 (stop) gives the cooler its original picture back.
 
 Safety: the cooler's small fan is set by the cooler's own app from KANALI's CPU temperature, so KANALI must stay open. Huiye stops sending when the fan setting or the CPU temperature is more than 6 s old, or when the CPU reaches 80 °C (it starts again at 72 °C or below). It does not root the cooler or install anything; its picture is a layer on top of the original one.
 

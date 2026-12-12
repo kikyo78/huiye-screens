@@ -1,8 +1,10 @@
 # python -X utf8 cooler_watch.py <program.exe> <seconds> <folder for pictures> [more arguments for the program, such as -sendside 600]
+# KANALI installed elsewhere: set the environment variable KANALI to its folder first.
 # With -keep the program is started the way the user starts it (the switch in its window decides about sending), and it goes on after a good run.
 # Starts the program with sending switched on for that time and watches the cooler by itself, independent of what the program thinks. Cuts everything when the small fan is not set for more than 6 s, when the CPU reaches 80 degrees, or when the app that sets the fan is no longer the same.
 import ctypes,subprocess,os,re,sys,time,datetime as D,json,glob
-EXE,SEC,OUT=sys.argv[1],int(sys.argv[2]),sys.argv[3]; K=r'C:\Program Files\KANALI'; env={**os.environ,'PATH':K+os.pathsep+os.environ['PATH']}; ADB=K+r'\bin\adb.exe'; HOME='com.baiyi.homeui.tkcfanhomeui'; LOG=os.environ['USERPROFILE']+r'\AppData\LocalLow\Huiye\辉叶\推送记录.txt'
+EXE,SEC,OUT=sys.argv[1],int(sys.argv[2]),sys.argv[3]; K=os.environ.get('KANALI',r'C:\Program Files\KANALI')   # set KANALI when it is installed somewhere else
+env={**os.environ,'PATH':K+os.pathsep+os.environ['PATH']}; ADB=K+r'\bin\adb.exe'; HOME='com.baiyi.homeui.tkcfanhomeui'; LOG=os.environ['USERPROFILE']+r'\AppData\LocalLow\Huiye\辉叶\推送记录.txt'
 KEEP='-keep' in sys.argv; MORE=[a for a in sys.argv[4:] if a!='-keep']
 class Own:   # a program that does not end together with this script
     def __init__(s): s.pid=int(subprocess.run(['powershell','-NoProfile','-Command',"(Start-Process -FilePath '%s' -PassThru).Id"%EXE],capture_output=True,text=True).stdout); s.returncode='?'

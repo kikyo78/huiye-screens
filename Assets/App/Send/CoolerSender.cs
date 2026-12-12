@@ -14,7 +14,7 @@ public sealed class CoolerSender : Sender
 {
     const float Hot = 80; const double Silent = 6; const string Dir = "/data/local/tmp/rainforest"; readonly string receiver; string hotSince = "";
     public CoolerSender(string receiverFile, string logFile) : base("水冷屏", logFile) { receiver = receiverFile; }
-    public override string Missing => !Cooler.Installed ? "没有找到 KANALI，水冷屏要靠它连接" : CoolerReadings.FanAge > 15 ? "没有收到水冷屏的数据：请打开 KANALI，并检查连接" : "";
+    public override string Missing => !Cooler.Installed ? "没有找到 KANALI：请先打开它，水冷屏要靠它连接" : CoolerReadings.FanAge > 15 ? "没有收到水冷屏的数据：请打开 KANALI，并检查连接" : "";
     protected override string Danger()
     {
         if (CoolerReadings.FanAge > 900) return "正在等水冷屏的风扇数据"; if (CoolerReadings.FanAge > Silent) return "小风扇没有在更新，已停止推送"; if (CoolerReadings.CpuAge > Silent || float.IsNaN(CoolerReadings.Cpu)) return "读不到 CPU 温度，已停止推送";

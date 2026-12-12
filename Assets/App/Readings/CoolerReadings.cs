@@ -17,7 +17,8 @@ public class CoolerReadings : ReadingSource
     static readonly string[] Mine = { "CPUTEMP", "CPUCLOCK", "CPUPWR", "CPUVOLTAGE", "GPUVOLTAGE", "GPUFAN", "MBTEMP", "RAMCLOCK", "HDDTEMP", "HDDUSED", "WATERPUMP", "CPUFAN", "COOLERFAN" };
     public override void Read()
     {
-        if (reader == null && !Cooler.Installed) throw new Exception("KANALI's adb.exe not found, no CPU temperature from the cooler"); if (reader == null) { reader = new Thread(Follow) { IsBackground = true, Name = "cooler log" }; reader.Start(); }
+        if (reader == null)   // also when KANALI is not found yet: the reader keeps looking for it
+        { reader = new Thread(Follow) { IsBackground = true, Name = "cooler log" }; reader.Start(); }
         while (lines.TryDequeue(out var l)) Take(l); if ((DateTime.UtcNow - seen).TotalSeconds > 15) foreach (var n in Mine) Readings.Set(n, float.NaN);   // old numbers are worse than none
     }
     /// <summary>Keeps reading the log; begins again when the connection was cut.</summary>
