@@ -14,10 +14,10 @@ public sealed class CoolerSender : Sender
 {
     const float Hot = 80; const double Silent = 6; const string Dir = "/data/local/tmp/rainforest"; readonly string receiver; string hotSince = "";
     public CoolerSender(string receiverFile, string logFile) : base("水冷屏", logFile) { receiver = receiverFile; }
-    public override string Missing => !Cooler.Installed ? "没有找到 KANALI：请先打开它，水冷屏要靠它连接" : CoolerReadings.FanAge > 15 ? "没有收到水冷屏的数据：请打开 KANALI，并检查连接" : "";
+    public override string Missing => !Cooler.Installed ? "先打开 KANALI" : CoolerReadings.FanAge > 15 ? "收不到水冷屏数据：打开 KANALI，检查连线" : "";
     protected override string Danger()
     {
-        if (CoolerReadings.FanAge > 900) return "正在等水冷屏的风扇数据"; if (CoolerReadings.FanAge > Silent) return "小风扇没有在更新，已停止推送"; if (CoolerReadings.CpuAge > Silent || float.IsNaN(CoolerReadings.Cpu)) return "读不到 CPU 温度，已停止推送";
+        if (CoolerReadings.FanAge > 900) return "正在等水冷屏的风扇数据"; if (CoolerReadings.FanAge > Silent) return "小风扇数据断了，已停止推送"; if (CoolerReadings.CpuAge > Silent || float.IsNaN(CoolerReadings.Cpu)) return "读不到 CPU 温度，已停止推送";
         if (CoolerReadings.Cpu >= Hot) return hotSince = "CPU 太热，已停止推送"; if (hotSince != "" && CoolerReadings.Cpu > Hot - 8) return hotSince; return hotSince = "";   // begins again only when it has cooled down clearly
     }
     protected override void Once(Action shown)
@@ -28,7 +28,7 @@ public sealed class CoolerSender : Sender
         try
         {
             if (Cooler.Find() == "") throw new Exception("没有找到水冷屏");
-            var size = Cooler.Run("shell wm size"); if (!size.Contains("2240x1080") && !size.Contains("1080x2240")) throw new Exception("这个型号的水冷屏还不支持（" + size.Split(' ').Last() + "），目前只支持 2240×1080"); touched = true; Cooler.Run("shell \"pkill -f rainforest_strea[m]; mkdir -p " + Dir + "\""); Cooler.Run("push \"" + receiver + "\" " + Dir + "/s.jar");
+            var size = Cooler.Run("shell wm size"); if (!size.Contains("2240x1080") && !size.Contains("1080x2240")) throw new Exception("这款水冷屏还不支持（" + size.Split(' ').Last() + "），只支持 2240×1080"); touched = true; Cooler.Run("shell \"pkill -f rainforest_strea[m]; mkdir -p " + Dir + "\""); Cooler.Run("push \"" + receiver + "\" " + Dir + "/s.jar");
             int left = Until == double.MaxValue ? 0 : Math.Max(1, (int)(Until - Now) + 5); rec = Cooler.Open($"shell \"CLASSPATH={Dir}/s.jar exec app_process / --nice-name=rainforest_stream Stream {left} 2>&1\""); var ready = new ManualResetEventSlim(); string said = "";
             rec.OutputDataReceived += (_, e) => { if (e.Data == null) return; if (e.Data.Trim() == "ready") ready.Set(); else if (said.Length < 400) said += e.Data + " "; }; rec.ErrorDataReceived += (_, _) => { }; rec.BeginOutputReadLine(); rec.BeginErrorReadLine(); if (!ready.Wait(8000)) throw new Exception("接收程序没有启动 " + said);
             // connections left over from a program that was killed
@@ -41,7 +41,7 @@ public sealed class CoolerSender : Sender
             enc = new Encoder(2240, 1080, Fps, 16000, (b, n, i) => { made[i & 255] = enc?.Made() ?? Now; Big(head, 0, i); Big(head, 4, n); All(head, 8); All(b, n); }); Line = enc;
             double begin = Now, tell = Now + 10; bool first = false; while (Go)
             {
-                Thread.Sleep(50); var d = Danger(); if (d != "") throw new Exception(d); if (broken != null) throw new Exception(broken + " " + said); if (enc.Broken != null) throw new Exception(enc.Broken); if (rec.HasExited) throw new Exception("接收程序结束了 " + said); if (meter.Quiet > (first ? 3 : 8)) throw new Exception("水冷屏没有显示画面");
+                Thread.Sleep(50); var d = Danger(); if (d != "") throw new Exception(d); if (broken != null) throw new Exception(broken + " " + said); if (enc.Broken != null) throw new Exception(enc.Broken); if (rec.HasExited) throw new Exception("接收程序退出了 " + said); if (meter.Quiet > (first ? 3 : 8)) throw new Exception("水冷屏没有显示画面");
                 if (!meter.Tell(out var n, out var ms)) continue; perSecond = n; delayMs = ms; if (n > 0 && !first) { first = true; shown(); } if (Now > tell) { tell = Now + 10; Write($"{Now - begin:F0} s, {n:F1} per second, delay {ms:F0} ms, fan {CoolerReadings.FanAge:F1} s ago, CPU {CoolerReadings.Cpu}"); }
             }
         }
@@ -59,7 +59,7 @@ public sealed class CoolerSender : Sender
 public sealed class SideSender : Sender
 {
     readonly byte[] blank; string missing = ""; double looked = -9;
-    public override string Missing { get { if (Now - looked > 4) { looked = Now; missing = SidePanel.Present ? "" : SidePanel.Unknown is var m && m != "" ? "这个型号的副屏还不支持（" + m + "），目前只支持 8.8 寸 480×1920" : "没有找到副屏"; } return missing; } }
+    public override string Missing { get { if (Now - looked > 4) { looked = Now; missing = SidePanel.Present ? "" : SidePanel.Unknown is var m && m != "" ? "这款副屏还不支持（" + m + "），只支持 8.8 寸 480×1920" : "没有找到副屏"; } return missing; } }
     /// <param name="clear">a clear PNG, 480 x 1920</param>
     public SideSender(byte[] clear, string logFile) : base("副屏", logFile) { blank = clear; }
     protected override void Once(Action shown)

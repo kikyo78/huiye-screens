@@ -16,8 +16,9 @@ public class Settings
     }
     public ScreenSet cooler = new() { page = "雨林图书馆 · 像素", hud = "三项 · 左下" }, side = new() { page = "雨林图书馆 · 像素", hud = "雨林图书馆 · 大字" };
     // send, sendSide: show the picture on the real screens
-    public float hour = -1; public int wallColour = 1; public float wallBright = 1; public bool wallAllDay; public float wind = 1;
+    public float hour = -1; public int wallColour = 1; public float wallBright = 1; public bool wallAllDay; public float wind = 1, wallSway = 1; public bool swayWeather = true; public bool hourLoop; public float loopMinutes = 10;   // hourLoop: the hours of a day run round in loopMinutes; wind: leaves in the room; wallSway: plants of the walls (outside); swayWeather: they follow the wind of the weather
     public bool send, sendSide; public bool fahrenheit, minimise = true, burnIn; public int sleepMinutes; public string network = ""; public string adb = "";
+    public string city = ""; public int rainLook; public float rainAmount = 1, haze = 1; public bool weather;   // off until the user turns it on: it goes online and looks up the IP address   // weather: ask the weather services at all; city: where the weather is from, "" = by the IP address; rainLook: 0 the scene rains when it rains outside, 1 always (rainAmount: how hard), 2 never
     static string FilePath => Path.Combine(Application.persistentDataPath, "settings.json"); public static string Folder => Application.persistentDataPath;
     public static Settings Load() { try { if (File.Exists(FilePath)) return JsonUtility.FromJson<Settings>(File.ReadAllText(FilePath)) ?? new(); } catch (Exception e) { Debug.LogException(e); } return new(); }
     public void Save() => File.WriteAllText(FilePath, JsonUtility.ToJson(this, true));

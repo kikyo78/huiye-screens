@@ -33,7 +33,7 @@ public partial class Window
     void State(float x, float y, float w)
     {
         var s = Real; bool live = s.stage == Sender.Stage.Showing, stuck = s.On && s.stage == Sender.Stage.Waiting; var c = live ? Green : s.On ? Bar : Grey; Fill(x, y, w, 34, 10, s.On && !live ? new Color(Bar.r, Bar.g, Bar.b, .16f) : Field); Fill(x + 14, y + 13, 8, 8, 4, c);
-        T(Cut(live ? "改动会立刻显示到" + RealName : !s.On ? s.Missing is var m && m != "" ? m + "。可以先在这里布置，接上以后再应用" : "这里是预览。点右上角“应用到" + RealName + "”，真的屏幕才会显示" : stuck ? s.note + "。连上后会自动显示" : "正在连接", 14, w - (live ? 220 : 46)), x + 32, y + 22.5f, 14, s.On ? White : Grey); if (live) T($"每秒 {s.perSecond:F0} 帧，延迟 {s.delayMs / 1000:F1} 秒", x + w - 14, y + 22.5f, 13, Grey, 1);
+        T(Cut(live ? "实时同步到" + RealName : !s.On ? s.Missing is var m && m != "" ? m + "。照样可以布置，连上再应用" : "只是预览，点右上角“应用到" + RealName + "”才会上屏" : stuck ? s.note + "。连上后自动显示" : "正在连接", 14, w - (live ? 220 : 46)), x + 32, y + 22.5f, 14, s.On ? White : Grey); if (live) T($"每秒 {s.perSecond:F0} 帧，延迟 {s.delayMs / 1000:F1} 秒", x + w - 14, y + 22.5f, 13, Grey, 1);
     }
     /// <summary>A button that goes on while it is held down.</summary>
     bool Hold(string s, float x, float y, float w, float h) { bool o = Over(x, y, w, h); Fill(x, y, w, h, 8, o ? Line : Field); T(s, x + w / 2, y + h / 2 + 6, 17, White, .5f); if (!o) return false; if (pressed) { held = Time.unscaledTime + .4f; return true; } if (down && from.x >= x && from.x < x + w && from.y >= y && from.y < y + h && Time.unscaledTime > held) { held = Time.unscaledTime + .06f; return true; } if (down) dirty = true; return false; }
@@ -74,10 +74,10 @@ public partial class Window
         float fit = Mathf.Min((f.width - 24) / PW, (f.height - 24) / PH), z = fit * zoom; bool inside = Over(f.x, f.y, f.width, f.height);
         if (inside && wheel != 0) { var at = eye + (mouse - f.center) / z; zoom = Mathf.Clamp(zoom * Mathf.Pow(.9f, wheel), 1, 10); z = fit * zoom; eye = at - (mouse - f.center) / z; wheel = 0; } if (panning) { eye -= (mouse - panAt) / z; panAt = mouse; }
         Vector2 see = new(Mathf.Min(PW, f.width / z), Mathf.Min(PH, f.height / z)); eye = new(Mathf.Clamp(eye.x, see.x / 2, PW - see.x / 2), Mathf.Clamp(eye.y, see.y / 2, PH - see.y / 2)); var part = new Rect(eye - see / 2, see); var size = see * z; view = new View { at = new Rect(f.center - size / 2, size), part = part };
-        Pen.Part(o.picture, view.at, new Rect(part.x / PW, part.y / PH, part.width / PW, part.height / PH)); if (o.asleep) T("电脑空闲，屏幕已熄灭", f.center.x, f.center.y, 16, Grey, .5f); if (H_ != null) Work(inside);
+        Pen.Part(o.picture, view.at, new Rect(part.x / PW, part.y / PH, part.width / PW, part.height / PH)); if (o.asleep) T("电脑空闲，已熄屏", f.center.x, f.center.y, 16, Grey, .5f); if (H_ != null) Work(inside);
         if (carry is { } c && !down) { carry = null; bool here = view.at.Contains(mouse), click = Vector2.Distance(mouse, from) < 6; if (c.part != null) { if (here || click) AddPart(c.part, here && H_ != null ? In(mouse) : null); } else if (here || click) c.go(); }
         float y = Bottom - 34; if (Small("适合窗口", MidX, y, 84, zoom > 1)) zoom = 1; if (Small("－", MidX + 92, y, 40, zoom > 1)) zoom = Mathf.Max(1, zoom / 1.3f); if (Small("＋", MidX + 140, y, 40, true)) zoom = Mathf.Min(10, zoom * 1.3f);
-        T(inner != null ? "正在改里面的内容，点空白处退出" : H_ == null ? "这块屏没有文字，从左边拖一个组件来" : MidW < 560 ? "双击改字，滚轮缩放" : "拖动摆位置，拖圆点改大小，双击改里面的字；滚轮缩放", MidX + MidW, y + 21, 13, Grey, 1);
+        T(inner != null ? "点空白处退出" : H_ == null ? "从左边拖组件进来" : MidW < 560 ? "双击改字，滚轮缩放" : "拖动摆位置，拖圆点改大小，双击改字，滚轮缩放", MidX + MidW, y + 21, 13, Grey, 1);
     }
     Vector2 In(Vector2 p) => H_.place.inverse.MultiplyPoint(view.part.min + (p - view.at.min) / view.at.width * view.part.width);   // window -> layout
     Rect Out(Rect b)
@@ -127,7 +127,7 @@ public partial class Window
     // ---------- typing and keys ----------
     (string id, Action<string> set)? field; void Type(string id, string now, Action<string> set) { typed = now; field = (id, set); }
     void SetText(Hud.Item i, string s) { i.m_data.Value = i.m_data.ValueWithUnit = s; Touch(); }
-    void TextBox(string id, string now, float x, float y, float w, Action<string> set) { bool on = field?.id == id; Fill(x, y, w, 34, 8, Field); if (on) Edge(x, y, w, 34, 8, Bar); T(Cut(on ? typed + "|" : now, 14.5f, w - 20), x + 12, y + 23, 14.5f, White); if (Click(x, y, w, 34)) { Begin(); Type(id, now, set); } }
+    void TextBox(string id, string now, float x, float y, float w, Action<string> set, bool undo = true) { bool on = field?.id == id; Fill(x, y, w, 34, 8, Field); if (on) Edge(x, y, w, 34, 8, Bar); T(Cut(on ? typed + "|" : now, 14.5f, w - 20), x + 12, y + 23, 14.5f, White); if (Click(x, y, w, 34)) { if (undo) Begin(); Type(id, now, set); } }
     List<Hud.Item> clip = new();
     void Key(Event e)
     {

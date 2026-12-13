@@ -22,10 +22,24 @@ public abstract class Page
     public virtual void Open(Panel p) { }
     public abstract void Draw(RenderTexture screen);   // every frame, while it is shown
     public virtual void Close() { }
+    /// <summary>The page's own options in the window, under the screen's options. A page with nothing to set draws nothing.</summary>
+    public virtual void Options(PageOptions o) { }
 }
 
 /// <summary>Makes several pages, for example one for each file in a folder. Found in the same way as Page.</summary>
 public abstract class PageSource { public abstract IEnumerable<Page> Pages(); }
+
+/// <summary>What a page can put into the window's options column (Page.Options): rows in the window's own style, one under the other.
+/// Each returns true when the user changed something.</summary>
+public interface PageOptions
+{
+    void Section(string name);
+    void Note(string text);
+    bool Toggle(string name, ref bool on);
+    bool Amount(string id, string name, ref float v, float min, float max, Func<float, string> show = null);
+    bool Choice(string name, string[] options, ref int v);
+    bool Button(string name);
+}
 
 public static class PageList
 {

@@ -1,0 +1,838 @@
+{
+    "name": "雨林图书馆 · 天气大字",
+    "width": 480,
+    "height": 1920,
+    "glow": 0.5,
+    "items": [
+        {
+            "type": "Box",
+            "DisplayName": "色块",
+            "posX": 40,
+            "posY": 150,
+            "width": 400,
+            "height": 5,
+            "FrontColor": "theme",
+            "radius": 0,
+            "lineWidth": 0,
+            "group": "分隔线 1",
+            "role": ""
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "文字",
+            "posX": 40,
+            "posY": 192,
+            "m_data": {
+                "DataName": "StaticText",
+                "ValueWithUnit": "雨林图书馆",
+                "Value": "雨林图书馆"
+            },
+            "fontConfig": {
+                "name": "Noto Sans SC",
+                "size": 23,
+                "color": "#f3e6cc",
+                "isBold": true,
+                "interval": 0,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "role": "name",
+            "group": "标题"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "文字",
+            "posX": 248,
+            "posY": 192,
+            "m_data": {
+                "DataName": "StaticText",
+                "ValueWithUnit": "RAINFOREST",
+                "Value": "RAINFOREST"
+            },
+            "fontConfig": {
+                "name": "Dosis Medium",
+                "size": 23,
+                "color": "#f3e6cc:0.75",
+                "isBold": false,
+                "interval": 0.6,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "group": "标题",
+            "role": ""
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "数据_h:m",
+            "posX": 33,
+            "posY": 362,
+            "m_data": {
+                "DataName": "TIME",
+                "ShowUnit": false,
+                "Long": false
+            },
+            "fontConfig": {
+                "name": "Dosis Light",
+                "size": 150,
+                "color": "theme",
+                "isBold": false,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "group": "时间",
+            "role": "value"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "数据",
+            "posX": 40,
+            "posY": 420,
+            "m_data": {
+                "DataName": "DATE",
+                "ShowUnit": false,
+                "Long": true
+            },
+            "fontConfig": {
+                "name": "Dosis Medium",
+                "size": 27,
+                "color": "#f3e6cc",
+                "isBold": false,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "group": "日期",
+            "role": "value"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "数据",
+            "posX": 248,
+            "posY": 420,
+            "m_data": {
+                "DataName": "DAY",
+                "ShowUnit": false,
+                "Long": true
+            },
+            "fontConfig": {
+                "name": "Dosis Medium",
+                "size": 27,
+                "color": "#f3e6cc",
+                "isBold": false,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "group": "日期",
+            "role": "value"
+        },
+        {
+            "type": "Box",
+            "DisplayName": "色块",
+            "posX": 40,
+            "posY": 460,
+            "width": 400,
+            "height": 5,
+            "FrontColor": "theme",
+            "radius": 0,
+            "lineWidth": 0,
+            "group": "分隔线 2",
+            "role": ""
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "数据",
+            "posX": 40,
+            "posY": 506,
+            "m_data": {
+                "DataName": "CITY",
+                "ShowUnit": false,
+                "Long": false
+            },
+            "fontConfig": {
+                "name": "Noto Sans SC",
+                "size": 23,
+                "color": "#f3e6cc",
+                "isBold": false,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "group": "天气",
+            "role": "value"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "数据",
+            "posX": 440,
+            "posY": 506,
+            "m_data": {
+                "DataName": "WEATHER",
+                "ShowUnit": false,
+                "Long": false
+            },
+            "fontConfig": {
+                "name": "Noto Sans SC",
+                "size": 23,
+                "color": "#f3e6cc",
+                "isBold": false,
+                "plain": true,
+                "alignment": {
+                    "index": 2
+                }
+            },
+            "group": "天气",
+            "role": "value"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "数据",
+            "posX": 27,
+            "posY": 790,
+            "m_data": {
+                "DataName": "WEATHERTEMP",
+                "ShowUnit": false,
+                "Long": false
+            },
+            "fontConfig": {
+                "name": "Dosis Light",
+                "size": 280,
+                "color": "theme",
+                "isBold": false,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "group": "天气",
+            "role": "value"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "文字",
+            "posX": 440,
+            "posY": 590,
+            "m_data": {
+                "DataName": "StaticText",
+                "ValueWithUnit": "°C",
+                "Value": "°C"
+            },
+            "fontConfig": {
+                "name": "Dosis Medium",
+                "size": 40,
+                "color": "#f3e6cc:0.75",
+                "isBold": false,
+                "interval": 0,
+                "plain": true,
+                "alignment": {
+                    "index": 2
+                }
+            },
+            "role": "unit",
+            "group": "天气"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "文字",
+            "posX": 40,
+            "posY": 850,
+            "m_data": {
+                "DataName": "StaticText",
+                "ValueWithUnit": "最高",
+                "Value": "最高"
+            },
+            "fontConfig": {
+                "name": "Noto Sans SC",
+                "size": 20,
+                "color": "#f3e6cc:0.75",
+                "isBold": true,
+                "interval": 0,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "role": "name",
+            "group": "天气"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "数据",
+            "posX": 40,
+            "posY": 902,
+            "m_data": {
+                "DataName": "TODAYHITEMP",
+                "ShowUnit": true,
+                "Long": true
+            },
+            "fontConfig": {
+                "name": "Dosis Medium",
+                "size": 40,
+                "color": "#f3e6cc",
+                "isBold": false,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "group": "天气",
+            "role": "value"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "文字",
+            "posX": 180,
+            "posY": 850,
+            "m_data": {
+                "DataName": "StaticText",
+                "ValueWithUnit": "最低",
+                "Value": "最低"
+            },
+            "fontConfig": {
+                "name": "Noto Sans SC",
+                "size": 20,
+                "color": "#f3e6cc:0.75",
+                "isBold": true,
+                "interval": 0,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "role": "name",
+            "group": "天气"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "数据",
+            "posX": 180,
+            "posY": 902,
+            "m_data": {
+                "DataName": "TODAYLOTEMP",
+                "ShowUnit": true,
+                "Long": true
+            },
+            "fontConfig": {
+                "name": "Dosis Medium",
+                "size": 40,
+                "color": "#f3e6cc",
+                "isBold": false,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "group": "天气",
+            "role": "value"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "文字",
+            "posX": 320,
+            "posY": 850,
+            "m_data": {
+                "DataName": "StaticText",
+                "ValueWithUnit": "降水",
+                "Value": "降水"
+            },
+            "fontConfig": {
+                "name": "Noto Sans SC",
+                "size": 20,
+                "color": "#f3e6cc:0.75",
+                "isBold": true,
+                "interval": 0,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "role": "name",
+            "group": "天气"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "数据",
+            "posX": 320,
+            "posY": 902,
+            "m_data": {
+                "DataName": "RAINPROB",
+                "ShowUnit": true,
+                "Long": true
+            },
+            "fontConfig": {
+                "name": "Dosis Medium",
+                "size": 40,
+                "color": "#f3e6cc",
+                "isBold": false,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "group": "天气",
+            "role": "value"
+        },
+        {
+            "type": "Box",
+            "DisplayName": "色块",
+            "posX": 40,
+            "posY": 934,
+            "width": 400,
+            "height": 1.5,
+            "FrontColor": "#f3e6cc:0.55",
+            "radius": 0,
+            "lineWidth": 0,
+            "group": "天气",
+            "role": ""
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "文字",
+            "posX": 40,
+            "posY": 982,
+            "m_data": {
+                "DataName": "StaticText",
+                "ValueWithUnit": "接下来 12 小时降水",
+                "Value": "接下来 12 小时降水"
+            },
+            "fontConfig": {
+                "name": "Noto Sans SC",
+                "size": 20,
+                "color": "#f3e6cc:0.75",
+                "isBold": true,
+                "interval": 0,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "role": "name",
+            "group": "12 小时降水"
+        },
+        {
+            "type": "GraphStatuBar",
+            "DisplayName": "刻度",
+            "posX": 47.67,
+            "posY": 1002,
+            "width": 110,
+            "height": 18,
+            "direction": 2,
+            "fillBack": true,
+            "FrontColor": "theme",
+            "BackColor": "#f3e6cc:0.15",
+            "m_data": {
+                "DataName": "RAIN1"
+            },
+            "group": "12 小时降水",
+            "role": "bar"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "数据",
+            "posX": 47.67,
+            "posY": 1144,
+            "m_data": {
+                "DataName": "RAINH1",
+                "ShowUnit": false,
+                "Long": false
+            },
+            "fontConfig": {
+                "name": "Dosis Medium",
+                "size": 20,
+                "color": "#f3e6cc:0.75",
+                "isBold": false,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "group": "12 小时降水",
+            "role": "value"
+        },
+        {
+            "type": "GraphStatuBar",
+            "DisplayName": "刻度",
+            "posX": 81.0,
+            "posY": 1002,
+            "width": 110,
+            "height": 18,
+            "direction": 2,
+            "fillBack": true,
+            "FrontColor": "theme",
+            "BackColor": "#f3e6cc:0.15",
+            "m_data": {
+                "DataName": "RAIN2"
+            },
+            "group": "12 小时降水",
+            "role": "bar"
+        },
+        {
+            "type": "GraphStatuBar",
+            "DisplayName": "刻度",
+            "posX": 114.33,
+            "posY": 1002,
+            "width": 110,
+            "height": 18,
+            "direction": 2,
+            "fillBack": true,
+            "FrontColor": "theme",
+            "BackColor": "#f3e6cc:0.15",
+            "m_data": {
+                "DataName": "RAIN3"
+            },
+            "group": "12 小时降水",
+            "role": "bar"
+        },
+        {
+            "type": "GraphStatuBar",
+            "DisplayName": "刻度",
+            "posX": 147.67,
+            "posY": 1002,
+            "width": 110,
+            "height": 18,
+            "direction": 2,
+            "fillBack": true,
+            "FrontColor": "theme",
+            "BackColor": "#f3e6cc:0.15",
+            "m_data": {
+                "DataName": "RAIN4"
+            },
+            "group": "12 小时降水",
+            "role": "bar"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "数据",
+            "posX": 147.67,
+            "posY": 1144,
+            "m_data": {
+                "DataName": "RAINH4",
+                "ShowUnit": false,
+                "Long": false
+            },
+            "fontConfig": {
+                "name": "Dosis Medium",
+                "size": 20,
+                "color": "#f3e6cc:0.75",
+                "isBold": false,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "group": "12 小时降水",
+            "role": "value"
+        },
+        {
+            "type": "GraphStatuBar",
+            "DisplayName": "刻度",
+            "posX": 181.0,
+            "posY": 1002,
+            "width": 110,
+            "height": 18,
+            "direction": 2,
+            "fillBack": true,
+            "FrontColor": "theme",
+            "BackColor": "#f3e6cc:0.15",
+            "m_data": {
+                "DataName": "RAIN5"
+            },
+            "group": "12 小时降水",
+            "role": "bar"
+        },
+        {
+            "type": "GraphStatuBar",
+            "DisplayName": "刻度",
+            "posX": 214.33,
+            "posY": 1002,
+            "width": 110,
+            "height": 18,
+            "direction": 2,
+            "fillBack": true,
+            "FrontColor": "theme",
+            "BackColor": "#f3e6cc:0.15",
+            "m_data": {
+                "DataName": "RAIN6"
+            },
+            "group": "12 小时降水",
+            "role": "bar"
+        },
+        {
+            "type": "GraphStatuBar",
+            "DisplayName": "刻度",
+            "posX": 247.67,
+            "posY": 1002,
+            "width": 110,
+            "height": 18,
+            "direction": 2,
+            "fillBack": true,
+            "FrontColor": "theme",
+            "BackColor": "#f3e6cc:0.15",
+            "m_data": {
+                "DataName": "RAIN7"
+            },
+            "group": "12 小时降水",
+            "role": "bar"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "数据",
+            "posX": 247.67,
+            "posY": 1144,
+            "m_data": {
+                "DataName": "RAINH7",
+                "ShowUnit": false,
+                "Long": false
+            },
+            "fontConfig": {
+                "name": "Dosis Medium",
+                "size": 20,
+                "color": "#f3e6cc:0.75",
+                "isBold": false,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "group": "12 小时降水",
+            "role": "value"
+        },
+        {
+            "type": "GraphStatuBar",
+            "DisplayName": "刻度",
+            "posX": 281.0,
+            "posY": 1002,
+            "width": 110,
+            "height": 18,
+            "direction": 2,
+            "fillBack": true,
+            "FrontColor": "theme",
+            "BackColor": "#f3e6cc:0.15",
+            "m_data": {
+                "DataName": "RAIN8"
+            },
+            "group": "12 小时降水",
+            "role": "bar"
+        },
+        {
+            "type": "GraphStatuBar",
+            "DisplayName": "刻度",
+            "posX": 314.33,
+            "posY": 1002,
+            "width": 110,
+            "height": 18,
+            "direction": 2,
+            "fillBack": true,
+            "FrontColor": "theme",
+            "BackColor": "#f3e6cc:0.15",
+            "m_data": {
+                "DataName": "RAIN9"
+            },
+            "group": "12 小时降水",
+            "role": "bar"
+        },
+        {
+            "type": "GraphStatuBar",
+            "DisplayName": "刻度",
+            "posX": 347.67,
+            "posY": 1002,
+            "width": 110,
+            "height": 18,
+            "direction": 2,
+            "fillBack": true,
+            "FrontColor": "theme",
+            "BackColor": "#f3e6cc:0.15",
+            "m_data": {
+                "DataName": "RAIN10"
+            },
+            "group": "12 小时降水",
+            "role": "bar"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "数据",
+            "posX": 347.67,
+            "posY": 1144,
+            "m_data": {
+                "DataName": "RAINH10",
+                "ShowUnit": false,
+                "Long": false
+            },
+            "fontConfig": {
+                "name": "Dosis Medium",
+                "size": 20,
+                "color": "#f3e6cc:0.75",
+                "isBold": false,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "group": "12 小时降水",
+            "role": "value"
+        },
+        {
+            "type": "GraphStatuBar",
+            "DisplayName": "刻度",
+            "posX": 381.0,
+            "posY": 1002,
+            "width": 110,
+            "height": 18,
+            "direction": 2,
+            "fillBack": true,
+            "FrontColor": "theme",
+            "BackColor": "#f3e6cc:0.15",
+            "m_data": {
+                "DataName": "RAIN11"
+            },
+            "group": "12 小时降水",
+            "role": "bar"
+        },
+        {
+            "type": "GraphStatuBar",
+            "DisplayName": "刻度",
+            "posX": 414.33,
+            "posY": 1002,
+            "width": 110,
+            "height": 18,
+            "direction": 2,
+            "fillBack": true,
+            "FrontColor": "theme",
+            "BackColor": "#f3e6cc:0.15",
+            "m_data": {
+                "DataName": "RAIN12"
+            },
+            "group": "12 小时降水",
+            "role": "bar"
+        },
+        {
+            "type": "Box",
+            "DisplayName": "色块",
+            "posX": 40,
+            "posY": 1186,
+            "width": 400,
+            "height": 5,
+            "FrontColor": "theme",
+            "radius": 0,
+            "lineWidth": 0,
+            "group": "分隔线 3",
+            "role": ""
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "文字",
+            "posX": 40,
+            "posY": 1234,
+            "m_data": {
+                "DataName": "StaticText",
+                "ValueWithUnit": "CPU 温度",
+                "Value": "CPU 温度"
+            },
+            "fontConfig": {
+                "name": "Noto Sans SC",
+                "size": 22,
+                "color": "#f3e6cc:0.75",
+                "isBold": true,
+                "interval": 0,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "role": "name",
+            "group": "CPU 温度"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "数据",
+            "posX": 440,
+            "posY": 1235,
+            "m_data": {
+                "DataName": "CPUTEMP",
+                "ShowUnit": true,
+                "Long": true
+            },
+            "fontConfig": {
+                "name": "Dosis Medium",
+                "size": 33,
+                "color": "#f3e6cc",
+                "isBold": false,
+                "plain": true,
+                "alignment": {
+                    "index": 2
+                }
+            },
+            "group": "CPU 温度",
+            "role": "value"
+        },
+        {
+            "type": "Box",
+            "DisplayName": "色块",
+            "posX": 40,
+            "posY": 1252,
+            "width": 400,
+            "height": 1.5,
+            "FrontColor": "#f3e6cc:0.55",
+            "radius": 0,
+            "lineWidth": 0,
+            "group": "CPU 温度",
+            "role": ""
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "文字",
+            "posX": 40,
+            "posY": 1288,
+            "m_data": {
+                "DataName": "StaticText",
+                "ValueWithUnit": "GPU 温度",
+                "Value": "GPU 温度"
+            },
+            "fontConfig": {
+                "name": "Noto Sans SC",
+                "size": 22,
+                "color": "#f3e6cc:0.75",
+                "isBold": true,
+                "interval": 0,
+                "plain": true,
+                "alignment": {
+                    "index": 0
+                }
+            },
+            "role": "name",
+            "group": "GPU 温度"
+        },
+        {
+            "type": "GraphItem",
+            "DisplayName": "数据",
+            "posX": 440,
+            "posY": 1289,
+            "m_data": {
+                "DataName": "GPUTEMP",
+                "ShowUnit": true,
+                "Long": true
+            },
+            "fontConfig": {
+                "name": "Dosis Medium",
+                "size": 33,
+                "color": "#f3e6cc",
+                "isBold": false,
+                "plain": true,
+                "alignment": {
+                    "index": 2
+                }
+            },
+            "group": "GPU 温度",
+            "role": "value"
+        }
+    ]
+}

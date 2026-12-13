@@ -51,12 +51,12 @@ Shader "Library3D/Flat"
             float N(float2 p) { float2 i = floor(p), f = frac(p); f = f * f * (3 - 2 * f); return lerp(lerp(H(i), H(i + float2(1, 0)), f.x), lerp(H(i + float2(0, 1)), H(i + float2(1, 1)), f.x), f.y); }
             float4 frag(V i) : SV_Target
             {
-                float2 uv = i.uv; if (_End.y > .5) uv.x = 1 - uv.x; if (_End.z > .5) uv = 1 - uv; float3 c; float t = _Rain.y, k = _Rain.x; float2 p = uv * _Rain.zw / 1080;
+                float2 uv = i.uv; if (_End.y > .5) uv.x = 1 - uv.x; if (_End.z > .5) uv = 1 - uv; float3 c; float t = _Rain.y, k = _Rain.x; float2 uq = _End.x > 1 ? (floor(uv * _Rain.zw / _End.x) + .5) * _End.x / _Rain.zw : uv, p = uq * _Rain.zw / 1080;   // _End.x: pixel cells of the background, so that the rain keeps them
                 if (_End.w > .5 && _End.w < 1.5)
                 {
                     float2 push = 0; float light = 0;   // drops that run down the glass and bend the picture, and thin streaks of rain behind them
                     for (int n = 0; n < 2; n++) { float g = n ? 9 : 5; float2 q = p * g; q.x += n * 3.7; float col = floor(q.x); float run = t * (.25 + .5 * H(float2(col, n))) ; q.y = q.y * .35 + run + H(float2(col, 7)) * 9; float2 id = float2(col, floor(q.y)), f = float2(frac(q.x) - .5 - (H(id) - .5) * .5, (frac(q.y) - .5) / .35); float d = length(f * float2(1, .8)), r = .10 + .12 * H(id + 3); float m = smoothstep(r, r * .4, d) * step(.45, H(id + 9)); push += f * m; light += m * smoothstep(.1, -.1, f.y) * .12; }
-                    c = tex2D(_MainTex, saturate(uv - push * .16 * k)).rgb + light * k; float s = N(float2(p.x * 90 + p.y * 7, p.y * 2.2 + t * 7)); c += smoothstep(.80, 1, s) * .10 * k;
+                    float2 sp = saturate(uq - push * .16 * k); if (_End.x > 1) sp = (floor(sp * _Rain.zw / _End.x) + .5) * _End.x / _Rain.zw; c = tex2D(_MainTex, sp).rgb + light * k; float s = N(float2(p.x * 90 + p.y * 7, p.y * 2.2 + t * 7)); c += smoothstep(.80, 1, s) * .10 * k;
                 }
                 else { c = tex2D(_MainTex, uv).rgb; if (_End.w > 1.5) { float2 q = p * 1.6 + float2(t * .05, -t * .03); float n = N(q) * .5 + N(q * 2.1 + t * .04) * .3 + N(q * 4.3 - t * .05) * .2; c = lerp(c, float3(.62, .64, .63), smoothstep(.35, .85, n) * .65 * k); } }
                 return float4(c, 1);

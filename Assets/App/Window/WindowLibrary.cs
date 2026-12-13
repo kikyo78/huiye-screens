@@ -53,7 +53,7 @@ public partial class Window
             for (int i = 0; i < l.Length; i++)
             {
                 var (id, name) = l[i]; float cx = LibX + i % cols * (w + gap), cy = y0 + 4 + i / cols * (ch + 34); if (cy > y + h || cy + ch < y) continue; Card(cx, cy, w, ch, false); if (!cards.TryGetValue(id, out var items)) cards[id] = items = Parts.Make(id, First(id));
-                float q = (id is "时间" or "日期" ? .44f : .52f) * Mathf.Min(1, (w - 14) / 145); float dy = id switch { "时间" => 34, "日期" or "文字" => 42, "线条" => 52, "并排" => 46, "曲线" => 28, "圆环" => 14, _ => 20 }, dx = id == "圆环" ? 28 : 14; GL.PushMatrix(); GL.MultMatrix(Matrix4x4.TRS(new Vector3(cx + dx, cy + dy), Quaternion.identity, new Vector3(q, q, 1))); Hud.Paint(items, look); GL.PopMatrix(); T(name, cx, cy + ch + 20, 13, Grey); Pull(cx, cy, w, ch, name, id, null);
+                float q = (id is "时间" or "日期" ? .44f : id == "天气" ? .3f : .52f) * Mathf.Min(1, (w - 14) / 145); float dy = id switch { "时间" => 34, "日期" or "文字" => 42, "线条" => 52, "并排" => 46, "曲线" => 28, "圆环" => 14, "天气" => 6, _ => 20 }, dx = id == "圆环" ? 28 : 14; GL.PushMatrix(); GL.MultMatrix(Matrix4x4.TRS(new Vector3(cx + dx, cy + dy), Quaternion.identity, new Vector3(q, q, 1))); Hud.Paint(items, look); GL.PopMatrix(); T(name, cx, cy + ch + 20, 13, Grey); Pull(cx, cy, w, ch, name, id, null);
             }
         });
     }
@@ -77,7 +77,7 @@ public partial class Window
     }
     void Templates(float y, float h)
     {
-        bool side = screen == 1, wide = side && S.side.wide; if (Small("把现在的样子存为模板", LibX, y, LibW - 10, H_ != null)) SaveTemplate(); y += 46; h -= 46; var l = A.HudsFor(O.panel).OrderBy(q => !q.own).ToArray(); int cols = Cols(side && !wide ? 76 : wide ? 190 : 130, wide ? 1 : 2); float gap = 10, w = (LibW - 10 - (cols - 1) * gap) / cols, ih = side ? wide ? w / 4 : w * 4 : w * 1080 / 2240, ch = ih + 28; int n = l.Length + 1;
+        bool side = screen == 1, wide = side && S.side.wide; if (Small("存为模板", LibX, y, LibW - 10, H_ != null)) SaveTemplate(); y += 46; h -= 46; var l = A.HudsFor(O.panel).OrderBy(q => !q.own).ToArray(); int cols = Cols(side && !wide ? 76 : wide ? 190 : 130, wide ? 1 : 2); float gap = 10, w = (LibW - 10 - (cols - 1) * gap) / cols, ih = side ? wide ? w / 4 : w * 4 : w * 1080 / 2240, ch = ih + 28; int n = l.Length + 1;
         Area("t", LibX - 4, y, LibW + 4, h, (n + cols - 1) / cols * ch + 8, y0 =>
         {
             for (int i = 0; i < n; i++)

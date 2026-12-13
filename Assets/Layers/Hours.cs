@@ -3,7 +3,7 @@ using UnityEngine;
 /// <summary>The light of every hour, from the web version (its HOURS table). The layers were rendered at 17:30 with the sun and window colours of Dusk; each light is given relative to that.</summary>
 public static class Hours
 {
-    public struct Light { public Vector3 sun, day, skyHigh, skyLow, glow; public float lamp, nixie, night, desk, window; }   // sun, day, lamp: 1 = as at 17:30; desk: 1 = the lamps in the room are on; window: brightness of the window light
+    public struct Light { public Vector3 sun, day, skyHigh, skyLow, glow; public float lamp, nixie, night, desk, window, hang, table; }   // sun, day, lamp: 1 = as at 17:30; hang, table: the hanging lamps and the lamps on the desks alone, 1 = as rendered (for packs with the K layers: P then holds only the hanging lamps); desk: 1 = the lamps in the room are on; window: brightness of the window light
     struct Row { public float h, lp, ld, ln, ex, night; public Vector3 sun, win, hzT, hzL, glow; }
     static Vector3 C(int hex, float k) { var c = new Color((hex >> 16) / 255f, (hex >> 8 & 255) / 255f, (hex & 255) / 255f).linear; return new Vector3(c.r, c.g, c.b) * k; }
     static Row R(float h, int s, float sk, int w, float wk, int t, float tk, int l, float lk, int g, float gk, float lp, float ld, float ln, float ex, float night) => new Row { h = h, sun = C(s, sk), win = C(w, wk), hzT = C(t, tk), hzL = C(l, lk), glow = C(g, gk), lp = lp, ld = ld, ln = ln, ex = ex, night = night };
@@ -15,9 +15,10 @@ public static class Hours
     static Hours() { T[5].sun = DuskSun; T[5].win = DuskWin; }
     static Vector3 Div(Vector3 a, Vector3 b) => new(a.x / b.x, a.y / b.y, a.z / b.z);
     public static float Now => (float)System.DateTime.Now.TimeOfDay.TotalHours;
+    public static float Loop(float minutes) { minutes = Mathf.Max(minutes, 1); return (float)(System.DateTime.Now.Ticks / 6e8 % minutes / minutes * 24); }   // a whole day in so many minutes, counted from year 1 so midnight does not jump; 1440 is the real time
     public static Light At(float h)
     {
         int i = 0; while (i < T.Length - 2 && h >= T[i + 1].h) i++; var (a, b) = (T[i], T[i + 1]); float t = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(a.h, b.h, h)), gap = Mathf.Min(Mathf.Abs(h - 5.5f), Mathf.Abs(h - 19.5f)), ex = Mathf.Lerp(a.ex, b.ex, t), night = Mathf.Lerp(a.night, b.night, t);
-        return new Light { sun = Div(Vector3.Lerp(a.sun, b.sun, t), DuskSun) * Mathf.SmoothStep(0, 1, gap / .55f) * ex, day = Div(Vector3.Lerp(a.win, b.win, t), DuskWin) * ex, skyHigh = Vector3.Lerp(a.hzT, b.hzT, t) * ex, skyLow = Vector3.Lerp(a.hzL, b.hzL, t) * ex, glow = Vector3.Lerp(a.glow, b.glow, t) * ex, lamp = Mathf.Lerp(a.lp * .6f + a.ld * .5f, b.lp * .6f + b.ld * .5f, t) * ex, nixie = Mathf.Lerp(a.ln, b.ln, t) * ex, night = night, desk = Mathf.Max(Mathf.Lerp(a.lp, b.lp, t), Mathf.Lerp(a.ld, b.ld, t)), window = Vector3.Dot(Vector3.Lerp(a.win, b.win, t), new Vector3(.25f, .6f, .15f)) };
+        return new Light { sun = Div(Vector3.Lerp(a.sun, b.sun, t), DuskSun) * Mathf.SmoothStep(0, 1, gap / .55f) * ex, day = Div(Vector3.Lerp(a.win, b.win, t), DuskWin) * ex, skyHigh = Vector3.Lerp(a.hzT, b.hzT, t) * ex, skyLow = Vector3.Lerp(a.hzL, b.hzL, t) * ex, glow = Vector3.Lerp(a.glow, b.glow, t) * ex, lamp = Mathf.Lerp(a.lp * .6f + a.ld * .5f, b.lp * .6f + b.ld * .5f, t) * ex, nixie = Mathf.Lerp(a.ln, b.ln, t) * ex, night = night, desk = Mathf.Max(Mathf.Lerp(a.lp, b.lp, t), Mathf.Lerp(a.ld, b.ld, t)), hang = Mathf.Lerp(a.lp, b.lp, t) * ex, table = Mathf.Lerp(a.ld, b.ld, t) * ex, window = Vector3.Dot(Vector3.Lerp(a.win, b.win, t), new Vector3(.25f, .6f, .15f)) };
     }
 }

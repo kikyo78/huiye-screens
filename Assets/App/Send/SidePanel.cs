@@ -43,9 +43,9 @@ public sealed class SidePanel : IDisposable
     readonly SafeFileHandle file; readonly IntPtr usb; readonly byte outPipe, inPipe; readonly DES des; bool gone; public readonly string Firmware;
     public SidePanel()
     {
-        var path = Find(Face, Known); if (path == "") throw new Exception("没有找到副屏"); file = CreateFileW(path, 0xC0000000, 3, IntPtr.Zero, 3, 0x40000080, IntPtr.Zero); int e = Marshal.GetLastWin32Error(); if (file.IsInvalid) throw new Exception(e is 5 or 32 or 170 ? "副屏正被 TURZX 占用，请先退出 TURZX" : "打不开副屏（" + e + "）");
-        if (!WinUsb_Initialize(file, out usb)) { e = Marshal.GetLastWin32Error(); file.Dispose(); throw new Exception(e is 5 or 8 or 32 or 170 ? "副屏正被 TURZX 占用，请先退出 TURZX" : "副屏没有回应（" + e + "）"); }
-        for (byte n = 0; WinUsb_QueryPipe(usb, 0, n, out var p); n++) if (p.type == 2) { if ((p.id & 0x80) != 0) inPipe = p.id; else outPipe = p.id; } if (inPipe == 0 || outPipe == 0) { Dispose(); throw new Exception("副屏的接口不认识"); } Wait(outPipe, 2000); Wait(inPipe, 2000);
+        var path = Find(Face, Known); if (path == "") throw new Exception("没有找到副屏"); file = CreateFileW(path, 0xC0000000, 3, IntPtr.Zero, 3, 0x40000080, IntPtr.Zero); int e = Marshal.GetLastWin32Error(); if (file.IsInvalid) throw new Exception(e is 5 or 32 or 170 ? "副屏被 TURZX 占用，先退出它" : "打不开副屏（" + e + "）");
+        if (!WinUsb_Initialize(file, out usb)) { e = Marshal.GetLastWin32Error(); file.Dispose(); throw new Exception(e is 5 or 8 or 32 or 170 ? "副屏被 TURZX 占用，先退出它" : "副屏没有回应（" + e + "）"); }
+        for (byte n = 0; WinUsb_QueryPipe(usb, 0, n, out var p); n++) if (p.type == 2) { if ((p.id & 0x80) != 0) inPipe = p.id; else outPipe = p.id; } if (inPipe == 0 || outPipe == 0) { Dispose(); throw new Exception("认不出副屏的接口"); } Wait(outPipe, 2000); Wait(inPipe, 2000);
         des = DES.Create(); des.Mode = CipherMode.CBC; des.Padding = PaddingMode.PKCS7; des.Key = Secret; des.IV = Secret;
         try { Drain(); var r = Ask(Sync); if (r == null || r[0] != Sync) throw new Exception("副屏没有回应"); Firmware = Encoding.ASCII.GetString(r, 8, 32).Split('\0')[0]; } catch { Dispose(); throw; }
     }
@@ -69,13 +69,13 @@ public sealed class SidePanel : IDisposable
     public void Begin(byte[] blank, int fps)
     {
         // it tells its name but takes no commands: probably switched off by TURZX when that was closed
-        if (Ask(StopFile) == null && Ask(FileState) == null) throw new IOException("副屏不接受指令：请先退出 TURZX，还不行就把副屏的 USB 线重新插一下");
+        if (Ask(StopFile) == null && Ask(FileState) == null) throw new IOException("副屏不接受指令：退出 TURZX，不行再重插 USB 线");
         for (int i = 0; i < 20; i++) { var r = Ask(FileState); if (r != null && r[8] == 0) break; System.Threading.Thread.Sleep(100); } Ask(Png, blank, blank.Length); Ask(Rate, null, 0, fps);
     }
     /// <summary>One encoded picture. Returns how many pieces wait on the screen; waits itself while these are too many.</summary>
     public int Show(byte[] picture, int length)
     {
-        var r = Ask(Video, picture, length); int q = r == null || r[0] != Video ? 9 : r[8]; for (int i = 0; q > 3; i++) { if (i > 200) throw new IOException("副屏不再播放"); System.Threading.Thread.Sleep(10); r = Ask(VideoState); if (r == null) throw new IOException("副屏没有回应"); if (r[0] == VideoState) q = r[8]; } return q;
+        var r = Ask(Video, picture, length); int q = r == null || r[0] != Video ? 9 : r[8]; for (int i = 0; q > 3; i++) { if (i > 200) throw new IOException("副屏卡住了"); System.Threading.Thread.Sleep(10); r = Ask(VideoState); if (r == null) throw new IOException("副屏没有回应"); if (r[0] == VideoState) q = r[8]; } return q;
     }
     public void End() { try { Ask(VideoEnd); Ask(StopFile); } catch (Exception) { } }
     public void Dispose() { gone = true; if (usb != IntPtr.Zero) WinUsb_Free(usb); file?.Dispose(); des?.Dispose(); }

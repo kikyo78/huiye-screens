@@ -65,7 +65,7 @@ public class App : MonoBehaviour
     }
     void LateUpdate()
     {
-        Readings.Fahrenheit = S.fahrenheit; WindowsReadings.Network = S.network; Readings.Tick(); ScenePage.Hour = S.hour; ScenePage.Wind = S.wind; Wall.Colour = S.wallColour; Wall.Bright = S.wallBright; Wall.AllDay = S.wallAllDay;
+        Readings.Fahrenheit = S.fahrenheit; WindowsReadings.Network = S.network; WeatherReadings.On = S.weather; WeatherReadings.City = (S.city ?? "").Trim(); WeatherReadings.Look = S.rainLook; WeatherReadings.Amount = S.rainAmount; Readings.Tick(); ScenePage.Hour = S.hourLoop ? Hours.Loop(S.loopMinutes) : S.hour; ScenePage.Wind = S.wind; ScenePage.Haze = S.haze; ScenePage.WallSway = S.wallSway; ScenePage.SwayWeather = S.swayWeather; Wall.Colour = S.wallColour; Wall.Bright = S.wallBright; Wall.AllDay = S.wallAllDay;
         if (saveAt > 0 && Time.unscaledTime > saveAt) { saveAt = -1; S.Save(); } if (hudAt > 0 && Time.unscaledTime > hudAt) SaveHuds(); if (Time.unscaledTimeAsDouble > checkAt) { checkAt = Time.unscaledTimeAsDouble + 1; Safe(EverySecond); } foreach (var o in outputs) if (!o.asleep) Safe(() => Draw(o)); ToCooler.Frame(outputs[0].picture); ToSide.Frame(outputs[1].picture, S.side.wide);
     }
     string failed = ""; void Safe(Action a) { try { a(); } catch (Exception e) { if (e.Message != failed) Debug.LogException(e); failed = e.Message; } }   // one broken page must not take the other screen away; told once
@@ -86,9 +86,10 @@ public class App : MonoBehaviour
     /// <summary>Background, its mirror or filter, the writing over it (never mirrored), brightness, and turned as the screen is mounted.</summary>
     void Draw(Output o)
     {
-        var s = o.set; int w = o.picture.width, h = o.picture.height; bool split = s.split && o.right != null && o.page is FilePage, change = s.mirror || s.filter > 0; Need(ref o.work, change || s.turn, w, h); Need(ref o.half0, split, w / 2, h); Need(ref o.half1, split, w / 2, h); var m = Pen.Mat; var ground = change ? o.work : o.picture;
+        var s = o.set; int w = o.picture.width, h = o.picture.height; int filter = s.filter; float k = s.filterStrength; if (filter == 0 && o.panel == Panel.Side && o.page is ScenePage sp && sp.SideRain && WeatherReadings.Rain > .02f) { filter = 1; k = .8f * WeatherReadings.Rain; }   // rain outside: the frosted glass of the side screen gets wet
+        bool split = s.split && o.right != null && o.page is FilePage, change = s.mirror || filter > 0; Need(ref o.work, change || s.turn, w, h); Need(ref o.half0, split, w / 2, h); Need(ref o.half1, split, w / 2, h); var m = Pen.Mat; var ground = change ? o.work : o.picture;
         Black(ground); if (split) { Black(o.half0); Black(o.half1); o.page.Draw(o.half0); o.right.Draw(o.half1); Graphics.CopyTexture(o.half0, 0, 0, 0, 0, w / 2, h, ground, 0, 0, 0, 0); Graphics.CopyTexture(o.half1, 0, 0, 0, 0, w / 2, h, ground, 0, 0, w / 2, 0); } else o.page?.Draw(ground);
-        if (change) { m.SetVector("_End", new Vector4(0, s.mirror ? 1 : 0, 0, s.filter)); m.SetVector("_Rain", new Vector4(s.filterStrength, (float)(Time.timeAsDouble % (1000 * Math.PI)), w, h)); Graphics.Blit(o.work, o.picture, m, 5); }
+        if (change) { m.SetVector("_End", new Vector4(o.page?.Cell ?? 1, s.mirror ? 1 : 0, 0, filter)); m.SetVector("_Rain", new Vector4(k, (float)(Time.timeAsDouble % (1000 * Math.PI)), w, h)); Graphics.Blit(o.work, o.picture, m, 5); }
         // the cooler has an AMOLED panel: the text wanders by a few pixels, so slowly that nobody sees it, and does not burn in at one place
         var look = LookFor(o); double min = o.panel == Panel.Cooler ? Time.timeAsDouble / 60 : 0; float step = Mathf.Max(1, look.cell); float Wander(double speed) => Mathf.Round(12 * (float)Math.Sin(min * speed) / step) * step;
         o.hud?.Draw(o.picture, look, s.hudX * w + Wander(.21), s.hudY * h + Wander(.13), s.hudZoom); if (s.bright < 1) { Pen.Begin(o.picture, w, h); Pen.Box(0, 0, w, h, new Color(0, 0, 0, 1 - s.bright)); Pen.End(); }

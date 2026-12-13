@@ -16,7 +16,7 @@ public static class MakeScenePack
     /// <summary>Returns the file to pass on. The pack is also put into the program's own content.</summary>
     public static string Make(string src)
     {
-        var json = Path.Combine(src, "scene.json"); if (!File.Exists(json)) throw new Exception("没有 scene.json：" + src); var info = JsonUtility.FromJson<SceneInfo>(File.ReadAllText(json)); info.format = SceneInfo.Format; if (info.name == "") info.name = Path.GetFileName(src.TrimEnd('/', '\\')); if (info.looks.Length == 0) info.looks = new[] { new SceneInfo.Look() };
+        var json = Path.Combine(src, "scene.json"); if (!File.Exists(json)) throw new Exception("没有 scene.json：" + src); var info = JsonUtility.FromJson<SceneInfo>(File.ReadAllText(json)); info.format = new[] { info.cooler, info.side, info.sideWide }.Any(q => q.suns.Length > 1) || info.looks.Any(k => k.coolerCell % 1 != 0 || k.sideCell % 1 != 0) ? 2 : 1; if (info.name == "") info.name = Path.GetFileName(src.TrimEnd('/', '\\')); if (info.looks.Length == 0) info.looks = new[] { new SceneInfo.Look() };   // format 1: older programs can open it too
         foreach (var c in Path.GetInvalidFileNameChars()) if (info.name.Contains(c)) throw new Exception("场景名字里不能有 " + c); string home = Path.Combine(ScenePacks.Root, info.name), to = Path.GetFullPath("Temp/ScenePackNew/" + info.name), old = Path.GetFullPath("Temp/ScenePackOld"); var parts = new List<string>();
         AssetDatabase.DeleteAsset(Temp); AssetDatabase.CreateFolder("Assets", "ScenePackTemp"); try
         {
@@ -24,6 +24,9 @@ public static class MakeScenePack
             {
                 var d = Path.Combine(src, folder); if (!Directory.Exists(d) || Directory.GetFiles(d, "*.png").Length == 0) continue; var p = key == "cooler" ? info.cooler : key == "side" ? info.side : info.sideWide;
                 var l = Path.Combine(d, "layout.json"); if (File.Exists(l)) JsonUtility.FromJsonOverwrite(File.ReadAllText(l), p);   // what the Blender script found out, such as the place of the clock
+                int sets = Directory.GetFiles(d, "*.png").Count(f => System.Text.RegularExpressions.Regex.IsMatch(Path.GetFileNameWithoutExtension(f), @"^room_[sS]\d$"));
+                if (p.suns.Length > 4 || p.suns.Length > 1 && p.suns.Length != sets) throw new Exception(folder + "：suns 写了 " + p.suns.Length + " 个时刻，但有 " + sets + " 套 room_S0…（最多 4 套）");
+                if (Directory.GetFiles(d, "*.png").Any(f => System.Text.RegularExpressions.Regex.IsMatch(Path.GetFileNameWithoutExtension(f), @"_[kK]$"))) { if (p.top.Length is > 1 and < 6) throw new Exception(folder + "：有台灯层 *_K，top 要写 6 个数（S D P N W K），现在只有 " + p.top.Length + " 个"); info.format = 2; }   // K: lamps on the desks apart from the hanging lamps; programs before 0.2.0 would light them with nothing
                 AssetDatabase.CreateFolder(Temp, key); Pictures(d, Temp + "/" + key + "/", p.top); parts.Add(key);
             }
             if (parts.Count == 0) throw new Exception("没有图层：把 PNG 放进“水冷屏”“副屏竖放”或“副屏横放”文件夹"); info.parts = parts.ToArray();
@@ -66,8 +69,8 @@ public static class MakeScenePack
         foreach (var f in Directory.GetFiles(src, "*.png"))
         {
             var n = ""; foreach (var part in Path.GetFileNameWithoutExtension(f).Split('_')) n += char.ToUpper(part[0]) + part[1..];
-            var px = Png(f, out int w, out int h); int g = top.Length == 1 ? 0 : n.Length > 1 && char.IsUpper(n[^1]) ? "SDPNW".IndexOf(n[^1]) : -1; if (g >= top.Length) g = -1;
-            bool light = g >= 0, exact = n == "Screens"; float k = light ? top[g] : 1; if (light) for (int i = 0; i < px.Length; i++) { var c = px[i]; px[i] = new Color(Mathf.Pow(c.r, 2.2f) * k, Mathf.Pow(c.g, 2.2f) * k, Mathf.Pow(c.b, 2.2f) * k, c.a); }
+            var px = Png(f, out int w, out int h); bool sunSet = n.Length > 2 && char.IsDigit(n[^1]) && n[^2] == 'S' && !n.StartsWith("Sunmap"); int g = top.Length == 1 ? 0 : sunSet ? 0 : n.Length > 1 && char.IsUpper(n[^1]) ? "SDPNWK".IndexOf(n[^1]) : -1; if (g >= top.Length) g = -1;   // room_S0..S3: sun light of several hours
+            bool exact = n is "Screens" or "Depth" || n.StartsWith("Sunmap"), light = g >= 0 && !exact; /* exact: codes, not pictures; every byte as it is */ float k = light ? top[g] : 1; if (light) for (int i = 0; i < px.Length; i++) { var c = px[i]; px[i] = new Color(Mathf.Pow(c.r, 2.2f) * k, Mathf.Pow(c.g, 2.2f) * k, Mathf.Pow(c.b, 2.2f) * k, c.a); }
             bool small = w % 4 == 0 && h % 4 == 0 && !exact; var t = new Texture2D(w, h, light ? TextureFormat.RGBAHalf : TextureFormat.RGBA32, false, true) { wrapMode = TextureWrapMode.Clamp, filterMode = exact ? FilterMode.Point : FilterMode.Bilinear };
             t.SetPixels(px); t.Apply(false); if (small) EditorUtility.CompressTexture(t, light ? TextureFormat.BC6H : TextureFormat.BC7, TextureCompressionQuality.Normal); t.Apply(false, true); Store(t, dst + n);
         }

@@ -51,3 +51,7 @@ __pycache__/
 /Receiver~/stream.jar
 # Apache-licensed and unused (Noto Sans SC covers the same characters)
 /Assets/StreamingAssets/Content/字体/开源/NotoSansCJK-Regular-1.otf
+
+# Check pictures made while building 匣中雨林 (large, not needed to rebuild the pack)
+/Scenes~/匣中雨林/检查图/
+/Scenes~/匣中雨林/检查图_正式/
