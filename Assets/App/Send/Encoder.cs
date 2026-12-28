@@ -36,16 +36,16 @@ public sealed class Encoder
     }
 
     // ---------- main thread ----------
-    RenderTexture nv12; int asked; double nextAt; static readonly int Nv = Shader.PropertyToID("_Nv");
+    RenderTexture nv12; int asked; bool leave; double nextAt; static readonly int Nv = Shader.PropertyToID("_Nv");
     /// <summary>Call once a frame with the finished picture. Leaves pictures out when the encoder is behind. turned: a screen that lies on its side gets its picture turned by 90 degrees.</summary>
     public void Frame(RenderTexture picture, bool turned = false)
     {
         if (closed || asked > 2 || free.IsEmpty) return; double t = Now; if (t < nextAt - .25 / fps) return; nextAt = Math.Max(nextAt + 1.0 / fps, t - .5 / fps);
         if (!nv12) nv12 = new RenderTexture(w, h * 3 / 2, 0, RenderTextureFormat.R8, RenderTextureReadWrite.Linear) { name = "NV12 " + w, filterMode = FilterMode.Point }; var a = RenderTexture.active; Pen.Mat.SetVector(Nv, new Vector4(w, h, turned ? 1 : 0, 0)); Graphics.Blit(picture, nv12, Pen.Mat, 6); RenderTexture.active = a; asked++;
-        AsyncGPUReadback.Request(nv12, 0, r => { asked--; if (r.hasError || closed || !free.TryDequeue(out var d)) return; r.GetData<byte>().CopyTo(d); try { if (!full.TryAdd((d, t))) free.Enqueue(d); } catch (InvalidOperationException) { } });
+        AsyncGPUReadback.Request(nv12, 0, r => { asked--; if (leave) Release(); if (r.hasError || closed || !free.TryDequeue(out var d)) return; r.GetData<byte>().CopyTo(d); try { if (!full.TryAdd((d, t))) free.Enqueue(d); } catch (InvalidOperationException) { } });
     }
-    /// <summary>The texture belongs to the main thread.</summary>
-    public void Release() { if (nv12) { nv12.Release(); UnityEngine.Object.Destroy(nv12); nv12 = null; } }
+    /// <summary>The texture belongs to the main thread. It stays until the graphics card has answered every copy that was asked for.</summary>
+    public void Release() { leave = true; if (asked > 0) return; if (nv12) { nv12.Release(); UnityEngine.Object.Destroy(nv12); nv12 = null; } }
     public void Close() { if (closed) return; closed = true; full.CompleteAdding(); sizes.CompleteAdding(); Child.End(ff); if (cutter != null && Thread.CurrentThread != cutter) cutter.Join(1500); }   // after this no picture is handed on any more
 
     static string Ffmpeg => new[] { AppDomain.CurrentDomain.BaseDirectory }.Concat((Environment.GetEnvironmentVariable("PATH") ?? "").Split(';')).Where(p => p.Trim() != "").Select(p => { try { return Path.Combine(p.Trim().Trim('"'), "ffmpeg.exe"); } catch (ArgumentException) { return ""; } }).Where(p => p.IndexOf(@"chocolatey\bin", StringComparison.OrdinalIgnoreCase) < 0).FirstOrDefault(File.Exists);   // Chocolatey only has a starter there; ending it would leave the real ffmpeg running

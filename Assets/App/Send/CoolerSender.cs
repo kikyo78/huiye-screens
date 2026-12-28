@@ -42,7 +42,7 @@ public sealed class CoolerSender : Sender
             double begin = Now, tell = Now + 10; bool first = false; while (Go)
             {
                 Thread.Sleep(50); var d = Danger(); if (d != "") throw new Exception(d); if (broken != null) throw new Exception(broken + " " + said); if (enc.Broken != null) throw new Exception(enc.Broken); if (rec.HasExited) throw new Exception("接收程序退出了 " + said); if (meter.Quiet > (first ? 3 : 8)) throw new Exception("水冷屏没有显示画面");
-                if (!meter.Tell(out var n, out var ms)) continue; perSecond = n; delayMs = ms; if (n > 0 && !first) { first = true; shown(); } if (Now > tell) { tell = Now + 10; Write($"{Now - begin:F0} s, {n:F1} per second, delay {ms:F0} ms, fan {CoolerReadings.FanAge:F1} s ago, CPU {CoolerReadings.Cpu}"); }
+                if (!meter.Tell(out var n, out var ms)) continue; perSecond = n; delayMs = ms; if (n > 0 && !first) { first = true; shown(); } if (Now > tell) { tell = Now + 10; Write($"{Now - begin:F0} s, {n:F1} per second, delay {ms:F0} ms, fan {CoolerReadings.FanAge:F1} s ago, CPU {CoolerReadings.Cpu}, {WindowsReadings.Left}"); }
             }
         }
         finally
@@ -70,7 +70,7 @@ public sealed class SideSender : Sender
             Write("connected, " + p.Firmware); var meter = new Meter(); int waiting = 0; var q = p; enc = new Encoder(480, 1920, Fps, 6000, (b, n, i) => { double t = enc?.Made() ?? Now; if (stop.v) return; waiting = q.Show(b, n); meter.Add(Now - t); }); Line = enc;
             double begin = Now, tell = Now + 10; bool first = false; while (Go)
             {
-                Thread.Sleep(50); if (enc.Broken != null) throw new Exception(enc.Broken); if (meter.Quiet > 5) throw new Exception("副屏没有接收画面"); if (!meter.Tell(out var n, out var ms)) continue; perSecond = n; delayMs = ms + waiting * 1000f / Fps; if (n > 0 && !first) { first = true; shown(); } if (Now > tell) { tell = Now + 10; Write($"{Now - begin:F0} s, {n:F1} per second, delay {delayMs:F0} ms, waiting {waiting}"); }
+                Thread.Sleep(50); if (enc.Broken != null) throw new Exception(enc.Broken); if (meter.Quiet > 5) throw new Exception("副屏没有接收画面"); if (!meter.Tell(out var n, out var ms)) continue; perSecond = n; delayMs = ms + waiting * 1000f / Fps; if (n > 0 && !first) { first = true; shown(); } if (Now > tell) { tell = Now + 10; Write($"{Now - begin:F0} s, {n:F1} per second, delay {delayMs:F0} ms, waiting {waiting}, {WindowsReadings.Left}"); }
             }
         }
         finally { stop.v = true; Line = null; Try(() => enc?.Close()); Try(() => p?.End()); Try(() => p?.Dispose()); if (p != null) Write("closed"); }

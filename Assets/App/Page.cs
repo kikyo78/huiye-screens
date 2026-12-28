@@ -19,6 +19,9 @@ public abstract class Page
     public virtual bool Bright => false;              // the ground is bright: writing that is set to 'auto' becomes dark
     public virtual DateTime Made => default;          // changes when its files are replaced by a newer version
     public virtual int Cell => 1;                     // pixel style: size of a pixel block; text that is laid over the page uses it too
+    public virtual bool OwnBurnIn => false;           // it moves its picture itself against burnt-in pictures: the hourly change of pages leaves it alone
+    /// <summary>Called once for every page when the program starts, before anything is sent to a screen: for work that would make the first Open stutter.</summary>
+    public virtual void WarmUp() { }
     public virtual void Open(Panel p) { }
     public abstract void Draw(RenderTexture screen);   // every frame, while it is shown
     public virtual void Close() { }

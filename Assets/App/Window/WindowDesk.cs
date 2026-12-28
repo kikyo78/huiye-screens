@@ -8,9 +8,10 @@ public partial class Window
 {
     // the options keep their width; of what is left a quarter goes to the lists, the rest to the picture
     const float LibX = 112, InW = 280, Top = 90; float InX => W - 24 - InW; float LibW => Mathf.Clamp((InX - 48 - LibX) * .26f, 250, 520); float MidX => LibX + LibW + 24; float MidW => InX - 24 - MidX; float Bottom => HH - 24;
-    int screen, lib; App.Output O => A.outputs[screen]; Hud H_ => O.hud; List<Hud.Item> Items => H_?.t.items;
+    int screen, lib, swaps; App.Output O => A.outputs[screen]; Hud H_ => O.hud; List<Hud.Item> Items => H_?.t.items;
     void Desk()
     {
+        if (swaps != A.Swaps) { swaps = A.Swaps; Select(null); undo.Clear(); redo.Clear(); candidate = null; }   // the page brought other writing
         // bar on top: which screen, how it stands, undo
         if (ChoiceAt(new[] { "水冷屏", "副屏" }, LibX, 46, ref screen, 16, out var end)) { Select(null); undo.Clear(); redo.Clear(); pick = null; shownFor = ""; }
         // a green dot: this screen shows our picture at the moment

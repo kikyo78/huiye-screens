@@ -14,18 +14,20 @@ using UnityEngine.Networking;
 public class WeatherReadings : ReadingSource
 {
     public static bool On; public static string City = "", Place = "", Sky = ""; public static int Look; public static float Amount = 1;   // Amount: how hard it rains when Look is 1. City: from the settings, "" = by the IP address. Look: 0 rain in the scene as outside, 1 always, 2 never
-    static float from, aim, target, bFrom, bAim = -1, breeze = -1; static double since = -99, bSince = -99;   // breeze: 0..1 from the wind speed, -1 = not known
+    static float from, aim, target, bFrom, bAim = -1, breeze = -1, cFrom, cAim = -1, clouds = -1; static double since = -99, bSince = -99, cSince = -99;   // breeze: 0..1 from the wind speed, clouds: 0..1 from the cloud cover, -1 = not known
     /// <summary>0..1, how hard it rains in the scene; follows the weather slowly (20 s).</summary>
     public static float Rain => Mathf.Lerp(from, aim, (float)Math.Min(1, Math.Max(0, (Time.realtimeSinceStartupAsDouble - since) / 20)));
     /// <summary>The wind outside for leaves behind glass: 0 calm .. 1 storm (from km/h, eased over 30 s); -1 = not known (weather off or old). Gusty: 0..1.</summary>
     public static float Breeze => bAim < 0 ? -1 : Mathf.Lerp(bFrom < 0 ? bAim : bFrom, bAim, (float)Math.Min(1, Math.Max(0, (Time.realtimeSinceStartupAsDouble - bSince) / 30)));
     public static float Gusty;
+    /// <summary>How much of the sky is covered: 0 clear .. 1 overcast (eased over 60 s); -1 = not known (weather off or old).</summary>
+    public static float Cloud => cAim < 0 ? -1 : Mathf.Lerp(cFrom < 0 ? cAim : cFrom, cAim, (float)Math.Min(1, Math.Max(0, (Time.realtimeSinceStartupAsDouble - cSince) / 60)));
 
     [Serializable] class Ip { public bool success; public string city = ""; public float latitude = float.NaN, longitude = float.NaN; }
     [Serializable] class GeoJs { public string city = "", latitude = "", longitude = ""; }
     [Serializable] class Found { public Spot[] results; } [Serializable] class Spot { public string name = ""; public float latitude, longitude; }
     [Serializable] class Forecast { public int utc_offset_seconds; public Now current; public Hours hourly; public Days daily; }
-    [Serializable] class Now { public float temperature_2m, precipitation, wind_speed_10m = -999, wind_gusts_10m = -999; public int weather_code = -1; }
+    [Serializable] class Now { public float temperature_2m, precipitation, wind_speed_10m = -999, wind_gusts_10m = -999, cloud_cover = -999; public int weather_code = -1; }
     [Serializable] class Hours { public string[] time = { }; public float[] precipitation_probability = { }; }
     [Serializable] class Days { public string[] time = { }; public int[] weather_code = { }; public float[] temperature_2m_max = { }, temperature_2m_min = { }, precipitation_probability_max = { }; }
 
@@ -44,12 +46,13 @@ public class WeatherReadings : ReadingSource
             {
                 if (placeFor != wanted && t - wantedAt > 2) { placeFor = wanted; lat = lon = float.NaN; f = null; Place = ""; if (wanted != "") Get("city", Names + "1&name=" + UnityWebRequest.EscapeURL(wanted)); else Get("ip", IpWho); }
                 else if (wanted == "" && placeFor == "" && (now - placeAt).TotalHours > 6) Get("ip", IpWho);
-                else if (placeFor == wanted && !float.IsNaN(lat) && (f == null || (now - got).TotalMinutes >= 30)) Get("forecast", Api + "?latitude=" + R(lat) + "&longitude=" + R(lon) + "&current=temperature_2m,weather_code,precipitation,wind_speed_10m,wind_gusts_10m&hourly=precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=2");
+                else if (placeFor == wanted && !float.IsNaN(lat) && (f == null || (now - got).TotalMinutes >= 30)) Get("forecast", Api + "?latitude=" + R(lat) + "&longitude=" + R(lon) + "&current=temperature_2m,weather_code,precipitation,wind_speed_10m,wind_gusts_10m,cloud_cover&hourly=precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=2");
             }
         }
         Show(now);
         float a = Look == 1 ? Mathf.Clamp01(Amount) : Look == 2 ? 0 : target; if (Mathf.Abs(a - aim) > .01f) { from = Rain; since = Time.realtimeSinceStartupAsDouble; aim = a; }   // a new aim: go there from where it is now
         if (Mathf.Abs(breeze - bAim) > .01f) { bFrom = Breeze; bSince = Time.realtimeSinceStartupAsDouble; bAim = breeze; }
+        if (Mathf.Abs(clouds - cAim) > .01f) { cFrom = Cloud; cSince = Time.realtimeSinceStartupAsDouble; cAim = clouds; }
     }
     static string R(float v) => (Mathf.Round(v * 10) / 10).ToString("F1", CultureInfo.InvariantCulture);
     void Get(string s, string url) { step = s; req = UnityWebRequest.Get(url); req.timeout = 15; req.SendWebRequest(); }
@@ -95,6 +98,7 @@ public class WeatherReadings : ReadingSource
         int code = fresh ? f.current.weather_code : -1; Sky = Words(code); target = fresh ? Wet(code, f.current.precipitation) : 0;
         float ws = fresh ? N(f.current.wind_speed_10m) : float.NaN, wg = fresh ? N(f.current.wind_gusts_10m) : float.NaN; Readings.Set("WINDSPEED", ws); Readings.Set("WINDGUST", wg);
         breeze = float.IsNaN(ws) ? -1 : Mathf.Clamp01((ws - 2) / 38); Gusty = float.IsNaN(wg) || float.IsNaN(ws) ? .5f : Mathf.Clamp01((wg - ws) / 25);   // 2 km/h: still; 40 km/h: a storm
+        float cc = fresh ? N(f.current.cloud_cover) : float.NaN; clouds = float.IsNaN(cc) ? -1 : Mathf.Clamp01(cc / 100);
     }
     /// <summary>WMO weather code in words.</summary>
     static string Words(int c) => c switch { 0 => "晴", 1 => "晴间多云", 2 => "多云", 3 => "阴", 45 or 48 => "雾", 51 or 53 or 55 => "毛毛雨", 56 or 57 => "冻毛毛雨", 61 => "小雨", 63 => "中雨", 65 => "大雨", 66 or 67 => "冻雨", 71 => "小雪", 73 => "中雪", 75 => "大雪", 77 => "米雪", 80 => "阵雨", 81 => "中阵雨", 82 => "强阵雨", 85 or 86 => "阵雪", 95 => "雷雨", 96 or 99 => "雷雨冰雹", _ => "" };

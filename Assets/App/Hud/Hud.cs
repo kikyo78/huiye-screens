@@ -33,7 +33,8 @@ public class Hud
     public Hud(Panel p, string d, string label, bool mine, string filmFolder = "") { panel = p; dir = d; name = label; own = mine; films = filmFolder; }
     public Theme Load() { if (t != null) return t; t = JsonUtility.FromJson<Theme>(File.ReadAllText(Path.Combine(dir, "theme.json"))); if (!own) { t.foreign = true; if (t.films == "") t.films = films; } return t; }
     /// <summary>The copy the user changes; templates stay as they are.</summary>
-    public static string WorkDir(Panel p) => Path.Combine(Settings.Folder, "正在用", p == Panel.Cooler ? "水冷屏" : PageList.SideWide ? "副屏横放" : "副屏竖放");
+    public static string WorkDir(Panel p, string owner = null) { owner ??= Owner[(int)p] ?? ""; return Path.Combine(Settings.Folder, "正在用", (p == Panel.Cooler ? "水冷屏" : PageList.SideWide ? "副屏横放" : "副屏竖放") + (owner == "" ? "" : " · " + string.Join("_", owner.Split(Path.GetInvalidFileNameChars())))); }
+    public static readonly string[] Owner = new string[2];   // for each screen: the page whose writing is shown (see Settings.Readout); null: none yet
     public Hud WorkCopy() { var d = WorkDir(panel); if (d == dir) return this; Load(); if (Directory.Exists(d)) Directory.Delete(d, true); Save(d); var w = new Hud(panel, d, name, !t.foreign, t.films) { t = t, place = place }; Close(); t = null; return w; }   // the copy takes over the items; the template is read again when it is needed
     public bool Wide => panel == Panel.Side && Load().width > t.height; public bool Turned => panel == Panel.Side && Wide != PageList.SideWide;   // Wide: made for a screen on its side. Turned: does not fit the way the screen stands, so it is shown turned by 90 degrees
    public string Preview => Path.Combine(dir, string.IsNullOrEmpty(Load().themePic) ? "-" : t.themePic); public bool HasGround => !own;

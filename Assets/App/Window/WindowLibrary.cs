@@ -65,8 +65,9 @@ public partial class Window
     void SetData(List<Hud.Item> l, string n)
     {
         Begin(); var old = l.FirstOrDefault(i => i.m_data.DataName is not ("" or "StaticText"))?.m_data.DataName; string was = old == null ? "" : Readings.Name(old), now = Readings.Name(n);
-        foreach (var i in l) { if (i.role == "name") { if (was != "" && was.EndsWith(i.m_data.ValueWithUnit)) i.m_data.Value = i.m_data.ValueWithUnit = now; } else if (i.role == "unit") i.m_data.Value = i.m_data.ValueWithUnit = Parts.Unit(n); else if (i.m_data.DataName is not ("" or "StaticText")) { i.m_data.DataName = n; if (n == "TIME") i.DisplayName = "数据_h:m"; i.past = null; } }
-        var g = l.FirstOrDefault()?.group ?? ""; if (g != "" && was != "" && g.StartsWith(was)) { var m = now; int c = 2; while (Items.Any(i => i.group == m && !l.Contains(i))) m = now + " " + c++; foreach (var i in l) i.group = m; } Touch();
+        // 名字按字符比：Unity 按语言比中文会误判相同，把用户自己写的名字盖掉
+        foreach (var i in l) { if (i.role == "name") { if (was != "" && was.EndsWith(i.m_data.ValueWithUnit, StringComparison.Ordinal)) i.m_data.Value = i.m_data.ValueWithUnit = now; } else if (i.role == "unit") i.m_data.Value = i.m_data.ValueWithUnit = Parts.Unit(n); else if (i.m_data.DataName is not ("" or "StaticText")) { i.m_data.DataName = n; if (n == "TIME") i.DisplayName = "数据_h:m"; i.past = null; } }
+        var g = l.FirstOrDefault()?.group ?? ""; if (g != "" && was != "" && g.StartsWith(was, StringComparison.Ordinal)) { var m = now; int c = 2; while (Items.Any(i => i.group == m && !l.Contains(i))) m = now + " " + c++; foreach (var i in l) i.group = m; } Touch();
     }
 
     readonly Dictionary<string, RenderTexture> small = new();
@@ -84,7 +85,7 @@ public partial class Window
             {
                 float cx = LibX + i % cols * (w + gap), cy = y0 + 4 + i / cols * ch; if (cy > y + h || cy + ch < y) continue; if (i == 0) { Card(cx, cy, w, ih, H_ == null); T("无文字", cx + w / 2, cy + ih / 2 + 5, 13, Grey, .5f); Pull(cx, cy, w, ih, "无文字", null, () => { Select(null); undo.Clear(); redo.Clear(); A.ShowHud(O, ""); }); continue; }
                 var q = l[i - 1]; bool on = O.set.hud == q.name; Card(cx, cy, w, ih, on); var t = q.own ? Miniature(q) : Thumb(q.Preview); if (t) { float s = Mathf.Min((w - 4) / t.width, (ih - 4) / t.height), tw = t.width * s, th = t.height * s; Image(t, cx + (w - tw) / 2, cy + (ih - th) / 2, tw, th); } T(Cut(q.name, 12, w), cx, cy + ih + 17, 12, on ? Bar : Grey);
-                Pull(cx, cy, w, ih, q.name, null, () => { Select(null); undo.Clear(); redo.Clear(); A.ShowHud(O, q.name); if (!q.own) A.Show(O, App.Output.OwnGround); else if (O.page == null) A.Show(O, ""); });   // a theme of TURZX brings its own background
+                Pull(cx, cy, w, ih, q.name, null, () => { Select(null); undo.Clear(); redo.Clear(); if (!q.own) A.Show(O, App.Output.OwnGround); else if (O.page == null) A.Show(O, ""); A.ShowHud(O, q.name); });   // a theme of TURZX brings its own background; the page first, because it brings its own writing
             }
         });
     }

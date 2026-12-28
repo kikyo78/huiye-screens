@@ -29,7 +29,7 @@ public abstract class Sender
     /// <summary>One connection from beginning to end. Returns when it is no longer wanted, throws when something is wrong. shown: call it when the first picture is on the screen.</summary>
     protected abstract void Once(Action shown);
     protected bool Go => want && !quit && Now < Until;
-    protected void Write(string s) { try { lock (gate) { if (File.Exists(log) && new FileInfo(log).Length > 1 << 20) File.Delete(log); File.AppendAllText(log, DateTime.Now.ToString("MM-dd HH:mm:ss ") + name + ": " + s + "\n"); } } catch (Exception) { } } static readonly object gate = new();
+    protected void Write(string s) { try { lock (gate) { if (File.Exists(log) && new FileInfo(log).Length > 1 << 20) { File.Delete(log + ".old"); File.Move(log, log + ".old"); } File.AppendAllText(log, DateTime.Now.ToString("MM-dd HH:mm:ss ") + name + ": " + s + "\n"); } } catch (Exception) { } } static readonly object gate = new();
     void Boss()
     {
         int tries = 0; while (!quit)
