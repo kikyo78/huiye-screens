@@ -8,7 +8,7 @@ using UnityEngine;
 /// <summary>The window of the program, drawn with Pen: a coloured bar at the left, dark field at the right, name left and control right. The letters keep their size; a larger window gives more room to the picture and the lists. It is only drawn again when something happens.</summary>
 public partial class Window : MonoBehaviour
 {
-    public const string Title = "辉叶", Sub = "双屏控制", Version = "0.2.0";   // name of the program: change it here
+    public const string Title = "辉叶", Sub = "双屏控制", Version = "0.3.0";   // name of the program: change it here
     static readonly Color Bar = H("#F29A3C"), Ink = H("#141814"), Ground = H("#1B201C"), Field = H("#262C27"), Line = H("#343B35"), White = H("#EEF0EA"), Grey = H("#98A198");
     static Color H(string s) { ColorUtility.TryParseHtmlString(s, out var c); return c; } const float SideBar = 88, L = 112; float W = 1440, HH = 900; float R => W - 24;   // size of the window in units of the layout
    
@@ -55,12 +55,15 @@ public partial class Window : MonoBehaviour
 #if UNITY_EDITOR
         var c = new GameObject("（只为去掉编辑器的提示）").AddComponent<Camera>(); c.cullingMask = 0; c.clearFlags = CameraClearFlags.SolidColor; c.backgroundColor = Ground;
 #endif
-        logo = Resources.Load<Texture2D>("logo"); Application.wantsToQuit += Quit; }
-    void OnDestroy() => Application.wantsToQuit -= Quit;
-    [DllImport("user32")] static extern bool ShowWindow(IntPtr w, int how); [DllImport("user32")] static extern IntPtr GetActiveWindow(); bool really;
-    bool Quit() { if (really || Application.isEditor || A == null || !S.minimise) return true; ShowWindow(GetActiveWindow(), 6); return false; }
+        logo = Resources.Load<Texture2D>("logo"); Application.wantsToQuit += Quit; Tray.Begin(); }
+    void OnDestroy() { Application.wantsToQuit -= Quit; Tray.Close(); }
+    [DllImport("user32")] static extern IntPtr GetActiveWindow(); static bool really;
+    /// <summary>Ends the program, also when closing the window only takes the window away.</summary>
+    public static void Leave() { really = true; Application.Quit(); }
+    bool Quit() { if (really || Application.isEditor || A == null || !S.minimise) return true; Tray.Hide(); return false; }
     void Update()
     {
+        if (Tray.Leave && !really) Leave();
         if (A == null || Screen.width < 100 || Screen.height < 100) return; if (!win || win.width != Screen.width || win.height != Screen.height) dirty = true; if (Time.unscaledTime > next) { dirty = true; next = Time.unscaledTime + (Application.isFocused ? .1f : 1); } if (!dirty) return; dirty = false; loaded = 0; Draw(Screen.width, Screen.height); pressed = released = twice = false; wheel = 0; if (!down) hot = ""; if (!A.outputs[0].asleep) Application.targetFrameRate = down ? 60 : 30;   // smooth while something is dragged
     }
     void Draw(int w, int h)

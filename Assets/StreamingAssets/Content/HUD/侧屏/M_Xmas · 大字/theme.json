@@ -1,0 +1,244 @@
+{
+ "name": "M_Xmas · 大字",
+ "width": 480,
+ "height": 1920,
+ "glow": 0.5,
+ "items": [
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据_h:m",
+   "posX": 240,
+   "posY": 127,
+   "m_data": {
+    "DataName": "TIME",
+    "ShowUnit": false,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 128,
+    "color": "theme",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 1
+    }
+   },
+   "group": "时间",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据_M",
+   "posX": 143,
+   "posY": 185,
+   "m_data": {
+    "DataName": "DATE",
+    "ShowUnit": true,
+    "Long": false
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "日期",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 177,
+   "posY": 185,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": ".",
+    "Value": "."
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "日期",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据_D",
+   "posX": 184,
+   "posY": 185,
+   "m_data": {
+    "DataName": "DATE",
+    "ShowUnit": true,
+    "Long": false
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "日期",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 242,
+   "posY": 185,
+   "m_data": {
+    "DataName": "DAY",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "日期",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 222,
+   "width": 400,
+   "height": 1,
+   "FrontColor": "theme:0.24",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "分隔线 1",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 205,
+   "posY": 293,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "CPU",
+    "Value": "CPU"
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 2
+    }
+   },
+   "role": "name",
+   "group": "CPU"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 229,
+   "posY": 292,
+   "m_data": {
+    "DataName": "CPUTEMP",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 52,
+    "color": "theme:0.74",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "CPU",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 330,
+   "width": 400,
+   "height": 1,
+   "FrontColor": "theme:0.24",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "分隔线 2",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 205,
+   "posY": 401,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "GPU",
+    "Value": "GPU"
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 2
+    }
+   },
+   "role": "name",
+   "group": "GPU"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 229,
+   "posY": 400,
+   "m_data": {
+    "DataName": "GPUTEMP",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 52,
+    "color": "theme:0.74",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "GPU",
+   "role": "value"
+  }
+ ]
+}

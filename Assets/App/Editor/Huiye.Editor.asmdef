@@ -1,0 +1,6 @@
+{
+    "name": "Huiye.Editor",
+    "references": [ "Huiye" ],
+    "includePlatforms": [ "Editor" ],
+    "autoReferenced": true
+}

@@ -1,0 +1,46 @@
+肥鱼日和 · 授权说明
+
+这是一个非官方的同人场景，免费分享，不能商用。
+
+一、形象出处
+角色“大肥鱼”是鲸鱼娘形象的二次创作。
+- 原版形象：上善无形
+  https://www.bilibili.com/opus/1231977657712771073
+- 女仆版：ZipZipPipe
+  https://t.bilibili.com/1231980045693616162
+- Q 版：这个刀子真甜
+  https://www.bilibili.com/video/BV1yesD6EEQo/
+- 3D 造型参考：Yukyra《夏日甜品时间到~！》
+  https://www.bilibili.com/video/BV1kqCszKEmK/
+  该视频简介另标注形象来源：Y悠嗖O
+上善无形和 ZipZipPipe 声明其形象按 CC BY-NC-SA 4.0 共享。
+以上作者没有参与制作，也没有为这个场景背书。
+
+二、改了什么
+照着上面的形象重新建了三维模型，没有使用原作者的模型文件或工程文件。骨骼、表情、头发、裙子、贴图和卡通着色都是重新做的；动作、书桌和厨房两个房间、道具、光照和作息程序是新做的。
+
+三、素材的许可：CC BY-NC-SA 4.0
+范围：场景.bundle 里的模型、贴图、动作、光照图和数据（brain.json、FishLight.json 除外，见第四节），以及“缩略图”里的图片。
+全文：https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.zh-hans
+你可以复制、转发、修改，但要做到：
+- 署名：保留第一节的作者和链接，写上“肥鱼日和，kikyo78，https://github.com/kikyo78/huiye-screens”，并说明你改了什么。
+- 不能商用：不能拿去卖，不能放进收费的软件、主题或整机里，也不能用于广告和商单。
+- 同样的协议共享：改过的版本也用 CC BY-NC-SA 4.0，不加别的限制。
+素材按原样提供，不作任何担保。
+
+四、代码的许可：GPL-3.0
+范围：场景.dll、场景_burst.dll、着色器的源码，以及仓库里的 brain.json 和 FishLight.json。
+着色器里有一行随机函数改自 Hash without Sine，Copyright (c) 2014 David Hoskins，MIT 许可，全文见 许可.md。
+源码：https://github.com/kikyo78/huiye-screens （实时场景/肥鱼日和）
+附加许可（Unity 引擎）和辉叶主程序相同，见 许可.md。
+代码可以按 GPL-3.0 单独使用。连同素材一起分发时，素材部分仍然不能商用。
+
+五、字体
+包里没有字体文件。电饭煲屏幕上的字用你电脑里自带的字体显示。贴图里的少量文字是用微软雅黑写好的图片。
+
+六、商标
+DeepSeek 是其所有者的商标。这个场景是个人同人作品，和 DeepSeek 没有关系，也没有得到它的认可。界面里写“DeepSeek”只是指那个软件。
+
+如果你是上面的作者，希望修改署名或撤下内容，请在 GitHub 仓库提 issue。
+
+2026-12-30　kikyo78

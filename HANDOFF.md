@@ -2,8 +2,8 @@
 
 写给第一次接手这个项目的人或 AI。读完这一份，应该能看懂项目、从源码跑起来、放心地改、在真机上测、打包发版。
 
-- 核对日期：2026-12-13，程序版本 0.2.0（内测版）。
-- `文件:行号` 指这一天的代码。代码一改行号就会漂，对不上时按名字搜。
+- 核对日期：2026-12-30，程序版本 0.3.0（内测版）。
+- `文件:行号` 大多还是 2026-12-13（0.2.0）那天的，0.3.0 改过的文件会差几行到十几行，对不上时按名字搜。
 - 标【作者实测】的是作者在自己电脑上量的，不是保证。标【推论】的是从代码推出来、没在真机上验证过的。
 - 路径默认相对仓库根目录。仓库根目录就是 Unity 工程根目录。
 
@@ -40,13 +40,13 @@
 | 另一个程序 | KANALI 必须开着 | TURZX 必须先退出 |
 | 主要代码 | `Assets/App/Send/CoolerSender.cs`、`Cooler.cs`、`Receiver~/Stream.java` | `Assets/App/Send/SidePanel.cs`，以及 `CoolerSender.cs` 里的 `SideSender` |
 
-每块屏的画面 = 背景 + HUD（文字和数据）。背景可以是实时渲染的场景、视频或图片。程序在显卡上把画面画好，转成 NV12，交给 ffmpeg 编成 H.264，再推给屏幕。场景是几层预先渲染好的图片，每帧一次全屏绘制，按当前时间混合光线，不放实时 3D 模型。
+每块屏的画面 = 背景 + HUD（文字和数据）。背景可以是实时渲染的场景、视频或图片。程序在显卡上把画面画好，转成 NV12，交给 ffmpeg 编成 H.264，再推给屏幕。场景有两种：场景包（`.huiye`）是几层预先渲染好的图片，每帧一次全屏绘制，按当前时间混合光线，不放实时 3D 模型；文件夹场景（0.3.0 起）带着自己的程序和模型，见 9.3。
 
 ![真机上的水冷屏](docs/real.gif)
 
 **现状**
 
-- 0.2.0 内测版，只有 Windows 64 位。两块屏都在作者的真机上跑通了。
+- 0.3.0 内测版，只有 Windows 64 位。两块屏都在作者的真机上跑通了。
 - 更新记录：
   - 0.1（2026-12-12）第一次公开。
   - 0.1.1（2026-12-12）KANALI 装在哪个文件夹都能找到，先开辉叶、后开 KANALI 时温度会自己接上，不用重开。
@@ -57,8 +57,16 @@
     - 新场景“匣中雨林”（只有水冷屏，9.2）。
     - 场景包格式 2：多套太阳、1.5 这样的小数像素块、台灯层 K。scene.json 另外多了 `dither`、`nightSun`、`nightDay`，`values` 里多了 `_Haze`（屋里的雾）、`_SideRain`，`_Air` 的第 4 个数管窗上的雨（9.1）。
     - 窗口：光线的“时间”多了“循环”；场景选项多了“风、雨和雾气”一栏；背景可以往右栏加自己的选项（`Page.Options`，10.1）；界面文字整体缩短。
+  - 0.3.0：
+    - 三个新场景：M_Xmas、肥鱼日和、大黑离场。它们是文件夹场景，不编进主程序，放进 `Content/实时场景/` 就能用（9.3）。
+    - 关窗口后收到屏幕右下角（`Tray.cs`）。再打开一次 exe，只会把已经开着的窗口叫出来。
+    - 背景可以在窗口里删：图片和视频直接删，场景进回收站（`App.Remove`、`Bin.cs`）。
+    - 每个场景各记各的排版，图片和视频共用一套（`Settings.ScreenSet.readouts`）。
+    - 崩溃后可以自动重新打开，默认关（`Guard.cs`、`看护/看护.ps1`）。
+    - 右栏的“光线”和“下雨”按背景自己说的来：`Page.ShowsHour`、`Page.ShowsRain`。
+    - 修正：开机启动的 `.url` 改成 UTF-16，中文 Windows 上才有效；显卡读数断开后会重新找显卡，读不到时显示 `--`；换推流线路时等显卡读完画面再放贴图。
 - 公开仓库：https://github.com/kikyo78/huiye-screens
-- 发布页：https://github.com/kikyo78/huiye-screens/releases/latest 。0.2.0 的 tag 是 `v0.2.0`，附件 `huiye-0.2.0-windows-x64.zip`。上一版是 `v0.1.1`，附件 `huiye-0.1.1-windows-x64.zip`，约 82 MB。
+- 发布页：https://github.com/kikyo78/huiye-screens/releases/latest 。0.3.0 的 tag 是 `v0.3.0`，附件 `huiye-0.3.0-windows-x64.zip`，约 490 MB，大头是三个文件夹场景。上一版是 `v0.2.0`。
 - 【作者实测，2026-12-12，作者的电脑：Windows 11 Pro、RTX 5070 Ti。测的是 0.2.0 之前的版本】
   - 水冷屏约 30 帧，延迟约 0.2 秒；副屏约 30 帧，延迟约 0.1 秒
   - 辉叶约占 0.5% CPU，ffmpeg 约 0.3%；GPU 3D 约 1.6–2%，NVENC 约 5–7%；内存约 480–590 MB
@@ -72,7 +80,7 @@
 3. 副屏：只发代码里已有的 8 个命令（10、15、102、111、112、121、122、123）。11、12、13、125 永远不发。
 4. 改了推流相关的代码（`Assets/App/Send/`、`Receiver~/`、`Assets/App/Readings/CoolerReadings.cs`），先用 `Tools~/cooler_watch.py` 在真机上跑一遍。
 5. KANALI、TURZX 的视频、主题、图片、字体不进仓库，也不进发布包。
-6. 显卡占用压到最低：场景用分层图片加一次全屏绘制，不放实时模型和灯光。
+6. 显卡占用压到最低：能用分层图片做的场景就用分层图片加一次全屏绘制，不放实时模型和灯光；要放会动的模型，做成文件夹场景，不动的部分照样预先渲染（9.3、第 15 节）。
 
 ---
 
@@ -137,17 +145,19 @@
 
 测试前先确认 Unity 编辑器没开着，或者 Preferences > External Tools 里的 Kill external ADB instances 和 Kill ADB server on exit 都已关掉（见第 13 节），否则 Unity 会结束 KANALI 的 adb，测试中途断线。
 
-需要：Python 3.8 或更新（脚本用了 `:=`），只用标准库；KANALI 不在默认目录时，先把环境变量 `KANALI` 设成它的文件夹；`-keep` 模式还要 PowerShell。先关掉已经开着的辉叶，打包设置了单实例（`Build.cs:14`）。
+需要：Python 3.8 或更新（脚本用了 `:=`），只用标准库；KANALI 不在默认目录时，先把环境变量 `KANALI` 设成它的文件夹；`-keep` 模式还要 PowerShell。先关掉已经开着的辉叶：同时只能开一个，第二个会把第一个的窗口叫出来，然后自己退出（`Tray.OnlyOne`）。
+
+发版前测的时候，把路径换成从 zip 解压出来的那份 `辉叶.exe`（见 11.4 和第 12 节），不要运行 `Build/` 里那份。
 
 ```powershell
 # 在仓库根目录运行。推水冷屏 600 秒，图片存到 Build/watch（Build/ 已被 .gitignore 排除）
-python -X utf8 Tools~/cooler_watch.py "Build/辉叶 0.2.0/辉叶.exe" 600 Build/watch
+python -X utf8 Tools~/cooler_watch.py "Build/辉叶 0.3.0/辉叶.exe" 600 Build/watch
 
 # 同时推副屏：多出来的参数原样交给辉叶（加 -keep 时不传）
-python -X utf8 Tools~/cooler_watch.py "Build/辉叶 0.2.0/辉叶.exe" 600 Build/watch -sendside 600
+python -X utf8 Tools~/cooler_watch.py "Build/辉叶 0.3.0/辉叶.exe" 600 Build/watch -sendside 600
 
 # 像用户那样启动（推不推由窗口里的开关决定），跑完一切正常就让辉叶继续开着
-python -X utf8 Tools~/cooler_watch.py "Build/辉叶 0.2.0/辉叶.exe" 3600 Build/watch -keep
+python -X utf8 Tools~/cooler_watch.py "Build/辉叶 0.3.0/辉叶.exe" 3600 Build/watch -keep
 ```
 
 它做的事（`cooler_watch.py:1-52`）：
@@ -201,7 +211,7 @@ Set-Location "C:\Program Files\KANALI"   # 装在别处就换成那个文件夹�
 
 ### 2.1 用发布包
 
-1. 从发布页下载 `huiye-0.2.0-windows-x64.zip`，解压到一个普通文件夹，比如 `D:\辉叶 0.2.0`。程序会往自己的 `辉叶_Data/StreamingAssets/Content` 里写东西（添加的视频图片、“我的模板”、解包的场景包），所以文件夹要可写。放进 `C:\Program Files` 可能写不进去【推论，没测过】。
+1. 从发布页下载 `huiye-0.3.0-windows-x64.zip`，解压到一个普通文件夹，比如 `D:\辉叶 0.3.0`。程序会往自己的文件夹里写东西（添加的视频图片、“我的模板”、解包的场景包、新装的文件夹场景），所以文件夹要可写。不要放进 `C:\Program Files`，那里写不进去。
 2. 装 ffmpeg：`winget install Gyan.FFmpeg`，或者把 `ffmpeg.exe` 放到 `辉叶.exe` 旁边。装完重开辉叶。
 3. 水冷屏：KANALI 开着（装在哪个文件夹都行，找法见 1.1 的“adb”一条）。
 4. 副屏：先退出 TURZX，两个程序不能同时用这块屏。退出 TURZX 后副屏不亮，就重新插一下它的 USB。
@@ -226,9 +236,9 @@ Set-Location "C:\Program Files\KANALI"   # 装在别处就换成那个文件夹�
 
 编辑器里和成品的区别：
 
-- `Content` 文件夹是 `Assets/StreamingAssets/Content`（`Page.cs:48`）。窗口里添加的视频图片和“我的模板”会落进被 .gitignore 排除的文件夹（`.gitignore:12-20`），不会被误提交。
+- `Content` 文件夹是 `Assets/StreamingAssets/Content`（`Page.cs:48`）。窗口里添加的视频图片和“我的模板”会落进被 .gitignore 排除的文件夹（`.gitignore:12-22`），不会被误提交。
 - 编辑器和成品用同一个 persistentDataPath（公司 Huiye、产品名 辉叶），所以设置、HUD 工作副本、推送记录是共用的（`Settings.cs:22`，`ProjectSettings/ProjectSettings.asset:16-17`）。
-- “关闭窗口时最小化”只对成品生效，编辑器里不拦截退出（`Window.cs:60-61`）。
+- 收到右下角、崩溃后重新打开、文件夹场景都只在成品里生效。编辑器里不拦截退出（`Window.Quit`），也不读 `Content/实时场景/`。
 - 同一时间只能有一个辉叶推水冷屏，编辑器和成品之间也一样（互斥体，见 4.6）。副屏没有这样的锁，不要同时从编辑器和成品推副屏。
 - 打开 Unity 编辑器会重启 adb server。如果这时成品正在推水冷屏，推流会断一下再自己连上（【作者实测】，重连逻辑见 5.6）。
 - ffmpeg 最省事的是放在 PATH 里。装完 ffmpeg 要重启 Unity，它启动时拿到的 PATH 里还没有。
@@ -272,19 +282,21 @@ Unity 菜单都在“雨林图书馆”下：
 | `README.md` | 对外介绍 |
 | `HANDOFF.md` | 本文件 |
 | `做场景包.md` | 做场景包的说明 |
-| `许可.md`、`LICENSE` | GPL-3.0，加一条和 Unity 引擎结合的附加许可；字体是 OFL；副屏协议参考的 MIT 声明 |
+| `许可.md`、`LICENSE` | 代码和两个场景包是 GPL-3.0，加两条附加许可（和 Unity 引擎结合；和三个文件夹场景的非 GPL 素材一起分发）；三个文件夹场景的素材是 CC 协议，其中肥鱼日和不能商用（9.3）；字体是 OFL；副屏协议参考的 MIT 声明 |
 | `docs/` | README 用的图：logo、真机动图、截图 |
-| `Assets/App/` | 程序本体：`App.cs`（主循环）、`Page.cs`（背景的基类）、`Settings.cs`。`Main.unity` 是启动场景，只有一个物体“程序”，挂 `App` 和 `Window` |
+| `Assets/App/` | 程序本体：`App.cs`（主循环）、`Page.cs`（背景的基类）、`Settings.cs`、`LivePacks.cs`（文件夹场景，9.3）、`Guard.cs`（崩溃后重新打开）、`Huiye.asmdef`（主程序编成 `Huiye.dll`，文件夹场景引用的就是它；`Assets/Layers/` 用 `Huiye.asmref` 并进来）。`Main.unity` 是启动场景，只有一个物体“程序”，挂 `App` 和 `Window` |
 | `Assets/App/Editor/Build.cs` | 菜单“做启动场景”“打包程序” |
 | `Assets/App/Hud/` | `Hud.cs`：theme.json 格式、绘制、找模板。`Parts.cs`：10 种组件（0.2.0 加了“天气 · 今天”） |
 | `Assets/App/Pages/MediaPages.cs` | 视频和图片背景。新写的 Page 也放这个文件夹 |
 | `Assets/App/Readings/` | 数据来源：`Readings.cs`、`CoolerReadings.cs`、`WindowsReadings.cs`（里面还有 `NvidiaReadings`）、`WeatherReadings.cs`（天气，7.3） |
 | `Assets/App/Send/` | 推流：`Sender.cs`、`CoolerSender.cs`（含 `SideSender`）、`Encoder.cs`、`Cooler.cs`（adb）、`SidePanel.cs`（WinUSB）、`Child.cs`（Job Object） |
 | `Assets/App/Text/` | `Pen.cs`（立即模式绘图）、`Fonts.cs`（直接读字体文件）、`TextLayer.cs`（带辉光的文字层）、`Flat.shader`（7 个 pass：文字、图片、模糊、叠加、圆角、镜像/滤镜/旋转、NV12） |
-| `Assets/App/Window/` | 窗口，4 个 partial 文件：`Window.cs`、`WindowDesk.cs`（屏幕页中间和顶栏）、`WindowLibrary.cs`（左栏）、`WindowOptions.cs`（右栏、状态页、设置页）。`icon.png` 是程序图标，`Resources/logo.png` 是窗口左上角的标志 |
+| `Assets/App/Window/` | 窗口，4 个 partial 文件：`Window.cs`、`WindowDesk.cs`（屏幕页中间和顶栏）、`WindowLibrary.cs`（左栏）、`WindowOptions.cs`（右栏、状态页、设置页）。`Tray.cs` 是右下角的图标和“只开一个”，`Bin.cs` 把文件送进回收站。`icon.png` 是程序图标，`Resources/logo.png` 是窗口左上角的标志 |
 | `Assets/Layers/` | 分层场景：`ScenePage.cs`（读包、解包、渲染）、`Hours.cs`（一天里的光线表）、`Wall.cs`（植物墙灯）、`Monitors.cs`（画面里三台小电脑的内容）、`Layers.shader`（pass 0 房间，pass 1 毛玻璃）、`Layers.hlsl`（场景包自带 shader 要 include 的公共部分：多套太阳、叶子摆动、浮尘蒸汽萤火虫、雾、窗上的雨、调色）、`Resources/Common/`（`Look.asset` 胶片调色表、`Palette.asset` 限色调色板，所有场景共用）、`Resources/CellUp.shader`（像素块不是整数时，把一格一像素的小图摊到屏幕上，见 9.1） |
 | `Assets/Layers/Editor/` | `MakeScenePack.cs`（做场景包、导入调色表），`LayerShot.cs`（出预览图、测每帧耗时，没有菜单入口） |
-| `Assets/StreamingAssets/Content/` | 运行时内容，成品里是 `辉叶_Data/StreamingAssets/Content`。仓库里有：`HUD/水冷屏/`（7 套布局）、`主题风格.json`、`场景/雨林图书馆/`、`场景/匣中雨林/`（两个做好的场景包）、`字体/开源/`（OFL 字体，许可证原文在 `授权/`）。`场景/雨林图书馆/HUD/侧屏/` 里有副屏的 6 套布局，和源文件夹 `Scenes~/雨林图书馆/HUD/侧屏/` 一致 |
+| `Assets/StreamingAssets/Content/` | 运行时内容，成品里是 `辉叶_Data/StreamingAssets/Content`。仓库里有：`HUD/水冷屏/`（8 套布局）、`HUD/侧屏/`（M_Xmas 的 2 套）、`主题风格.json`、`场景/雨林图书馆/`、`场景/匣中雨林/`（两个做好的场景包）、`字体/开源/`（OFL 字体，许可证原文在 `授权/`）。`场景/雨林图书馆/HUD/侧屏/` 里有副屏的 6 套布局，和源文件夹 `Scenes~/雨林图书馆/HUD/侧屏/` 一致。发布包里还有 `实时场景/`，仓库里没有 |
+| `Assets/StreamingAssets/看护/看护.ps1` | 崩溃后重新打开辉叶的脚本，只在设置里打开“崩溃后重新打开”时运行 |
+| `实时场景/` | 三个文件夹场景的代码、授权说明和做法。放在仓库根目录，Unity 不会导入它：放进 `Assets/` 会编进主程序，同名的文件夹场景就装不上了 |
 | `Assets/StreamingAssets/接收端/stream.jar` | 推到水冷屏上的接收端。程序用的是这一份（`App.cs:26`） |
 | `Assets/Settings/`、`Assets/InputSystem_Actions.inputactions` | Unity URP 模板带来的。`ProjectSettings/QualitySettings.asset:51, 105` 引用了 `Assets/Settings/` 里的 `Mobile_RPAsset` 和 `PC_RPAsset`，`ProjectSettings/GraphicsSettings.asset:75` 引用了 `UniversalRenderPipelineGlobalSettings`，不要删 |
 | `Packages/`、`ProjectSettings/` | Unity 工程设置 |
@@ -310,16 +322,17 @@ Unity 菜单都在“雨林图书馆”下：
 | 什么 | 为什么 | `.gitignore` |
 |---|---|---|
 | `Content/水冷屏/`、`Content/侧屏/`、`Content/图标/KANALI/`、`Content/字体/导入/`、`Content/缩略图/` | KANALI、TURZX 的素材，不是我们的，只能本机自己用 | `:12-17` |
-| `Content/HUD/*/我的模板*/` | 用户自己存的模板，可能带着 TURZX 主题的图片 | `:18-19` |
-| `Content/**/*.meta` | Unity 给 Content 生成的 meta 文件 | `:20` |
-| `Blender~/**/tmp/`、`Scenes~/**/tmp/`、`Blender~/out/`、`Blender~/out_full/` | 渲染的中间结果，可以重新生成 | `:22-26` |
-| `Assets/Library3D/` | 旧版实时 3D 图书馆原型，已被分层图片替代；网格远超 GitHub 的 100 MB 限制 | `:28-30` |
-| `Assets/TutorialInfo/`、`Assets/Readme.asset`、`Assets/Scenes/`（SampleScene） | Unity 模板留下的，没用 | `:36-42` |
-| `Blender~/codex/`、`Blender~/side/`、`side_wall.py`、`side_things.py` | 副屏的旧做法，现在的流程不用 | `:43-46` |
-| `Blender~/logo/logo_a.png`、`logo_c.png`、`logo_d.png` | 没选中的 logo 草稿 | `:47-49` |
-| `Receiver~/stream.jar` | `build.sh` 的输出，程序用的是 `Assets/StreamingAssets/接收端/stream.jar` | `:50-51` |
-| `Content/字体/开源/NotoSansCJK-Regular-1.otf` | 没用到，Apache 许可，Noto Sans SC 已经覆盖了同样的字 | `:52-53` |
-| `Scenes~/匣中雨林/检查图/`、`检查图_正式/` | 做匣中雨林时出的检查图，很大，重新打包用不着 | `:59-61` |
+| `Content/HUD/*/我的模板*/` | 用户自己存的模板，可能带着 TURZX 主题的图片 | `:20-21` |
+| `Content/实时场景/` | 三个文件夹场景的成品，肥鱼日和的 `场景.bundle` 约 293 MB，超过 GitHub 的 100 MB 限制，只放在发布包里 | `:18-19` |
+| `Content/**/*.meta` | Unity 给 Content 生成的 meta 文件 | `:22` |
+| `Blender~/**/tmp/`、`Scenes~/**/tmp/`、`Blender~/out/`、`Blender~/out_full/` | 渲染的中间结果，可以重新生成 | `:24-28` |
+| `Assets/Library3D/` | 旧版实时 3D 图书馆原型，已被分层图片替代；网格远超 GitHub 的 100 MB 限制 | `:30-32` |
+| `Assets/TutorialInfo/`、`Assets/Readme.asset`、`Assets/Scenes/`（SampleScene） | Unity 模板留下的，没用 | `:38-44` |
+| `Blender~/codex/`、`Blender~/side/`、`side_wall.py`、`side_things.py` | 副屏的旧做法，现在的流程不用 | `:45-48` |
+| `Blender~/logo/logo_a.png`、`logo_c.png`、`logo_d.png` | 没选中的 logo 草稿 | `:49-51` |
+| `Receiver~/stream.jar` | `build.sh` 的输出，程序用的是 `Assets/StreamingAssets/接收端/stream.jar` | `:52-53` |
+| `Content/字体/开源/NotoSansCJK-Regular-1.otf` | 没用到，Apache 许可，Noto Sans SC 已经覆盖了同样的字 | `:54-55` |
+| `Scenes~/匣中雨林/检查图/`、`检查图_正式/` | 做匣中雨林时出的检查图，很大，重新打包用不着 | `:57-59` |
 
 作者本机的 `Content` 里有上面这些厂商素材，所以本机打包出来的 `Build/辉叶 <版本>/` 里也有。不要直接分享 `Build/` 里的文件夹，发布一律用 `Tools~/make_release.py` 打出来的 zip。
 
@@ -333,7 +346,7 @@ Unity 菜单都在“雨林图书馆”下：
 |---|---|---|
 | `App` | `Assets/App/App.cs` | 主 MonoBehaviour。两个 `Output`（水冷屏、副屏），每个有背景页、右半面、HUD、屏幕设置。每帧绘制，每秒检查一次（空闲、自动切换、防烧屏），窗口回到前台时重新扫描文件。目标 30 帧 |
 | `Window`（4 个 partial 文件） | `Assets/App/Window/Window*.cs` | 整个窗口用 `Pen` 自己画，不用 Unity UI。有变化时当帧重画，另外在前台每 0.1 秒、在后台每 1 秒重画一次；拖动时帧率临时升到 60（`Window.cs:62-65`） |
-| `Page`、`PageSource`、`PageOptions`、`PageList` | `Assets/App/Page.cs` | 背景的抽象。用反射找出所有有无参构造函数的子类（`Page.cs:50`）。`PageOptions` 是背景往右栏加自己选项用的接口（10.1） |
+| `Page`、`PageSource`、`PageOptions`、`PageList` | `Assets/App/Page.cs` | 背景的抽象。用反射找出所有有无参构造函数的子类，主程序和引用了 `Huiye` 的文件夹场景里都找（`PageList.Make`）。`PageOptions` 是背景往右栏加自己选项用的接口（10.1） |
 | `MediaPages`、`VideoPage`、`PicturePage`、`FilePage` | `Assets/App/Pages/MediaPages.cs` | 视频（Unity `VideoPlayer`，循环，静音）和图片 |
 | `ScenePage`、`ScenePacks`、`SceneInfo` | `Assets/Layers/ScenePage.cs` | 场景包：读取、解包、渲染（AssetBundle 加一次全屏 `Graphics.Blit`；像素块是 1.5 这样的小数时多一次 `CellUp`）。同一个包同时开在两块屏上时只加载一次 |
 | `Hours`、`Wall`、`Monitors` | `Assets/Layers/*.cs` | 一天中各时刻的光线表（另有 `Hours.Loop`：一整天在几分钟里转一圈）、植物墙灯光、画面里三台小电脑的内容 |
@@ -428,26 +441,29 @@ flowchart LR
 
 `CoolerSender.Once` 一开始拿命名互斥体 `huiye-cooler`，拿不到就报“另一个辉叶正在推送”（`CoolerSender.cs:25-26`）。这样打包好的程序和编辑器里的测试不会互相抢。上一个辉叶崩溃留下的废弃互斥体（`AbandonedMutexException`）当作拿到了。
 
-另外，打包时打开了 Unity 的 Force Single Instance（`Build.cs:14`）。
+Unity 自己的 Force Single Instance 是关着的（它会弹“Fatal error”）。成品里由 `Tray.OnlyOne` 管：程序最早的时候拿一个互斥体，拿不到就叫出已经开着的窗口，然后退出。
 
 ### 4.7 用户文件和日志
 
 | 内容 | 位置 | 代码 |
 |---|---|---|
 | 设置 | `%USERPROFILE%\AppData\LocalLow\Huiye\辉叶\settings.json`。可读的 JSON，改动 1 秒后写盘 | `Settings.cs:22-24`，`App.cs:40` |
-| 推送记录 | 同一目录的 `推送记录.txt`，格式 `MM-dd HH:mm:ss 名字: 内容`，超过 1 MB 删掉重来 | `Sender.cs:32`，`App.cs:26` |
+| 推送记录 | 同一目录的 `推送记录.txt`，格式 `MM-dd HH:mm:ss 名字: 内容`，超过 1 MB 改名成 `.old`，再从头写 | `Sender.cs:32`，`App.cs:26` |
 | Unity 日志 | 同一目录的 `Player.log`（Unity 默认位置）。`Debug.LogError` 和异常都在这里；天气的回复解析出错时记一条 `weather: …` 警告 | `WeatherReadings.cs:39` |
-| HUD 工作副本 | 同一目录的 `正在用\水冷屏\`、`正在用\副屏竖放\`、`正在用\副屏横放\`，各一个 `theme.json` | `Hud.cs:36` |
+| HUD 工作副本 | 同一目录的 `正在用\`。每块屏、每个场景各一个文件夹，改过排版才有，比如 `正在用\水冷屏 · 匣中雨林 · 写实\`、`正在用\副屏竖放 · 肥鱼日和 · 厨房\`；图片和视频共用 `正在用\水冷屏\`、`正在用\副屏竖放\`、`正在用\副屏横放\`。里面是 `theme.json` 和用到的图片 | `Hud.WorkDir` |
 | 我的模板 | `<程序>\辉叶_Data\StreamingAssets\Content\HUD\水冷屏\我的模板 N\`（副屏是 `HUD\侧屏\`） | `WindowLibrary.cs:91` |
 | 自己添加的视频和图片 | `Content\水冷屏\视频\`、`Content\水冷屏\图片\`，副屏是 `Content\侧屏\…` | `WindowLibrary.cs:103`，`MediaPages.cs:10-11` |
 | 视频缩略图 | `Content\缩略图\<同样的相对路径>.jpg` | `MediaPages.cs:34` |
 | 场景包 | `Content\场景\<场景名>\`。放进去的 `*.huiye` 会自动解包，原文件改名为 `.huiye.done` | `ScenePage.cs:133-173` |
 | 开机启动 | `shell:startup\辉叶.url` | `WindowOptions.cs:136, 140` |
+| 重启记录 | LocalLow 那个目录的 `重启记录.txt`，打开过“崩溃后重新打开”才有 | `看护.ps1` |
+| 文件夹场景的设置 | 同一目录的 `M_Xmas.json`、`大肥鱼.json`、`大肥鱼状态.json`、`大黑PA.json` | `实时场景/` 里各场景的代码 |
+| 文件夹场景的登记 | `辉叶_Data\Managed\实时场景.txt`，还有 `ScriptingAssemblies.json` 里多出来的几行 | `LivePacks.Sync` |
 
 `推送记录.txt` 是排查推流问题的第一手材料。会出现的行（`Sender.cs:37-39`，`CoolerSender.cs:36, 45, 51, 70, 73, 76`）：
 
 - `connected`（副屏是 `connected, <固件名>`）
-- 每 10 秒一行：帧数、延迟，水冷屏还有风扇数据的年龄和 CPU 温度，副屏还有排队块数
+- 每 10 秒一行：帧数、延迟，水冷屏还有风扇数据的年龄和 CPU 温度，副屏还有排队块数，最后是整机剩余内存
 - `waiting: <原因>`：不满足条件，在等
 - `cut: <原因>`：连接断了，或者被安全检查停了
 - `closed`：清理完成
@@ -723,12 +739,12 @@ flowchart LR
   - 左栏：背景 / 组件 / 模板（`WindowLibrary.cs`）
   - 中间：屏幕预览，可以直接拖动、缩放组件（`WindowDesk.cs:71-146`）
   - 右栏：随选择变化。什么都没选是屏幕选项，选了一个组件是组件选项，选了多个是对齐和颜色（`WindowOptions.cs:24-125`）
-- 屏幕选项从上到下（`WindowOptions.cs:39-68`）：文字风格、显示的组件；背景是场景时多出“光线”和“风、雨和雾气”两栏；背景自己的选项（`Page.Options`，10.1）；自动切换背景；画面（亮度、滤镜、镜像、颠倒，水冷屏还有左右两面）。场景的两栏（`WindowOptions.cs:54-56`）：
+- 屏幕选项从上到下（`WindowOptions.cs:39-68`）：文字风格、显示的组件；背景支持时多出“光线”（`Page.ShowsHour`）一栏；场景包都有“风、雨和雾气”一栏，别的背景 `Page.ShowsRain` 是 true 时有一栏“雨”，里面只有“下雨”；背景自己的选项（`Page.Options`，10.1）；自动切换背景；画面（亮度、滤镜、镜像、颠倒，水冷屏还有左右两面）。场景的两栏（`WindowOptions.cs:54-56`）：
   - 光线：“时间”选实时、固定或循环；小时滑块，拖它会变回“固定”；选“循环”时多一个“一圈”（1～120 分）；画面里有植物墙时（`wallLamp`）有墙灯颜色和墙灯亮度。
   - 风、雨和雾气：“屋里叶子”“墙里植物”两个滑块，开关“墙里植物跟着天气的风”。场景会显示雨时（`ScenePage.ShowsRain`）有“下雨”：跟着天气、一直下雨（多一个“雨的大小”）、不下雨；选“跟着天气”而天气没开时提示“先在“设置”里打开天气”。场景写了 `_Haze` 时（`ScenePage.ShowsHaze`）有“尘埃雾气”（0～2 倍）。
   - 这两栏的值存在 settings.json 顶层，两块屏共用（8.6）。
 - “状态”页：CPU、显卡、内存、散热、网络各项读数（`WindowOptions.cs:128-133`）。
-- “设置”页：温度单位、开机启动、关闭窗口时、空闲后熄屏、防烧屏、网速看哪块网卡、素材文件夹、天气、版本、退出程序（`WindowOptions.cs:137-148`）。“天气”打开后多出两行：“城市”输入框（空着就按 IP 定位）和“位置”（现在用的地点和数据来源）（`WindowOptions.cs:143-145`）。点关闭按钮默认只是把窗口最小化到任务栏，没有托盘图标（`Window.cs:60-61`）。
+- “设置”页：温度单位、开机启动、关闭窗口时、崩溃后重新打开、空闲后熄屏、防烧屏、网速看哪块网卡、素材文件夹、天气、版本、退出程序（`WindowOptions.cs`）。“天气”打开后多出两行：“城市”输入框（空着就按 IP 定位）和“位置”（现在用的地点和数据来源）（`WindowOptions.cs:143-145`）。点关闭按钮默认是收到屏幕右下角（`Window.Quit`、`Tray.Hide`）：单击图标打开窗口，右键有“退出程序”。
 
 ![编辑水冷屏](docs/editor-cooler.jpg)
 
@@ -738,7 +754,7 @@ flowchart LR
 
 - 设置改动 1 秒后写进 `settings.json`；退出时还没写盘的改动也会写上（`App.cs:40, 107`）。
 - HUD 一改，就从模板复制一份工作副本到 `正在用\…\theme.json`，之后改的都是这份副本，1 秒后保存；模板本身不动（`App.cs:56`，`Hud.cs:36-37`）。改过之后顶栏显示“已自动保存”（`WindowDesk.cs:19`）。
-- 撤销最多 60 步（`WindowDesk.cs:58`）。切换水冷屏/副屏或者竖放/横放时，撤销记录清空（`WindowDesk.cs:15, 18`）。
+- 撤销最多 60 步（`WindowDesk.cs:58`）。切换水冷屏/副屏、竖放/横放，或者换背景带来另一套排版时，撤销记录清空（`WindowDesk.cs:15, 18`）。
 - 快捷键：Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z 撤销重做，Ctrl+A / C / X / V，Ctrl+D 复制一个，Delete 或 Backspace 删除，方向键移 1 像素、加 Shift 移 10 像素，Esc 取消选择（`WindowDesk.cs:71-146`）。
 
 ### 8.3 模板
@@ -785,7 +801,7 @@ flowchart LR
 
 | 字段 | 意思 |
 |---|---|
-| `cooler`、`side` | 每块屏一组：`page`（背景名）、`hud`（模板名，`"-"` = 无文字）、`edited`（用工作副本）、`before`（上一个背景，给防烧屏用）、`pageOther` / `hudOther` / `editedOther`（副屏另一个方向的）、`hudX` / `hudY` / `hudZoom`、`font` / `colour`（空 = 跟随背景）、`glow`、`play`（0 不切换，1 按顺序，2 随机）、`minutes`、`list`（打勾的背景）、`bright`、`mirror`、`turn`（上下颠倒）、`filter`（0 无，1 雨水，2 烟雾）、`filterStrength`、`split` / `right`（左右两面）、`wide`（副屏横放） |
+| `cooler`、`side` | 每块屏一组：`page`（背景名）、`hud`（模板名，`"-"` = 无文字）、`edited`（用工作副本）、`before`（上一个背景，给防烧屏用）、`pageOther` / `hudOther` / `editedOther`（副屏另一个方向的）、`hudX` / `hudY` / `hudZoom`、`font` / `colour`（空 = 跟随背景）、`glow`、`play`（0 不切换，1 按顺序，2 随机）、`minutes`、`list`（打勾的背景）、`bright`、`mirror`、`turn`（上下颠倒）、`filter`（0 无，1 雨水，2 烟雾）、`filterStrength`、`split` / `right`（左右两面）、`wide`（副屏横放）、`readouts`（每个场景各自的排版：换走时存、换回来时取，图片和视频共用一条） |
 | `hour` | -1 = 实时，否则固定的小时 |
 | `hourLoop`、`loopMinutes` | 光线“时间”选“循环”：一整天在 loopMinutes 分钟里转一圈（`Hours.Loop`，按 DateTime.Ticks 算，零点不跳；1440 就是实时）。拖小时滑块会变回“固定” |
 | `wallColour`、`wallBright`、`wallAllDay` | 墙灯颜色序号、亮度、白天也开（`wallAllDay` 窗口里没有开关） |
@@ -794,9 +810,10 @@ flowchart LR
 | `rainLook`、`rainAmount` | “下雨”：0 跟着天气，1 一直下雨，2 不下雨；一直下雨时的雨量 0.1–1（默认 1） |
 | `haze` | “尘埃雾气”，乘场景自己的 `_Haze` 浓度，0–2（默认 1） |
 | `send`、`sendSide` | 两块屏的“应用”开关 |
+| `reopen` | “崩溃后重新打开”，默认 false。`看护.ps1` 也读这个名字，不要改 |
 | `fahrenheit`、`minimise`、`burnIn`、`sleepMinutes`、`network` | 设置页的选项 |
 | `weather`、`city` | 设置页的“天气”（默认 false，不联网）和“城市”（空 = 按 IP 定位） |
-| `adb` | 现在没用到，留给以后设置 KANALI 路径 |
+| `adb` | KANALI 在哪：填 KANALI 的文件夹、`KANALI.exe` 或 `adb.exe` 都行，空着就自动找（1.1）。窗口里没有这个选项，只能手改 |
 
 没有界面的：`hudX`、`hudY` 一直是 0；`wallAllDay` 只能手改 settings.json。
 
@@ -828,7 +845,7 @@ flowchart LR
 - `nightSun`、`nightDay`：夜里月光（S）和窗光（D）的倍数，跟着钟点表的“夜”渐变（`ScenePage.cs:31, 89`）。
 - `values` 里的效果开关：`_Air`（浮尘、蒸汽、萤火虫，第 4 个数是窗上的雨）、`_Haze`（屋里的雾和光柱，窗口里有“尘埃雾气”滑块）、`_SideRain`（副屏下雨时加雨水滤镜）。除 `_SideRain` 外都要 `Blender~/air_maps.py` 出的 `depth.png` 和 `air.json` 里的数；浮尘和雾里的光柱还要 `sunmap*.png`，窗上的雨还要 `_FlyHi`（它的 z 是窗户所在的平面）。代码在 `Layers.hlsl` 的 `Air()`、`Haze()`、`Window()`、`WetGlass()` 和 `App.cs:89`。
 
-### 9.2 自带的两个场景
+### 9.2 自带的两个场景包
 
 | | 雨林图书馆 | 匣中雨林 |
 |---|---|---|
@@ -841,6 +858,24 @@ flowchart LR
 
 数据来自 `Assets/StreamingAssets/Content/场景/*/scene.json` 和各自的 `HUD/` 文件夹。
 
+### 9.3 文件夹场景
+
+M_Xmas、肥鱼日和、大黑离场（文件夹名 `大黑PA`）不是场景包，是带着自己程序的文件夹：`Content/实时场景/<名字>/` 里有 `场景.dll`、`场景.bundle`、`缩略图/`，肥鱼日和还有 `场景_burst.dll`。怎么写、怎么做成文件夹，见 [实时场景/说明.md](实时场景/说明.md)。装进来的代码在 `Assets/App/LivePacks.cs`：
+
+- 为什么要重开：Unity 只对启动时就认识的程序集做序列化（带嵌套类的 `JsonUtility`、`ScriptableObject`、预制体上的脚本）。所以要把 `场景.dll` 拷进 `Managed/`，写进 `ScriptingAssemblies.json`，再重开一次。`App` 每 5 秒看一次文件夹有没有变。
+- `Managed/实时场景.txt` 记着哪些 dll 是从文件夹来的。拿走文件夹，对应的 dll 和登记也会一起去掉。
+- 正在用的 dll 删不掉、盖不了，但能改名：先改成 `.old`，下次启动再删。
+- 坏的、名字重复的、和这版辉叶对不上的文件夹只跳过，记一条日志。
+- 程序所在的文件夹不能写时装不上，窗口上会提示，不会反复重开。
+- 做发布包时先把这一步做完（`Tools~/make_release.py`），用户第一次打开就不用重开。
+- **文件夹里的程序没有任何限制，等于装了一个软件。**`.huiye` 场景包不受影响，里面照旧不许有程序。
+
+| | M_Xmas | 肥鱼日和 | 大黑离场 |
+|---|---|---|---|
+| 水冷屏的页面 | M_Xmas | 肥鱼日和 · 书桌 | 大黑离场 |
+| 副屏的页面（只能竖放） | M_Xmas · 竖版 | 肥鱼日和 · 厨房 | 大黑离场 · 中控 |
+| 素材的许可 | CC BY-SA 4.0 | CC BY-NC-SA 4.0，不能商用 | CC BY-SA 4.0，道路数据 ODbL |
+
 ---
 
 ## 10. 扩展
@@ -850,9 +885,9 @@ flowchart LR
 继承 `Page`，要有无参构造函数，放在 `Assets/App/Pages/`。启动时会被反射找到，自己出现在列表里（`Page.cs:9-27, 50`）。
 
 - 必须实现：`Name`、`Draw(RenderTexture screen)`（显示时每帧调用）。
-- 可以重写：`Group`（列表分类，默认“场景”）、`Thumb`（缩略图路径）、`Fits(Panel)`（适合哪块屏）、`Bright`（背景亮时 `auto` 颜色变深）、`Made`（文件换新时要变）、`Cell`（像素块大小，HUD 也跟着用）、`Open(Panel)`、`Close()`、`Options(PageOptions)`（见下）。
+- 可以重写：`Group`（列表分类，默认“场景”）、`Thumb`（缩略图路径）、`Fits(Panel)`（适合哪块屏）、`Bright`（背景亮时 `auto` 颜色变深）、`Made`（文件换新时要变）、`Cell`（像素块大小，HUD 也跟着用）、`Open(Panel)`、`Close()`、`Options(PageOptions)`（见下）。0.3.0 加了：`Home`（删背景时删哪个文件或文件夹）、`OwnBurnIn`（自己防烧屏，不参加每小时轮换）、`OwnReadouts`（画面里有时间和温度，第一次打开不叠文字）、`ShowsHour`、`ShowsRain`（右栏出不出“光线”和“下雨”）、`WarmUp()`（启动时做一次的准备工作）。
 - 一个来源要产生多个背景（比如一个文件夹里每个文件一个），继承 `PageSource` 实现 `Pages()`，例子是 `MediaPages`（`Page.cs:30`，`MediaPages.cs:8-12`）。
-- 自己的选项：重写 `Options(PageOptions o)`，在里面按顺序调用 `o.Section`（小标题）、`o.Note`（灰色说明）、`o.Toggle`、`o.Amount`（滑块）、`o.Choice`（几选一）、`o.Button`。它们画在右栏“显示的组件”（是场景时还有“光线”“风、雨和雾气”）的下面、“自动切换背景”的上面，样式和窗口一致；值用 `ref` 传进去，用户改了返回 true（`Page.cs:25-26, 32-42`，`WindowOptions.cs:26-38, 58`）。接口只负责画和改值，不替背景保存，要记住就自己存。不重写就什么都不画；自带的背景都没用它，场景的选项是窗口直接画的。
+- 自己的选项：重写 `Options(PageOptions o)`，在里面按顺序调用 `o.Section`（小标题）、`o.Note`（灰色说明）、`o.Toggle`、`o.Amount`（滑块）、`o.Choice`（几选一）、`o.Button`。它们画在右栏“显示的组件”（是场景时还有“光线”“风、雨和雾气”）的下面、“自动切换背景”的上面，样式和窗口一致；值用 `ref` 传进去，用户改了返回 true（`Page.cs:25-26, 32-42`，`WindowOptions.cs:26-38, 58`）。接口只负责画和改值，不替背景保存，要记住就自己存。不重写就什么都不画。三个文件夹场景都用了它，写法可以照 `实时场景/大黑PA/Scripts/DaikokuPage.cs`；场景包的选项是窗口直接画的，没用它。
 - 打不开时抛异常就行：这块屏保持黑色，红条显示异常文字（`App.cs:42`）。
 
 ### 10.2 新的数据来源（ReadingSource）
@@ -941,7 +976,7 @@ item 的其他字段：
 
 1. 关掉所有在运行的辉叶，特别是 `Build/辉叶 <版本>/辉叶.exe`。它开着时打包会失败。
 2. 打包会覆盖 `Build/辉叶 <版本>/辉叶_Data/StreamingAssets/Content`。在那个成品文件夹里加过的东西会丢，先拷出来。
-3. Unity 菜单 `雨林图书馆/打包程序`（`Build.cs:12-18`）。它会设置：公司 Huiye，产品名 辉叶，版本取 `Window.Version`（现在是 0.2.0），窗口模式 1440×900 可调大小，后台运行，没有启动画面，单实例，图标 `Assets/App/Window/icon.png`；把 `Library3D/Flat` 和 `Library3D/Layers` 两个 shader 加进 Always Included Shaders；打包 StandaloneWindows64 到 `Build/辉叶 <版本>/辉叶.exe`。`CellUp.shader` 在 `Assets/Layers/Resources/` 里，随 Resources 进包，不在那个列表里（9.1）。
+3. Unity 菜单 `雨林图书馆/打包程序`（`Build.cs:12-18`）。它会设置：公司 Huiye，产品名 辉叶，版本取 `Window.Version`（现在是 0.3.0），窗口模式 1440×900 可调大小，后台运行，没有启动画面，图标 `Assets/App/Window/icon.png`；把 `Library3D/Flat` 和 `Library3D/Layers` 两个 shader 加进 Always Included Shaders；打包 StandaloneWindows64 到 `Build/辉叶 <版本>/辉叶.exe`。`CellUp.shader` 在 `Assets/Layers/Resources/` 里，随 Resources 进包，不在那个列表里（9.1）。
 4. Console 里看 `BUILD Succeeded <n> MB 0 errors`。
 
 ### 11.3 接收端（只在改了 Stream.java 时）
@@ -963,21 +998,23 @@ ANDROID_TOOLS=D:/android-tools bash build.sh   # 换成你自己的文件夹
 ### 11.4 打发布用的 zip
 
 ```powershell
-python -X utf8 Tools~/make_release.py 0.2.0   # 换成 Window.Version 里的版本号
+python -X utf8 Tools~/make_release.py 0.3.0 "<放着三个文件夹场景的文件夹>"   # 换成 Window.Version 里的版本号
 ```
 
 - 读 `Build/辉叶 <版本>/`，写 `Build/huiye-<版本>-windows-x64.zip`，zip 里的根文件夹是 `辉叶 <版本>/`。
 - 加进 `LICENSE` 和 `许可.md`。
-- 跳过（`make_release.py:9-10`）：`辉叶_BackUpThisFolder_ButDontShipItWithYourGame/`（Unity 的调试文件）、`Content/水冷屏/`、`Content/侧屏/`、`Content/图标/KANALI/`、`Content/字体/导入/`、`Content/缩略图/`、`Content/HUD/*/我的模板*/`、`字体/开源/NotoSansCJK*`。
+- 写了第二个参数时，把里面的 `M_Xmas`、`大黑PA`、`肥鱼日和` 放进 `Content/实时场景/`，加上仓库 `实时场景/` 里各自的授权说明，再把 `场景.dll` 拷进 `Managed/`、写好登记，用户第一次打开就不用重开。不写就只有两个场景包。
+- `StreamingAssets` 里有仓库没有的文件，或者 `Build/` 里那份已经装过文件夹场景，脚本会停下来列出来。所以新文件要先 `git add`，`Build/` 里那份打包以后不要先运行。
+- 跳过：`辉叶_BackUpThisFolder_ButDontShipItWithYourGame/`（Unity 的调试文件）、`Content/水冷屏/`、`Content/侧屏/`、`Content/图标/KANALI/`、`Content/字体/导入/`、`Content/缩略图/`、`Content/HUD/*/我的模板*/`、`字体/开源/NotoSansCJK*`。
 - ffmpeg 不放进发布包，由用户自己装。
 
 检查一遍 zip 里没有厂商素材、有许可文件：
 
 ```powershell
-python -X utf8 -c "import zipfile,sys; n=zipfile.ZipFile(sys.argv[1]).namelist(); bad=[x for x in n if any(k in x for k in ('/Content/水冷屏/','/Content/侧屏/','/图标/KANALI/','/字体/导入/','/缩略图/','/我的模板','NotoSansCJK','DontShipItWithYourGame'))]; print(len(n),'files'); print('\n'.join(bad) or 'no vendor files'); print([x for x in n if x.endswith(('LICENSE','许可.md'))])" Build/huiye-0.2.0-windows-x64.zip
+python -X utf8 -c "import zipfile,sys; n=zipfile.ZipFile(sys.argv[1]).namelist(); bad=[x for x in n if any(k in x for k in ('/Content/水冷屏/','/Content/侧屏/','/图标/KANALI/','/字体/导入/','/Content/缩略图/','/我的模板','NotoSansCJK','DontShipItWithYourGame'))]; print(len(n),'files'); print('\n'.join(bad) or 'no vendor files'); print([x for x in n if x.endswith(('LICENSE','许可.md'))])" Build/huiye-0.3.0-windows-x64.zip
 ```
 
-0.1.1 的 zip 跑出来是 `261 files`、`no vendor files`、`['辉叶 0.1.1/LICENSE', '辉叶 0.1.1/许可.md']`。0.2.0 多了匣中雨林和几套 HUD，文件数会多一些；要看的是后两行。
+第二行要是 `no vendor files`，第三行里要有 `LICENSE` 和 `许可.md`。
 
 ### 11.5 发到 GitHub
 
@@ -988,15 +1025,15 @@ python -X utf8 -c "import zipfile,sys; n=zipfile.ZipFile(sys.argv[1]).namelist()
 
 ```powershell
 gh auth status
-gh release create v0.2.0 "Build/huiye-0.2.0-windows-x64.zip" --repo kikyo78/huiye-screens --title "辉叶 0.2.0" --notes-file Build/release-notes.md
-gh release view v0.2.0 --repo kikyo78/huiye-screens
+gh release create v0.3.0 "Build/huiye-0.3.0-windows-x64.zip" --repo kikyo78/huiye-screens --title "辉叶 0.3.0" --notes-file Build/release-notes.md
+gh release view v0.3.0 --repo kikyo78/huiye-screens
 ```
 
    tag 不存在时 `gh release create` 会在默认分支的最新提交上建 tag，要指定提交就加 `--target <分支或提交>`。
 5. 附件传错了要替换：
 
 ```powershell
-gh release upload v0.2.0 "Build/huiye-0.2.0-windows-x64.zip" --clobber --repo kikyo78/huiye-screens
+gh release upload v0.3.0 "Build/huiye-0.3.0-windows-x64.zip" --clobber --repo kikyo78/huiye-screens
 ```
 
 6. 下载发布页上的 zip，再跑一次 11.4 的检查。
@@ -1006,6 +1043,7 @@ gh release upload v0.2.0 "Build/huiye-0.2.0-windows-x64.zip" --clobber --repo ki
 - KANALI、TURZX 的任何东西：视频、主题、缩略图、图标、导入的字体，以及从 TURZX 主题存出来的“我的模板”
 - `Build/` 里的文件夹原样打包（里面有本机的厂商素材）
 - ffmpeg
+- 作者自己存的“我的模板”和没有许可证的字体
 - `NotoSansCJK-Regular-1.otf`（Apache 许可，没用到）
 - Unity 的 `辉叶_BackUpThisFolder_ButDontShipItWithYourGame/`
 
@@ -1044,10 +1082,13 @@ gh release upload v0.2.0 "Build/huiye-0.2.0-windows-x64.zip" --clobber --repo ki
 - [ ] 先在窗口里把两块屏都“应用”上，再用 `-keep` 跑 1 小时以上（`-keep` 时推不推只看窗口里的开关）
 - [ ] “空闲后熄屏”选 5 分钟：到时间两块屏变黑，动一下鼠标恢复
 - [ ] 添加一个 `.huiye`、一个视频、一张图片，都能显示
-- [ ] 两个场景的每种风格都能显示，匣中雨林的“风格”（1.5 像素一格）格子大小均匀；光线“时间”选“循环”，一圈 1 分钟，光线跟着转
+- [ ] 五个场景的每一页都能在支持的屏上显示；第一次打开没有自己重开；匣中雨林的“风格”（1.5 像素一格）格子大小均匀；光线“时间”选“循环”，一圈 1 分钟，光线跟着转
 - [ ] 第一次运行“天气”是关的，天气的数是 `--`；打开后“位置”一行出现城市，“天气 · 今天”有数；“城市”填一个不存在的名字，显示 `找不到“…”`；关掉后天气的数回到 `--`
 - [ ] 场景选项“下雨”选“一直下雨”：水冷屏的窗户淋湿、光线变暗；副屏（滤镜选“无”）出现雨水滤镜；选“不下雨”后都消失（雨量 20 秒渐变）
-- [ ] 点关闭按钮只最小化；“设置 → 退出程序”后水冷屏回到原来的画面，副屏停止播放
+- [ ] 点关闭按钮收到右下角，单击图标回来，右键能退出；开着时再双击一次 exe，叫出的是原来的窗口
+- [ ] 删一张图、一个文件夹场景：图没了，场景进了回收站；从回收站放回去，几秒后重开，场景又在列表里
+- [ ] 把整个程序放进不能写的文件夹打开：五个场景都能用，不反复重开。再用管理员权限往 `Content/实时场景/` 放一个新的文件夹场景：提示“实时场景装不上：这个文件夹不能写，换个地方解压”，不重开，别的场景照常用。放开写权限再打开，它自己装上
+- [ ] “设置 → 退出程序”后水冷屏回到原来的画面，副屏停止播放
 - [ ] `推送记录.txt` 里没有反复出现的 `cut:`，`Player.log` 里没有异常
 - [ ] 有条件的话，在一台没装过 TURZX 的电脑上试副屏（驱动问题，见第 14 节）
 
@@ -1074,7 +1115,7 @@ gh release upload v0.2.0 "Build/huiye-0.2.0-windows-x64.zip" --clobber --repo ki
 - **中文输入法**：设置页的“城市”框获得焦点时设 `Input.imeCompositionMode = On`，中文输入法才能往这个自己画的输入框里打字，离开后换回 `Auto`（`WindowOptions.cs:143`）。
 - **重新打包会覆盖成品的 Content**：在 `Build/辉叶 <版本>/` 里加的东西会丢；那个 `辉叶.exe` 开着时打包会失败。
 - **第一次打开工程**：先打开 `Assets/App/Main.unity` 再按 Play。
-- **实时 3D 放不进仓库**：最早的图书馆是实时 3D，网格远超 GitHub 的大小限制。现在的场景都是 Blender 渲染的分层图片，每帧一次全屏绘制，不放模型和灯光（`Layers.shader:1`，`.gitignore:28`），显卡占用见第 0 节的实测。
+- **实时 3D 放不进仓库**：最早的图书馆是实时 3D，网格远超 GitHub 的大小限制。现在的两个场景包都是 Blender 渲染的分层图片，每帧一次全屏绘制，不放模型和灯光（`Layers.shader:1`，`.gitignore:30`），显卡占用见第 0 节的实测。
 
 ---
 
@@ -1092,7 +1133,7 @@ P1 = 先做，P2 = 应该做，P3 = 以后再说。
 | P2 | 只有 NVENC 在真机上验证过；AMD、Intel、libx264 没试 | `Encoder.cs:52-55` | 有机器时测 |
 | P2 | 数据来源第一次读取失败后，这次运行就一直停用（比如不是 NVIDIA 显卡时的显卡读数）；水冷屏的读数从 0.1.1 起会一直重试，天气自己处理失败、也会一直重试 | `Readings.cs:54` | 失败后隔一段时间重试 |
 | P2 | `Readings.cs:13` 的注释说登记到 `Known` 就能在窗口里选，实际要加到 `Choice` | `Readings.cs:13, 29` | 改注释，或者让 Choice 自动包含 Known |
-| P2 | 程序目录必须可写；装进 Program Files 可能写不进去（没测过） | `Page.cs:48`、`WindowLibrary.cs:91, 103` | 用户内容考虑挪到 LocalLow |
+| P2 | 程序目录必须可写；装进 Program Files 时，添加的视频、“我的模板”和文件夹场景都写不进去 | `Page.cs:48`、`WindowLibrary.cs:91, 103` | 用户内容考虑挪到 LocalLow |
 | P2 | `Content/主题风格.json` 里有 15 个 KANALI 视频的标题（没有视频本身），还引用了没随程序带的字体 "HarmonyOS Sans Thin"（找不到时会换别的字体） | `Assets/StreamingAssets/Content/主题风格.json` | 清理成只有自己的背景 |
 | P2 | `Content/HUD/水冷屏/三项 · 左下 2/` 是旧版本：没有 `group`、`role` 字段，json 里的 `name` 还是“三项 · 左下”；`make_huds.py` 不生成它，但它进了公开仓库和 0.1 的发布包 | 该文件夹 | 决定删掉还是重新生成 |
 | P2 | 场景包正在显示时再导入同名的新包，会先删旧文件夹再关旧的 AssetBundle，Windows 允不允许没测过 | `ScenePage.cs:172`、`App.cs:105` | 测一次；有问题就先关再删 |
@@ -1101,7 +1142,9 @@ P1 = 先做，P2 = 应该做，P3 = 以后再说。
 | P3 | 场景包解包时保留 `.mp4/.webm`，但目前没有代码读它们 | `ScenePage.cs:156` | 要么用上，要么从白名单拿掉 |
 | P3 | 匣中雨林只有水冷屏的画面，副屏上选不到它 | `Content/场景/匣中雨林/scene.json` 的 `parts` | 要的话做副屏图层 |
 | P3 | WINDSPEED 以 SPEED 结尾，进度条和圆环按 10240 算满格，放进去几乎是空的 | `Hud.cs:55` | 给风速单独定一个满格值 |
-| P3 | 关闭按钮只是最小化到任务栏，没有托盘图标 | `Window.cs:60-61` | — |
+| P2 | 三个文件夹场景只在作者的 RTX 5070 Ti 上跑过，AMD、Intel 显卡没试 | `实时场景/` | 有机器时测，占用写进 README |
+| P3 | 三个文件夹场景的副屏页只能竖放 | `XmasPage.cs`、`FishPages.cs`、`DaikokuDashPage.cs` | — |
+| P3 | 文件夹场景和辉叶的版本绑在一起：`Huiye.dll` 里用到的类和方法改了名，场景要重做 | `LivePacks.cs`、`PageList.Types` | 改 `public` 的东西之前先想到它们 |
 | P3 | 副屏没有温度保护 | `CoolerSender.cs:59-79` | 它和散热无关；要不要加，问作者 |
 | P3 | 有些设置没有界面：`wallAllDay` 只能改 settings.json；`hudX`、`hudY` 一直是 0；`Hud.Saved` 是检查用的开关，从来没被设成 true | `Settings.cs:13, 19`、`Hud.cs:31` | — |
 | P3 | `import_media.py` 有些转换需要 N 卡；`thumbs.py` 写进仓库的 Content；发布包里的视频卡片没有缩略图是正常的 | `Tools~/` | — |
@@ -1116,7 +1159,7 @@ P1 = 先做，P2 = 应该做，P3 = 以后再说。
 
 ## 15. 给接手的 AI 和开发者
 
-- 先读完这一份，再去读要改的代码。程序代码不多，`Assets/App` 和 `Assets/Layers` 合起来两千三百多行（C# 和 shader）。
+- 先读完这一份，再去读要改的代码。程序代码不多，`Assets/App` 和 `Assets/Layers` 合起来两千六百多行（C# 和 shader）。
 - 代码注释是英文，解释的是“为什么”。改代码时保留它们，新代码也这样写。改动尽量小；`Tools~/` 里的 Python 工具只用标准库，保持这样。
 - 设备的规矩（第 1 节）没有例外：
   - KANALI 开着；不 root、不刷机、不停 `com.baiyi.homeui.tkcfanhomeui`
@@ -1127,13 +1170,14 @@ P1 = 先做，P2 = 应该做，P3 = 以后再说。
 - 测试脚本里查进程，不要轮询 tasklist 或 WMI。
 - 天气默认关，关着时不联网。打开后：按 IP 定位的请求不带别的数据；查地名只发城市名；查天气只发取到 0.1 度的坐标。和所有联网请求一样，这几个服务（ipwho.is、get.geojs.io、Open-Meteo）能看到用户的 IP 地址。改天气代码时守住这几条（`WeatherReadings.cs:9-10`）。
 - 副屏不回应时，先查自己的协议代码。
-- 显卡占用压到最低。新场景用 Blender 渲染的分层图片，一次全屏绘制，不放实时模型和灯光。改完用 `LayerShot.Cost` 量一下每帧耗时。
-- KANALI、TURZX 的素材永远不进仓库、不进发布包、不进场景包。提交前看一眼 `git status`，`Assets/StreamingAssets/Content/` 下不该出现 `水冷屏/`、`侧屏/`、`图标/KANALI/`、`字体/导入/`、`缩略图/`、`我的模板`。
+- 显卡占用压到最低。能用分层图片做的场景就用分层图片，一次全屏绘制。要放会动的模型，做成文件夹场景，不动的部分照样预先渲染。改完用 `LayerShot.Cost` 量一下每帧耗时。
+- KANALI、TURZX 的素材永远不进仓库、不进发布包、不进场景包。提交前看一眼 `git status`，`Assets/StreamingAssets/Content/` 下不该出现 `水冷屏/`、`侧屏/`、`图标/KANALI/`、`字体/导入/`、`缩略图/`、`我的模板`、`实时场景/`。
 - 这些名字不要随便改，改了会破坏已有的文件：
   - 数据名（CPUTEMP 等），TURZX 主题靠它们
   - `settings.json`、`scene.json`、`theme.json` 的字段名
   - `Window.Title`（会让用户设置换文件夹）
   - Unity 版本（场景包和 6000.7.0f1 绑定）
+  - `Huiye` 这个程序集名（文件夹场景引用它）
 - 不要提交 `Build/`，也不要把 `Build/` 里的文件夹直接发给别人。
 - 文中的行号会漂，对不上时按类名、方法名搜。
 - 改了行为，顺手更新本文件对应的章节。

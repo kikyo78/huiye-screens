@@ -1,0 +1,5 @@
+{
+    "name": "DaFeiYu3D",
+    "references": [ "Huiye", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime", "Unity.Burst", "Unity.Collections", "Unity.Mathematics" ],
+    "autoReferenced": true
+}

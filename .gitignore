@@ -15,6 +15,8 @@
 /Assets/StreamingAssets/Content/图标/KANALI/
 /Assets/StreamingAssets/Content/字体/导入/
 /Assets/StreamingAssets/Content/缩略图/
+# finished real-time scenes: up to 293 MB in one file, over GitHub's limit. They are in the release zip; their code is in 实时场景/.
+/Assets/StreamingAssets/Content/实时场景/
 # own templates may contain pictures of a TURZX theme
 /Assets/StreamingAssets/Content/HUD/*/我的模板*/
 /Assets/StreamingAssets/Content/**/*.meta

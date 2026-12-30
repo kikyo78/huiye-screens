@@ -1,0 +1,31 @@
+大黑离场 · 授权说明
+
+一、代码：GPL-3.0
+范围：场景.dll 和着色器的源码。
+源码：https://github.com/kikyo78/huiye-screens （实时场景/大黑PA）
+附加许可（Unity 引擎）和辉叶主程序相同，见 许可.md。
+
+二、模型和贴图：CC BY-SA 4.0
+范围：场景.bundle 里自己做的模型、贴图和画面，以及“缩略图”里的图片。第三、四节列的东西除外。
+Copyright (C) 2026 kikyo78，https://github.com/kikyo78/huiye-screens
+https://creativecommons.org/licenses/by-sa/4.0/legalcode.zh-hans
+
+三、道路数据：ODbL 1.0
+道路和高架的走向取自 OpenStreetMap，(C) OpenStreetMap contributors，按 Open Database License (ODbL) 1.0 提供。
+https://www.openstreetmap.org/copyright
+由它算出的车道数据（车流.json）同样按 ODbL 1.0 提供，文件在上面的仓库里。
+制作时参考了国土地理院的地图和空中照片：https://maps.gsi.go.jp/development/ichiran.html
+
+四、用到的别人的素材
+路面、泥土和水渍贴图，都是 CC0 1.0：
+- ambientCG（https://ambientcg.com/）：Asphalt023S、Road012A、RoadLines033C、Ground081、Leaking012A
+- Poly Haven（https://polyhaven.com/a/aerial_asphalt_01）：aerial_asphalt_01
+副屏中控台上的字用 Inter 和 Noto Sans JP 画成图片，情报板和出租车上的字用 Noto Sans JP，两种字体都是 SIL Open Font License 1.1。
+路牌、车牌和警车上的字用 Windows 自带的 BIZ UDGothic、Bahnschrift、Yu Gothic 和 Arial Black 画成，车身零件上的小字用 Arial，远处小情报板的四个字用 MS Gothic。这些字形不在上面 CC BY-SA 4.0 的范围里，权利归各自的所有者。
+包里没有字体文件。
+
+五、车和标志
+车辆是照着真车自己建的模型，车型名称、标志归各自的权利人。车牌是虚构的。
+这个场景和车厂、警察机关、道路公司都没有关系，也没有得到它们的认可。画面里的人和事都是虚构的，不要在公共道路上模仿。
+
+2026-12-30　kikyo78

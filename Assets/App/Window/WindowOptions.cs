@@ -29,7 +29,15 @@ public partial class Window
         readonly Window w; public float y, gap; public PageRows(Window w) { this.w = w; }
         float Next(float g) { y += gap; gap = g; return y; }
         public void Section(string s) { y += 42; gap = 34; w.Section(s, y); }
-        public void Note(string s) { y += Mathf.Min(gap, 24); gap = 38; w.T(s, w.InX, y, 12.5f, Grey); }   // close under the row it explains
+        public void Note(string s) { y += Mathf.Min(gap, 28) - 18; gap = 38; foreach (var l in Fold(s)) w.T(l, w.InX, y += 18, 12.5f, Grey); }   // close under the row it explains, in as many lines as it needs
+        readonly Dictionary<string, List<string>> folded = new();
+        List<string> Fold(string s)
+        {
+            if (folded.TryGetValue(s, out var r)) return r; r = folded[s] = new();
+            while (s != "") { int n = s.Length; while (n > 1 && (Pen.Width(s[..n], w.text, 12.5f) > InW - 10 || n < s.Length && Together(s[n - 1], s[n]))) n--; r.Add(s[..n]); s = s[n..].TrimStart(); }
+            return r;
+        }
+        static bool Together(char a, char b) => a > ' ' && a < 128 && b > ' ' && b < 128 || "，。；：、！？）」".Contains(b) || "（「".Contains(a);   // no break inside a word, none before a comma
         public bool Toggle(string s, ref bool on) => w.Toggle(s, Next(38), ref on);
         public bool Amount(string id, string s, ref float v, float a, float b, Func<float, string> show = null) => w.Amount("page." + id, s, Next(36), ref v, a, b, show);
         public bool Choice(string s, string[] n, ref int v) { float yy = Next(40); w.Word(s, yy); return w.Choice(n, w.InR, yy, ref v); }
@@ -49,11 +57,15 @@ public partial class Window
                 y += 8; if (s.edited) { if (Small("还原模板", InX, y, InW - 10, true)) { Select(null); undo.Clear(); redo.Clear(); A.ShowHud(o, s.hud); } y += 40; }
             }
             else { T("从左边拖组件进来，", InX, y + 20, 13, Grey); T("或者选一个模板。", InX, y + 40, 13, Grey); y += 54; }
-            if (o.page is ScenePage scene)
+            var scene = o.page as ScenePage; if (o.page != null && o.page.ShowsHour)
             {
                 y += 24; Section("光线", y); y += 34; Word("时间", y); float hour = S.hourLoop ? Hours.Loop(S.loopMinutes) : S.hour < 0 ? Hours.Now : S.hour; int real = S.hourLoop ? 2 : S.hour < 0 ? 0 : 1; if (Choice(new[] { "实时", "固定", "循环" }, InR, y, ref real)) { S.hourLoop = real == 2; S.hour = real == 0 ? -1 : hour; } y += 40; const float hw = InW - 66;
                 for (int i = 0; i < 48; i++) { var l = Hours.At(i / 2f); var c = l.skyHigh * 1.6f + l.glow * .12f; Pen.Box(InX + i * hw / 48f, y + 6, hw / 48f + .5f, 6, new Color(1 - Mathf.Exp(-c.x * 1.6f), 1 - Mathf.Exp(-c.y * 1.6f), 1 - Mathf.Exp(-c.z * 1.6f)).gamma); } if (Slider("hour", InX, y - 5, hw, ref hour, 0, 23.99f, v => $"{(int)v:00}:{(int)(v % 1 * 60):00}")) { S.hour = hour; S.hourLoop = false; }   // dragging the hour fixes it
-                y += 46; if (S.hourLoop) { if (Amount("loop", "一圈", y, ref S.loopMinutes, 1, 120, v => Mathf.RoundToInt(v) + " 分")) S.loopMinutes = Mathf.Round(S.loopMinutes); y += 36; } if (scene.WallLamp) { Word("墙灯", y); T(Wall.Colours[S.wallColour].name, InR, y, 13.5f, Grey, 1); y += 14; for (int i = 0; i < Wall.Colours.Length; i++) { float x = InX + i * 33; var (_, a, b) = Wall.Colours[i]; Color C(int v) => new((v >> 16) / 255f, (v >> 8 & 255) / 255f, (v & 255) / 255f); Pen.Box(x, y, 26, 26, i == 0 ? H("#5E7F92") : C(a), i == 0 ? H("#C9A36A") : C(b), true); if (i == S.wallColour) Edge(x - 3, y - 3, 32, 32, 5, White, 2); if (Click(x, y, 26, 26)) { S.wallColour = i; A.Changed(); } } y += 58; Amount("wb", "墙灯亮度", y, ref S.wallBright, .2f, 1.8f); y += 36; } y += 6; Section("风、雨和雾气", y); y += 34; Amount("wind", "屋里叶子", y, ref S.wind, 0, 2); y += 36; Amount("wsw", "墙里植物", y, ref S.wallSway, 0, 2); y += 38; Toggle("墙里植物跟着天气的风", y, ref S.swayWeather); if (scene.ShowsRain) { y += 40; Word("下雨", y); int rl = S.rainLook; if (Choice(new[] { "跟着天气", "一直下雨", "不下雨" }, InR, y, ref rl)) S.rainLook = rl; if (S.rainLook == 1) { y += 40; Amount("rain", "雨的大小", y, ref S.rainAmount, .1f, 1); } else if (S.rainLook == 0 && !S.weather) { y += 26; T("先在“设置”里打开天气", InX, y, 12.5f, Grey); } } if (scene.ShowsHaze) { y += 40; Amount("haze", "尘埃雾气", y, ref S.haze, 0, 2); }
+                y += 46; if (S.hourLoop) { if (Amount("loop", "一圈", y, ref S.loopMinutes, 1, 120, v => Mathf.RoundToInt(v) + " 分")) S.loopMinutes = Mathf.Round(S.loopMinutes); y += 36; } if (scene is { WallLamp: true }) { Word("墙灯", y); T(Wall.Colours[S.wallColour].name, InR, y, 13.5f, Grey, 1); y += 14; for (int i = 0; i < Wall.Colours.Length; i++) { float x = InX + i * 33; var (_, a, b) = Wall.Colours[i]; Color C(int v) => new((v >> 16) / 255f, (v >> 8 & 255) / 255f, (v & 255) / 255f); Pen.Box(x, y, 26, 26, i == 0 ? H("#5E7F92") : C(a), i == 0 ? H("#C9A36A") : C(b), true); if (i == S.wallColour) Edge(x - 3, y - 3, 32, 32, 5, White, 2); if (Click(x, y, 26, 26)) { S.wallColour = i; A.Changed(); } } y += 58; Amount("wb", "墙灯亮度", y, ref S.wallBright, .2f, 1.8f); y += 36; } y += 6;
+            }
+            if (o.page is { ShowsRain: true } || scene != null)
+            {
+                Section(scene != null ? "风、雨和雾气" : "雨", y); y += 34; if (scene != null) { Amount("wind", "屋里叶子", y, ref S.wind, 0, 2); y += 36; Amount("wsw", "墙里植物", y, ref S.wallSway, 0, 2); y += 38; Toggle("墙里植物跟着天气的风", y, ref S.swayWeather); } if (o.page.ShowsRain) { if (scene != null) y += 40; Word("下雨", y); int rl = S.rainLook; if (Choice(new[] { "跟着天气", "一直下雨", "不下雨" }, InR, y, ref rl)) S.rainLook = rl; if (S.rainLook == 1) { y += 40; Amount("rain", "雨的大小", y, ref S.rainAmount, .1f, 1); } else if (S.rainLook == 0 && !S.weather) { y += 28; T("先在“设置”里打开天气", InX, y, 12.5f, Grey); } } if (scene is { ShowsHaze: true }) { y += 40; Amount("haze", "尘埃雾气", y, ref S.haze, 0, 2); }
             }
             if (o.page != null) { pageRows ??= new PageRows(this); pageRows.y = y; pageRows.gap = 0; o.page.Options(pageRows); y = pageRows.y; }   // the page's own options
             y += 42; Section("自动切换背景", y); y += 36; Choice(new[] { "不切换", "按顺序", "随机" }, InR, y, ref s.play); if (s.play > 0) { y += 40; Amount("min", "每隔", y, ref s.minutes, 1, 120, v => Mathf.RoundToInt(v) + " 分"); y += 28; T(s.list.Count == 0 ? "在左边打勾，只在打勾的背景里换" : "在打勾的 " + s.list.Count + " 个背景里切换", InX, y, 12.5f, Grey); if (lib != 0 && Small("去打勾", InR - 70, y + 10, 70, true)) lib = 0; if (lib != 0) y += 36; }
@@ -137,13 +149,13 @@ public partial class Window
     void SettingsPage()
     {
         Head("设置"); float y = 138; float r = Mathf.Min(R, 900); if (pick != null) { Picking(L, 116, r - L, HH - 150); return; } void Next(bool rule = false) { if (rule) { Rule(y + 24, L, r); y += 60; } else y += 46; } bool Flip(bool v) => Switch(r, y - 14, v);
-        Row("温度单位", y); int f = S.fahrenheit ? 1 : 0; if (Choice(new[] { "°C", "°F" }, r, y, ref f)) S.fahrenheit = f == 1; Next(); Row("开机启动", y); bool a = File.Exists(Startup); if (Flip(a)) { if (!a) File.WriteAllText(Startup, "[InternetShortcut]\r\nURL=file:///" + Environment.GetCommandLineArgs()[0].Replace('\\', '/') + "\r\n", System.Text.Encoding.Unicode); else File.Delete(Startup); } Next(); Row("崩溃后重新打开", y); T("自己关掉的不会再打开", r - 50, y, 14, Grey, 1); if (Flip(S.reopen)) { S.reopen = !S.reopen; Guard.Set(S.reopen); A.Changed(); } Next(); Row("关闭窗口时", y); int m = S.minimise ? 0 : 1; if (Choice(new[] { "最小化", "退出程序" }, r, y, ref m)) S.minimise = m == 0; Next(true);
+        Row("温度单位", y); int f = S.fahrenheit ? 1 : 0; if (Choice(new[] { "°C", "°F" }, r, y, ref f)) S.fahrenheit = f == 1; Next(); Row("开机启动", y); bool a = File.Exists(Startup); if (Flip(a)) { if (!a) File.WriteAllText(Startup, "[InternetShortcut]\r\nURL=file:///" + Environment.GetCommandLineArgs()[0].Replace('\\', '/') + "\r\n", System.Text.Encoding.Unicode); else File.Delete(Startup); } Next(); Row("崩溃后重新打开", y); T("自己关掉的不会再打开", r - 50, y, 14, Grey, 1); if (Flip(S.reopen)) { S.reopen = !S.reopen; Guard.Set(S.reopen); A.Changed(); } Next(); Row("关闭窗口时", y); int m = S.minimise ? 0 : 1; if (Choice(new[] { "留在右下角", "退出程序" }, r, y, ref m)) S.minimise = m == 0; Next(true);
         Row("空闲后熄屏", y); int[] mins = { 0, 5, 10, 30, 60 }; int q = Mathf.Max(0, Array.IndexOf(mins, S.sleepMinutes)); if (Choice(new[] { "从不", "5 分钟", "10 分钟", "30 分钟", "1 小时" }, r, y, ref q)) S.sleepMinutes = mins[q]; Next(); Row("防烧屏", y); T("每小时轮换最近用过的两个背景", r - 50, y, 14, Grey, 1); if (Flip(S.burnIn)) { S.burnIn = !S.burnIn; A.Changed(); } Next(true);
         Row("网速看哪块网卡", y); T(S.network == "" ? "自动" : S.network, r - 66, y, 14.5f, Grey, 1); if (Small("换", r - 54, y - 21, 54, true)) { var c = WindowsReadings.Cards.Prepend("自动").ToArray(); Choose("网速看哪块网卡", c.Select(n => (n, "", false)), i => S.network = i == 0 ? "" : c[i]); } Next(); Row("素材文件夹", y); T("自己的视频、图片、字体放这里", r - 80, y, 14, Grey, 1); if (Small("打开", r - 66, y - 21, 66, true)) Application.OpenURL("file:///" + PageList.Content); Next(true);
         Input.imeCompositionMode = field?.id == "city" ? IMECompositionMode.On : IMECompositionMode.Auto;   // so that a Chinese input method can type into the box
         Row("天气", y); T("联网查天气，关掉就不联网", r - 50, y, 14, Grey, 1); if (Flip(S.weather)) { S.weather = !S.weather; A.Changed(); }
         if (S.weather) { Next(); Row("城市", y); TextBox("city", S.city, r - 230, y - 22, 230, s => { S.city = s; A.Changed(); }, false); if (S.city == "" && field?.id != "city") T("空着：按 IP 定位", r - 218, y, 14, Grey); Next(); Row("位置", y); T((WeatherReadings.Place == "" ? "正在找" : WeatherReadings.Place) + "   天气数据：Open-Meteo.com", r, y, 14, Grey, 1); }
         Next(true);
-        Row("版本", y); T(Title + " " + Version, r - 126, y, 14.5f, Grey, 1); if (Small("退出程序", r - 110, y - 21, 110, true)) { really = true; Application.Quit(); }
+        Row("版本", y); T(Title + " " + Version, r - 126, y, 14.5f, Grey, 1); if (Small("退出程序", r - 110, y - 21, 110, true)) Leave();
     }
 }

@@ -56,7 +56,7 @@ public class App : MonoBehaviour
     {
         string was = Hud.Owner[(int)o.panel], now = OwnerOf(o.page), from = was; if (was == now) return; if (was == null) { Hud.Owner[(int)o.panel] = now; o.hud = FirstHud(o); if (!o.set.Has(Mark(o, ""))) o.set.Put(Mark(o, "")); return; }   // at the start: what is set counts
         SaveHuds(); o.set.Put(Mark(o)); o.hud?.Close(); Hud.Owner[(int)o.panel] = now; bool theme = was == Output.OwnGround;   // a theme chosen before a film or picture stays over it
-        if (theme && now == "" || !o.set.Take(Mark(o))) { if (!theme && o.set.Take(Mark(o, ""))) from = ""; } else from = null; o.hud = FirstHud(o, from); Swaps++;
+        if (theme && now == "" || !o.set.Take(Mark(o))) { if (o.page is { OwnReadouts: true }) { o.set.hud = "-"; o.set.edited = false; from = null; } else if (!theme && o.set.Take(Mark(o, ""))) from = ""; } else from = null; o.hud = FirstHud(o, from); Swaps++;
     }
     /// <summary>Shows a template. Changes the user makes go into a working copy (see Edited).</summary>
     public void ShowHud(Output o, string name)
@@ -82,6 +82,7 @@ public class App : MonoBehaviour
     }
     void LateUpdate()
     {
+        LookForPacks();
         Readings.Fahrenheit = S.fahrenheit; WindowsReadings.Network = S.network; WeatherReadings.On = S.weather; WeatherReadings.City = (S.city ?? "").Trim(); WeatherReadings.Look = S.rainLook; WeatherReadings.Amount = S.rainAmount; Readings.Tick(); ScenePage.Hour = S.hourLoop ? Hours.Loop(S.loopMinutes) : S.hour; ScenePage.Wind = S.wind; ScenePage.Haze = S.haze; ScenePage.WallSway = S.wallSway; ScenePage.SwayWeather = S.swayWeather; Wall.Colour = S.wallColour; Wall.Bright = S.wallBright; Wall.AllDay = S.wallAllDay;
         if (saveAt > 0 && Time.unscaledTime > saveAt) { saveAt = -1; S.Save(); } if (hudAt > 0 && Time.unscaledTime > hudAt) SaveHuds(); if (Time.unscaledTimeAsDouble > checkAt) { checkAt = Time.unscaledTimeAsDouble + 1; Safe(EverySecond); } foreach (var o in outputs) if (!o.asleep) Safe(() => Draw(o)); ToCooler.Frame(outputs[0].picture); ToSide.Frame(outputs[1].picture, S.side.wide);
     }
@@ -120,6 +121,24 @@ public class App : MonoBehaviour
         Pages = PageList.Find().Select(n => Pages.FirstOrDefault(p => p.Name == n.Name && p.GetType() == n.GetType() && p.Fits(Panel.Cooler) == n.Fits(Panel.Cooler) && p.Made == n.Made) ?? n).ToList(); Huds = Hud.Find().Select(n => Huds.FirstOrDefault(p => p.dir == n.dir && (!p.own || outputs.Any(o => o.hud == p))) ?? n).ToList();   // what is open stays as it is
         // a newer version of a scene that is shown: close it on both screens first, only then is the old one out of memory
         var old = outputs.Where(o => o.page is ScenePage && !Pages.Contains(o.page) && Pages.Any(p => p.Name == o.page.Name)).ToList(); foreach (var o in old) { o.page.Close(); o.page = null; } foreach (var o in old) Show(o, o.set.page);
+    }
+    /// <summary>Deletes backgrounds: films and pictures for good, scenes (a folder with all its pages) into the recycle bin. What a screen shows of them is closed first.</summary>
+    public void Remove(IEnumerable<string> homes) => StartCoroutine(Removing(homes.ToHashSet()));
+    System.Collections.IEnumerator Removing(HashSet<string> homes)
+    {
+        bool Gone(Page p) => p != null && homes.Contains(p.Home);
+        foreach (var o in outputs) if (Gone(o.page) || Gone(o.right)) { ShowRight(o, ""); if (Gone(o.page)) { var l = For(o.panel).Where(p => !Gone(p)).ToList(); Show(o, (l.FirstOrDefault(p => p.Name == o.set.before) ?? l.FirstOrDefault())?.Name ?? Output.OwnGround); } }
+        yield return new WaitForSecondsRealtime(.5f);   // a film lets go of its file only after this frame
+        bool Away(string h) { if (Pages.FirstOrDefault(p => p.Home == h) is not FilePage f) return Bin.Put(h); try { System.IO.File.Delete(h); if (f.Thumb != h && System.IO.File.Exists(f.Thumb)) System.IO.File.Delete(f.Thumb); return true; } catch (Exception e) { Debug.LogError(h + ": " + e.Message); return false; } }
+        var live = homes.Where(LivePacks.Has).ToList(); var left = homes.Except(live).Where(h => !Away(h)).Select(System.IO.Path.GetFileNameWithoutExtension).ToList();
+        if (live.Count > 0) { LivePacks.Later(live); againAt = Time.unscaledTime + 3; Window.Tell("删实时场景，马上自动重开一次"); } if (left.Count > 0) Window.Tell("没删掉：" + string.Join("、", left)); Refresh();
+    }
+    float packsAt = 5, againAt;
+    /// <summary>Every five seconds: was a real-time scene put there or taken away? Then the program starts once more, by itself.</summary>
+    void LookForPacks()
+    {
+        float t = Time.unscaledTime; if (againAt > 0) { if (t > againAt) { againAt = float.MaxValue; LivePacks.After(); Window.Leave(); } return; }
+        if (t < packsAt) return; packsAt = t + 5; try { if (LivePacks.Changed()) { againAt = t + 3; Window.Tell("实时场景有变化，马上自动重开一次"); } } catch (Exception e) { Debug.LogError("实时场景: " + e.Message); packsAt = t + 600; }
     }
     void OnDestroy() { Guard.Set(false); ToCooler?.Close(); ToSide?.Close(); if (saveAt > 0) S.Save(); if (hudAt > 0) SaveHuds(); foreach (var o in outputs) { o.page?.Close(); o.right?.Close(); o.hud?.Close(); if (o.picture) o.picture.Release(); } Readings.Close(); }
 }

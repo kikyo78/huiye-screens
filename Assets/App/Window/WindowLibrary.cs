@@ -12,7 +12,7 @@ public partial class Window
     public static void Tell(string s) { failed = s; failedUntil = Time.unscaledTime + 10; } static string failed = ""; static float failedUntil; (string part, string name, Action go)? carry; string kind = "全部";
     void Library()
     {
-        ChoiceAt(new[] { "背景", "组件", "模板" }, LibX, Top + 21, ref lib, 15, out _); T("点一下或拖", LibX + LibW - 10, Top + 22, 12.5f, Grey, 1); float y = Top + 56, h = Bottom - y; if (lib == 0) Grounds(y, h); else if (lib == 1) PartCards(y, h); else Templates(y, h);
+        ChoiceAt(new[] { "背景", "组件", "模板" }, LibX, Top + 21, ref lib, 15, out _); if (lib == 0) DeleteSwitch(LibX + LibW - 10, Top + 4); else T("点一下或拖", LibX + LibW - 10, Top + 22, 12.5f, Grey, 1); float y = Top + 56, h = Bottom - y; if (lib == 0) Grounds(y, h); else if (lib == 1) PartCards(y, h); else Templates(y, h);
         if (Time.unscaledTime < failedUntil) { Fill(LibX, Bottom - 40, LibW, 36, 10, H("#6A2E22")); T(Cut(failed, 13, LibW - 24), LibX + 12, Bottom - 17, 13, White); }   // a file that could not be added
     }
     /// <summary>How many cards of at least this width stand side by side.</summary>
@@ -23,16 +23,24 @@ public partial class Window
 
     void Grounds(float y, float h)
     {
-        bool side = screen == 1, wide = side && S.side.wide; var ks = new[] { "全部", "场景", "视频", "图片" }; int g = Mathf.Max(0, Array.IndexOf(ks, kind)); float tx = LibX;
-        for (int i = 0; i < ks.Length; i++) { float cw = Pen.Width(ks[i], text, 13.5f) + 22; if (i == g) Fill(tx, y, cw, 28, 14, Line); T(ks[i], tx + cw / 2, y + 19, 13.5f, i == g ? White : Grey, .5f); if (Click(tx, y, cw, 28)) { kind = ks[i]; scroll["g"] = 0; } tx += cw + 4; } y += 42; h -= 42;
-        var l = A.For(O.panel).Where(p => g == 0 || p.Group == kind).ToArray(); int cols = Cols(side && !wide ? 58 : wide ? 190 : 130, wide ? 1 : 2); float gap = 10, w = (LibW - 10 - (cols - 1) * gap) / cols, ih = side ? wide ? w / 4 : w * 4 : w * 1080 / 2240, ch = ih + 28; int n = l.Length + 1;
+        bool side = screen == 1, wide = side && S.side.wide; var ks = new[] { "全部", "场景", "视频", "图片" }; int g = Mathf.Max(0, Array.IndexOf(ks, kind)); float tx = LibX; bool del = delOn == screen;
+        for (int i = 0; i < ks.Length; i++) { float cw = Pen.Width(ks[i], text, 13.5f) + 22; if (i == g) Fill(tx, y, cw, 28, 14, Line); T(ks[i], tx + cw / 2, y + 19, 13.5f, i == g ? White : Grey, .5f); if (Click(tx, y, cw, 28)) { kind = ks[i]; scroll["g"] = 0; } tx += cw + 4; }
+        y += 42; h -= 42;
+        if (del) { h -= 128; Deleting(y + h + 14); }
+        var l = A.For(O.panel).Where(p => g == 0 || p.Group == kind).ToArray(); int cols = Cols(side && !wide ? 58 : wide ? 190 : 130, wide ? 1 : 2); float gap = 10, w = (LibW - 10 - (cols - 1) * gap) / cols, ih = side ? wide ? w / 4 : w * 4 : w * 1080 / 2240, ch = ih + 28; int add = del ? 0 : 1, n = l.Length + add;
         Area("g", LibX - 4, y, LibW + 4, h, (n + cols - 1) / cols * ch + 8, y0 =>
         {
             for (int i = 0; i < n; i++)
             {
                 float cx = LibX + i % cols * (w + gap), cy = y0 + 4 + i / cols * ch; if (cy > y + h || cy + ch < y) continue;
-                if (i == 0) { Fill(cx, cy, w, ih, 8, Field); if (Over(cx, cy, w, ih)) Edge(cx, cy, w, ih, 8, Bar); T("＋", cx + w / 2, cy + ih / 2 + 2, 22, Bar, .5f); T(w < 80 ? "添加" : "添加自己的", cx + w / 2, cy + ih / 2 + 22, 12.5f, Grey, .5f); if (Click(cx, cy, w, ih)) AddFiles(); continue; }
-                var p = l[i - 1]; bool on = O.page == p; Card(cx, cy, w, ih, on); var t = Thumb(File.Exists(p.Thumb) ? p.Thumb : ""); if (t) { if (wide && t.height > t.width * 2) Pen.Picture(t, cx + w / 2 - ih / 2, cy + ih / 2 - w / 2, ih, w, -90, ih / 2, w / 2); else Image(t, cx + 2, cy + 2, w - 4, ih - 4); } T(Cut(p.Name, 12, w), cx, cy + ih + 17, 12, on ? Bar : Grey);
+                if (i < add) { Fill(cx, cy, w, ih, 8, Field); if (Over(cx, cy, w, ih)) Edge(cx, cy, w, ih, 8, Bar); T("＋", cx + w / 2, cy + ih / 2 + 2, 22, Bar, .5f); T(w < 80 ? "添加" : "添加自己的", cx + w / 2, cy + ih / 2 + 22, 12.5f, Grey, .5f); if (Click(cx, cy, w, ih)) AddFiles(); continue; }
+                var p = l[i - add]; bool on = O.page == p; Card(cx, cy, w, ih, on); var t = Thumb(File.Exists(p.Thumb) ? p.Thumb : ""); if (t) { if (wide && t.height > t.width * 2) Pen.Picture(t, cx + w / 2 - ih / 2, cy + ih / 2 - w / 2, ih, w, -90, ih / 2, w / 2); else Image(t, cx + 2, cy + 2, w - 4, ih - 4); } T(Cut(p.Name, 12, w), cx, cy + ih + 17, 12, on ? Bar : Grey);
+                if (del)
+                {
+                    if (p.Home == "") { Fill(cx, cy, w, ih, 8, new Color(0, 0, 0, .7f)); T(Cut("自带，删不了", 12, w), cx + w / 2, cy + ih / 2 + 4, 12, Grey, .5f); continue; }
+                    bool gone = doomed.Contains(p.Home); float dx = cx + w - 26, dy = cy + 6; Fill(dx, dy, 20, 20, 10, gone ? Red : new Color(0, 0, 0, .55f)); if (gone) { Fill(dx + 5, dy + 9, 10, 2, 1, White); Edge(cx - 3, cy - 3, w + 6, ih + 6, 10, Red, 3); } else Edge(dx, dy, 20, 20, 10, White, 1.3f);
+                    if (Click(cx, cy, w, ih) && !doomed.Remove(p.Home)) doomed.Add(p.Home); continue;
+                }
                 if (O.set.play > 0)
                 {
                     bool inList = O.set.list.Contains(p.Name); float dx = cx + w - 24, dy = cy + 6; Fill(dx, dy, 18, 18, 9, inList ? Bar : new Color(0, 0, 0, .55f)); if (inList) Pen.Curve(new[] { new Vector2(dx + 4.5f, dy + 9), new Vector2(dx + 8, dy + 12.5f), new Vector2(dx + 13.5f, dy + 6) }, 0, 2, Ink, Color.clear); else Edge(dx, dy, 18, 18, 9, White, 1.3f);
@@ -43,6 +51,15 @@ public partial class Window
         });
     }
 
+    // ---------- deleting backgrounds: first choose, then once more to do it ----------
+    static readonly Color Red = H("#C8452F"); int delOn = -1; readonly HashSet<string> doomed = new();   // delOn: the screen whose list is open for deleting; doomed: files and folders (Page.Home), a scene goes with all its pages
+    void DeleteSwitch(float right, float y) { bool on = delOn == screen; float w = Pen.Width("删除", text, 13.5f) + 22, x = right - w; Fill(x, y, w, 28, 14, on ? Red : Over(x, y, w, 28) ? Line : Field); T("删除", x + w / 2, y + 19, 13.5f, White, .5f); if (Click(x, y, w, 28)) { delOn = on ? -1 : screen; doomed.Clear(); dirty = true; } }
+    void Deleting(float y)
+    {
+        var l = A.Pages.Where(p => doomed.Contains(p.Home)).ToList(); bool again = l.Any(p => p is not (FilePage or ScenePage)); T(doomed.Count == 0 ? "点一下要删的，可以多选" : $"选了 {doomed.Count} 个", LibX, y + 10, 13, doomed.Count == 0 ? Grey : White); float ly = y + 30;
+        void Say(string s, Color c) { T(s, LibX, ly, 12.5f, c); ly += 18; } if (l.Any(p => p is FilePage)) Say("图片、视频会彻底删掉，找不回来", H("#F08A6C")); if (l.Any(p => p is not FilePage)) Say(again ? "两块屏的一起进回收站，删完重开一次" : "场景会放进回收站", Grey);
+        float w = (LibW - 18) / 2; if (Small("取消", LibX, y + 62, w, true)) { delOn = -1; doomed.Clear(); } if (Small("删除", LibX + w + 8, y + 62, w, doomed.Count > 0)) { A.Remove(doomed.ToArray()); delOn = -1; doomed.Clear(); }
+    }
     readonly Dictionary<string, List<Hud.Item>> cards = new();
     static string First(string id) => id is "圆环" or "刻度" or "曲线" ? "CPULOAD" : "CPUTEMP";
     void PartCards(float y, float h)

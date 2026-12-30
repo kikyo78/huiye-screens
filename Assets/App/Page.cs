@@ -18,8 +18,12 @@ public abstract class Page
     public virtual bool Fits(Panel p) => true;
     public virtual bool Bright => false;              // the ground is bright: writing that is set to 'auto' becomes dark
     public virtual DateTime Made => default;          // changes when its files are replaced by a newer version
+    public virtual string Home => LivePacks.Folder(GetType().Assembly) ?? "";   // the file or folder it lives in: what is deleted when the user deletes it in the window; "": it is part of the program
     public virtual int Cell => 1;                     // pixel style: size of a pixel block; text that is laid over the page uses it too
     public virtual bool OwnBurnIn => false;           // it moves its picture itself against burnt-in pictures: the hourly change of pages leaves it alone
+    public virtual bool OwnReadouts => false;         // time and temperatures are part of its picture: the first time it opens without writing over it; what the user picks afterwards is kept
+    public virtual bool ShowsHour => false;           // its light follows ScenePage.Hour: the time can be set in the scene options
+    public virtual bool ShowsRain => false;           // it can rain in it (WeatherReadings.Rain): the rain can be set in the scene options
     /// <summary>Called once for every page when the program starts, before anything is sent to a screen: for work that would make the first Open stutter.</summary>
     public virtual void WarmUp() { }
     public virtual void Open(Panel p) { }
@@ -50,11 +54,14 @@ public static class PageList
     /// <summary>Media that can be added to the finished program without building it again: drop files in, switch back to the window.</summary>
     public static string Content => Path.Combine(Application.streamingAssetsPath, "Content");
     public static IEnumerable<string> Files(string folder, params string[] ext) { var d = Path.Combine(Content, folder); return Directory.Exists(d) ? Directory.EnumerateFiles(d).Where(f => ext.Contains(Path.GetExtension(f).ToLower())).OrderBy(f => f) : Enumerable.Empty<string>(); }
-    public static List<T> Make<T>() => UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().Where(a => a.GetName().Name == "Assembly-CSharp" || a.GetReferencedAssemblies().Any(r => r.Name == "Assembly-CSharp")).SelectMany(a => a.GetTypes()).Where(t => typeof(T).IsAssignableFrom(t) && !t.IsAbstract && t.GetConstructor(Type.EmptyTypes) != null).Select(t => (T)Activator.CreateInstance(t)).ToList();
+    public static List<T> Make<T>() where T : class => UnityEngine.Assemblies.CurrentAssemblies.GetLoadedAssemblies().Where(a => a == typeof(Page).Assembly || a.GetReferencedAssemblies().Any(r => r.Name == LivePacks.NameOf(typeof(Page).Assembly))).SelectMany(Types).Where(t => typeof(T).IsAssignableFrom(t) && !t.IsAbstract && t.GetConstructor(Type.EmptyTypes) != null).Select(One<T>).Where(p => p != null).ToList();
+    static T One<T>(Type t) where T : class { try { return (T)Activator.CreateInstance(t); } catch (Exception e) { Debug.LogError(t + ": " + (e.InnerException ?? e).Message); return null; } }   // one broken scene must not take the others away
+    /// <summary>All classes of a program part. A real-time scene that was made for another version of the program is left out, the others stay.</summary>
+    public static Type[] Types(System.Reflection.Assembly a) { try { return a.GetTypes(); } catch (System.Reflection.ReflectionTypeLoadException e) { Debug.LogError(LivePacks.NameOf(a) + ": " + e.LoaderExceptions.FirstOrDefault()?.Message); return Type.EmptyTypes; } }
     public static List<Page> Find()
     {
         var l = Make<Page>();
         foreach (var s in Make<PageSource>()) try { l.AddRange(s.Pages()); } catch (Exception e) { Debug.LogException(e); }   // one broken source must not take the others away
-        return l;
+        l.RemoveAll(p => p.Home != "" && !File.Exists(p.Home) && !Directory.Exists(p.Home)); return l;   // a real-time scene that was just deleted: its code is there until the program starts again
     }
 }

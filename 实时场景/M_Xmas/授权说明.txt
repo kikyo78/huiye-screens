@@ -1,0 +1,17 @@
+M_Xmas · 授权说明
+
+一、代码：GPL-3.0
+范围：场景.dll 和着色器的源码。
+源码：https://github.com/kikyo78/huiye-screens （实时场景/M_Xmas）
+附加许可（Unity 引擎）和辉叶主程序相同，见 许可.md。
+
+二、模型和贴图：CC BY-SA 4.0
+范围：场景.bundle 里自己做的模型、贴图和动画，以及“缩略图”里的图片。第三节列的东西除外。
+Copyright (C) 2026 kikyo78，https://github.com/kikyo78/huiye-screens
+https://creativecommons.org/licenses/by-sa/4.0/legalcode.zh-hans
+
+三、用到的别人的东西
+- 拼画面的字符是用 Cascadia Mono 画成的图片。Copyright (c) 2019 - Present, Microsoft Corporation，SIL Open Font License 1.1。
+- 场景.bundle 里有 Unity glTFast 的着色器。Copyright 2023 Unity Technologies and the Unity glTFast authors，Apache License 2.0，全文在旁边的 glTFast-LICENSE.txt。
+
+2026-12-30　kikyo78

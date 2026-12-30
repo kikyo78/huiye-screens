@@ -15,7 +15,7 @@ public abstract class FilePage : Page
 {
     protected readonly Panel panel; protected readonly string file;
     protected FilePage(Panel p, string f) { panel = p; file = f; }
-    public override string Name => Path.GetFileNameWithoutExtension(file); public override string Thumb => file;
+    public override string Name => Path.GetFileNameWithoutExtension(file); public override string Thumb => file; public override string Home => file;
     public override bool Fits(Panel p) => p == panel;
     /// <summary>Nothing to show yet, or a file that cannot be read.</summary>
     protected static void Black(RenderTexture screen) { var a = RenderTexture.active; RenderTexture.active = screen; GL.Clear(false, true, Color.black); RenderTexture.active = a; }

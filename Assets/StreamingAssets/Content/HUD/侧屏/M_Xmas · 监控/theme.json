@@ -1,0 +1,444 @@
+{
+ "name": "M_Xmas · 监控",
+ "width": 480,
+ "height": 1920,
+ "glow": 0.5,
+ "items": [
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据_h:m",
+   "posX": 240,
+   "posY": 127,
+   "m_data": {
+    "DataName": "TIME",
+    "ShowUnit": false,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 128,
+    "color": "theme",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 1
+    }
+   },
+   "group": "时间",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据_M",
+   "posX": 143,
+   "posY": 185,
+   "m_data": {
+    "DataName": "DATE",
+    "ShowUnit": true,
+    "Long": false
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "日期",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 177,
+   "posY": 185,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": ".",
+    "Value": "."
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "日期",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据_D",
+   "posX": 184,
+   "posY": 185,
+   "m_data": {
+    "DataName": "DATE",
+    "ShowUnit": true,
+    "Long": false
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "日期",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 242,
+   "posY": 185,
+   "m_data": {
+    "DataName": "DAY",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "日期",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 222,
+   "width": 400,
+   "height": 1,
+   "FrontColor": "theme:0.24",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "分隔线 1",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 160,
+   "posY": 293,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "CPU",
+    "Value": "CPU"
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 2
+    }
+   },
+   "role": "name",
+   "group": "CPU"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 184,
+   "posY": 292,
+   "m_data": {
+    "DataName": "CPUTEMP",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 52,
+    "color": "theme:0.74",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "CPU",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 330,
+   "posY": 293,
+   "m_data": {
+    "DataName": "CPULOAD",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "CPU",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 312,
+   "width": 400,
+   "height": 1,
+   "FrontColor": "theme:0.24",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "分隔线 2",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 160,
+   "posY": 365,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "GPU",
+    "Value": "GPU"
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 2
+    }
+   },
+   "role": "name",
+   "group": "GPU"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 184,
+   "posY": 364,
+   "m_data": {
+    "DataName": "GPUTEMP",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 52,
+    "color": "theme:0.74",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "GPU",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 330,
+   "posY": 365,
+   "m_data": {
+    "DataName": "GPULOAD",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "GPU",
+   "role": "value"
+  },
+  {
+   "type": "Box",
+   "DisplayName": "色块",
+   "posX": 40,
+   "posY": 384,
+   "width": 400,
+   "height": 1,
+   "FrontColor": "theme:0.24",
+   "radius": 0,
+   "lineWidth": 0,
+   "group": "分隔线 3",
+   "role": ""
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 160,
+   "posY": 419,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "内存",
+    "Value": "内存"
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 24,
+    "color": "theme:0.55",
+    "isBold": false,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 2
+    }
+   },
+   "role": "name",
+   "group": "内存"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 184,
+   "posY": 419,
+   "m_data": {
+    "DataName": "RAMLOAD",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "内存",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 160,
+   "posY": 455,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "下载",
+    "Value": "下载"
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 24,
+    "color": "theme:0.55",
+    "isBold": false,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 2
+    }
+   },
+   "role": "name",
+   "group": "下载"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 184,
+   "posY": 455,
+   "m_data": {
+    "DataName": "DOWNDSPEED",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "下载",
+   "role": "value"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "文字",
+   "posX": 160,
+   "posY": 491,
+   "m_data": {
+    "DataName": "StaticText",
+    "ValueWithUnit": "上传",
+    "Value": "上传"
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 24,
+    "color": "theme:0.55",
+    "isBold": false,
+    "interval": 0,
+    "plain": true,
+    "alignment": {
+     "index": 2
+    }
+   },
+   "role": "name",
+   "group": "上传"
+  },
+  {
+   "type": "GraphItem",
+   "DisplayName": "数据",
+   "posX": 184,
+   "posY": 491,
+   "m_data": {
+    "DataName": "UPSPEED",
+    "ShowUnit": true,
+    "Long": true
+   },
+   "fontConfig": {
+    "name": "theme",
+    "size": 32,
+    "color": "theme:0.74",
+    "isBold": false,
+    "plain": true,
+    "alignment": {
+     "index": 0
+    }
+   },
+   "group": "上传",
+   "role": "value"
+  }
+ ]
+}

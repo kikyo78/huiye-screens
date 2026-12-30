@@ -1,0 +1,6 @@
+{
+    "name": "DaikokuPA.Editor",
+    "references": [ "DaikokuPA", "Huiye" ],
+    "includePlatforms": [ "Editor" ],
+    "autoReferenced": true
+}

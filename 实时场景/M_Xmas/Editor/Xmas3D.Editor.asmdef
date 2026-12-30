@@ -1,0 +1,6 @@
+{
+    "name": "Xmas3D.Editor",
+    "references": [ "Xmas3D", "Huiye", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime", "Unity.RenderPipelines.Core.Editor", "Unity.RenderPipelines.Universal.Editor" ],
+    "includePlatforms": [ "Editor" ],
+    "autoReferenced": true
+}

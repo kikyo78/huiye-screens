@@ -1,0 +1,170 @@
+{
+ "name": "肥鱼日和 · 书桌",
+ "width": 2240,
+ "height": 1080,
+ "glow": 0,
+ "items": [
+  {
+   "type": "Box",
+   "group": "CPU 占用",
+   "role": "",
+   "posX": 96,
+   "posY": 36,
+   "width": 288,
+   "height": 3,
+   "FrontColor": "auto:0.45",
+   "m_data": {
+    "DataName": "StaticText",
+    "Value": "",
+    "ValueWithUnit": "",
+    "ShowUnit": false,
+    "Long": false
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "color": "auto:0.45",
+    "size": 0,
+    "plain": true,
+    "isBold": false,
+    "alignment": {
+     "index": 0
+    }
+   }
+  },
+  {
+   "type": "GraphItem",
+   "group": "CPU 占用",
+   "role": "name",
+   "posX": 96,
+   "posY": 88,
+   "width": 0,
+   "height": 0,
+   "FrontColor": "",
+   "m_data": {
+    "DataName": "StaticText",
+    "Value": "CPU 占用 %",
+    "ValueWithUnit": "CPU 占用 %",
+    "ShowUnit": false,
+    "Long": false
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "color": "auto:0.9",
+    "size": 44,
+    "plain": true,
+    "isBold": true,
+    "alignment": {
+     "index": 0
+    }
+   }
+  },
+  {
+   "type": "GraphItem",
+   "group": "CPU 占用",
+   "role": "value",
+   "posX": 96,
+   "posY": 209,
+   "width": 0,
+   "height": 0,
+   "FrontColor": "",
+   "m_data": {
+    "DataName": "CPULOAD",
+    "Value": "",
+    "ValueWithUnit": "",
+    "ShowUnit": false,
+    "Long": false
+   },
+   "fontConfig": {
+    "name": "theme",
+    "color": "auto:0.9",
+    "size": 145,
+    "plain": true,
+    "isBold": false,
+    "alignment": {
+     "index": 0
+    }
+   }
+  },
+  {
+   "type": "Box",
+   "group": "GPU 占用",
+   "role": "",
+   "posX": 432,
+   "posY": 36,
+   "width": 288,
+   "height": 3,
+   "FrontColor": "auto:0.45",
+   "m_data": {
+    "DataName": "StaticText",
+    "Value": "",
+    "ValueWithUnit": "",
+    "ShowUnit": false,
+    "Long": false
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "color": "auto:0.45",
+    "size": 0,
+    "plain": true,
+    "isBold": false,
+    "alignment": {
+     "index": 0
+    }
+   }
+  },
+  {
+   "type": "GraphItem",
+   "group": "GPU 占用",
+   "role": "name",
+   "posX": 432,
+   "posY": 88,
+   "width": 0,
+   "height": 0,
+   "FrontColor": "",
+   "m_data": {
+    "DataName": "StaticText",
+    "Value": "GPU 占用 %",
+    "ValueWithUnit": "GPU 占用 %",
+    "ShowUnit": false,
+    "Long": false
+   },
+   "fontConfig": {
+    "name": "Noto Sans SC",
+    "color": "auto:0.9",
+    "size": 44,
+    "plain": true,
+    "isBold": true,
+    "alignment": {
+     "index": 0
+    }
+   }
+  },
+  {
+   "type": "GraphItem",
+   "group": "GPU 占用",
+   "role": "value",
+   "posX": 432,
+   "posY": 209,
+   "width": 0,
+   "height": 0,
+   "FrontColor": "",
+   "m_data": {
+    "DataName": "GPULOAD",
+    "Value": "",
+    "ValueWithUnit": "",
+    "ShowUnit": false,
+    "Long": false
+   },
+   "fontConfig": {
+    "name": "theme",
+    "color": "auto:0.9",
+    "size": 145,
+    "plain": true,
+    "isBold": false,
+    "alignment": {
+     "index": 0
+    }
+   }
+  }
+ ]
+}

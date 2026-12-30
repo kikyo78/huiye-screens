@@ -48,13 +48,14 @@ public class ScenePage : Page
     public ScenePage(string folder, SceneInfo scene, int which, Panel p) { Made = File.GetLastWriteTimeUtc(Path.Combine(folder, "scene.json")); dir = folder; info = scene; look = which; panel = p; }
     string Key => panel == Panel.Cooler ? "cooler" : PageList.SideWide ? "sideWide" : "side"; SceneInfo.Look Style => info.looks[look];
     SceneInfo.Part Part => panel == Panel.Cooler ? info.cooler : PageList.SideWide ? info.sideWide : info.side;
-    public override string Name => Style.name == "" ? info.name : info.name + " · " + Style.name; public override string Thumb => ThumbOf(dir, Key, look);
+    public override string Name => Style.name == "" ? info.name : info.name + " · " + Style.name; public override string Thumb => ThumbOf(dir, Key, look); public override string Home => dir;
     public static string ThumbOf(string dir, string key, int look) => Path.Combine(dir, "预览", key + "_" + look + ".jpg");
     public override bool Fits(Panel p) => p == panel && info.parts.Contains(Key);
     float CellF { get { float c = Mathf.Max(1, panel == Panel.Cooler ? Style.coolerCell : Style.sideCell); return Mathf.Abs(c - Mathf.Round(c)) < .01f ? Mathf.Round(c) : c; } } public override int Cell => (int)CellF;   // Cell: for the writing over it, whole pixels
     public bool SideRain => Part.values.Any(v => v.name == "_SideRain" && v.value > 0);   // the frosted glass of the side screen gets wet when it rains (App.Draw)
     public bool ShowsHaze => Part.values.Any(v => v.name == "_Haze" && v.vector.Length == 4 && v.vector[0] > 0);   // the scene has haze: then its thickness can be set in the scene options
-    public bool ShowsRain => SideRain || Part.values.Any(v => v.name == "_Air" && v.vector.Length == 4 && v.vector[3] > 0);   // rain on the window or on the side screen: then the rain can be set in the scene options
+    public override bool ShowsHour => true;
+    public override bool ShowsRain => SideRain || Part.values.Any(v => v.name == "_Air" && v.vector.Length == 4 && v.vector[3] > 0);   // rain on the window or on the side screen: then the rain can be set in the scene options
     public override bool Bright => bright > .3f;   // then writing set to "auto" is dark
     public bool WallLamp => Part.wallLamp;
     public static float Now => Seconds >= 0 ? Seconds : (float)(Time.timeAsDouble % (1000 * Math.PI));   // a float loses its fine steps after some days; all leaves are back at their start after this time

@@ -104,6 +104,27 @@
    "colour": "#ffb04a",
    "glow": 0.4,
    "shade": 0.5
+  },
+  {
+   "page": "M_Xmas · 竖版",
+   "font": "Noto Sans SC",
+   "colour": "#a6fada",
+   "glow": 0.5,
+   "shade": 0.45
+  },
+  {
+   "page": "M_Xmas",
+   "font": "Chakra Petch",
+   "colour": "#a2ffda",
+   "glow": 0.35,
+   "shade": 0.5
+  },
+  {
+   "page": "肥鱼日和 · 书桌",
+   "font": "Montserrat SemiBold",
+   "colour": "#ffffff",
+   "glow": 0,
+   "shade": 0
   }
  ]
 }
